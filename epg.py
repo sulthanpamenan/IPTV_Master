@@ -1542,48 +1542,80 @@ def fetch_epg_qazaqstan(target):
 
             raw_progs = _extract_qazaqstan_from_livewire(soup, today_str)
             if not raw_progs:
-                raw_progs = _extract_qazaqstan_from_dom(soup)
+              raw_progs = _extract_qazaqstan_from_dom(soup)
+
+            ch_label = str(target.get("name", ""))
+            is_qostanai = (
+                "qostanai" in ch_label.lower()
+                or "qostanaitv" in str(url).lower()
+                or "qostanaitv" in str(target.get("url", "")).lower()
+            )
+
+            if is_qostanai:
+              print(
+                  f"[DEBUG QostanaiTV.kz] url={url} | total"
+                  f" raw_progs={len(raw_progs)} | today_str={today_str}"
+              )
+              print(json.dumps(raw_progs, ensure_ascii=False, indent=2))
 
             if raw_progs:
-                dedup_raw = []
-                seen_raw = set()
-                for r in raw_progs:
-                    key = (r["start_str"], r["title"].lower())
-                    if key not in seen_raw:
-                        seen_raw.add(key)
-                        dedup_raw.append(r)
+              dedup_raw = []
+              seen_raw = set()
+              for r in raw_progs:
+                key = (r["start_str"], r["title"].lower())
+                if key not in seen_raw:
+                  seen_raw.add(key)
+                  dedup_raw.append(r)
 
-                for i, curr in enumerate(dedup_raw):
-                    t_str = curr["start_str"]
-                    try:
-                        start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M")
-                        if i + 1 < len(dedup_raw):
-                            stop_dt = datetime.strptime(f"{today_str} {dedup_raw[i + 1]['start_str']}", "%Y-%m-%d %H:%M")
-                            if stop_dt <= start_dt:
-                                stop_dt += timedelta(days=1)
-                        else:
-                            stop_dt = start_dt + timedelta(hours=1)
+              if is_qostanai:
+                print(
+                    f"[DEBUG QostanaiTV.kz] after_dedup={len(dedup_raw)} dari"
+                    f" {len(raw_progs)}"
+                )
 
-                        prog_obj = {
-                            "channel": epg_id,
-                            "start": format_xmltv_date(start_dt, offset),
-                            "stop": format_xmltv_date(stop_dt, offset),
-                            "title": curr["title"],
-                            "desc": curr["desc"],
-                            "lang": "kk",
-                        }
-                        if curr.get("icon"):
-                            prog_obj["icon"] = curr["icon"]
+              for i, curr in enumerate(dedup_raw):
+                t_str = curr["start_str"]
+                try:
+                  start_dt = datetime.strptime(
+                      f"{today_str} {t_str}", "%Y-%m-%d %H:%M"
+                  )
+                  if i + 1 < len(dedup_raw):
+                    stop_dt = datetime.strptime(
+                        f"{today_str} {dedup_raw[i + 1]['start_str']}",
+                        "%Y-%m-%d %H:%M",
+                    )
+                    if stop_dt <= start_dt:
+                      stop_dt += timedelta(days=1)
+                  else:
+                    stop_dt = start_dt + timedelta(hours=1)
 
-                        programmes.append(prog_obj)
-                    except Exception:
-                        continue
+                  prog_obj = {
+                      "channel": epg_id,
+                      "start": format_xmltv_date(start_dt, offset),
+                      "stop": format_xmltv_date(stop_dt, offset),
+                      "title": curr["title"],
+                      "desc": curr["desc"],
+                      "lang": "kk",
+                  }
+                  if curr.get("icon"):
+                    prog_obj["icon"] = curr["icon"]
 
-                if programmes:
-                    print(f"[✓] {target['name']}: Successfully loaded {len(programmes)} programs.")
-                    break
-        except Exception:
-            continue
+                  programmes.append(prog_obj)
+                except Exception as e_item:
+                  if is_qostanai:
+                    print(f"[DEBUG QostanaiTV.kz] skip item {curr}: {e_item}")
+                  continue
+
+              if programmes:
+                print(
+                    f"[✓] {target['name']}: Successfully loaded"
+                    f" {len(programmes)} programs."
+                )
+                break
+        except Exception as e:
+          if "qostanai" in str(target.get("name", "")).lower() or "qostanai" in str(url).lower():
+            print(f"[DEBUG QostanaiTV.kz] error pada {url}: {e}")
+          continue
 
     return channels, programmes
 
