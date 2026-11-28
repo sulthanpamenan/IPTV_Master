@@ -8996,18 +8996,6 @@
   <programme start="20261129235950 +0700" stop="20261129235959 +0700" channel="Dens_wedosports.id">
     <title lang="id">FIBA World Basketball - S02:E47 - 04 November 2026</title>
   </programme>
-  <programme start="20261129001428 +0700" stop="20261129003734 +0700" channel="RedBullTV.global">
-    <title lang="en">SKATE: Skate Tales – Madars Apse's Global Journey</title>
-    <desc lang="en">Apse visits skaterboarder Atita Verghese, who single-handedly kick-started a cultural revolution in Bangalore.</desc>
-  </programme>
-  <programme start="20261129003734 +0700" stop="20261129010955 +0700" channel="RedBullTV.global">
-    <title lang="en">SKATE: Red Bull Drop In Euro Tour 2022</title>
-    <desc lang="en">In this special no-filters look at life on tour, we let you inside the van with the Red Bull Skate team.</desc>
-  </programme>
-  <programme start="20261129010955 +0700" stop="20261129013020 +0700" channel="RedBullTV.global">
-    <title lang="en">ACTION: Split Lane – Today's Parks 10-Year Anniversary</title>
-    <desc lang="en">The untold story of Today’s Parks: how visionaries transform snow and bike courses with innovative designs.</desc>
-  </programme>
   <programme start="20261129013020 +0700" stop="20261129020657 +0700" channel="RedBullTV.global">
     <title lang="en">ACTION: Veeco – Stories Behind Groundbreaking Films</title>
     <desc lang="en">Discover untold stories behind Volcom's film library, from inception to adrenaline-fuelled execution.</desc>
@@ -9076,21 +9064,17 @@
     <title lang="en">ACTION: For Reals – Legendary Red Bull Moments</title>
     <desc lang="en">Red Bull athletes break records with space jumps, massive skydives and the world’s biggest BMX loop!</desc>
   </programme>
-  <programme start="20261129000718 +0700" stop="20261129003204 +0700" channel="RedBullPadel.global">
-    <title lang="en">Meet padel stars Coello, Sanchez, Chingotto and Salazar</title>
-    <desc lang="en">Four stars. Four cities. One sport. Hear emotional journeys from the padel court to the heart of the game.</desc>
+  <programme start="20261129110925 +0700" stop="20261129120126 +0700" channel="RedBullTV.global">
+    <title lang="en">ATHLETICS: Wings for Life World Run 2026 – Highlights</title>
+    <desc lang="en">Watch highlights of the 13th edition of the world’s largest running event in support of spinal cord research.</desc>
   </programme>
-  <programme start="20261129003204 +0700" stop="20261129005756 +0700" channel="RedBullPadel.global">
-    <title lang="en">Germany Premier Padel P2 highlights</title>
-    <desc lang="en">Watch the highlights from the Germany Premier Padel P2 tournament.</desc>
+  <programme start="20261129120126 +0700" stop="20261129124247 +0700" channel="RedBullTV.global">
+    <title lang="en">ATHLETICS: Michelle Khare's Great World Race – Marathon</title>
+    <desc lang="en">Michelle begins The Great World Race, racing from Cape Town to Antarctica, after months of elite training.</desc>
   </programme>
-  <programme start="20261129005756 +0700" stop="20261129012401 +0700" channel="RedBullPadel.global">
-    <title lang="en">Paris Major Premier Padel highlights</title>
-    <desc lang="en">Watch the highlights from the Paris Major Premier Padel tournament held at Roland-Garros stadium.</desc>
-  </programme>
-  <programme start="20261129012401 +0700" stop="20261129015008 +0700" channel="RedBullPadel.global">
-    <title lang="en">Madrid P1 Premier Padel highlights</title>
-    <desc lang="en">Watch the highlights from the Madrid P1 Premier Padel tournament.</desc>
+  <programme start="20261129124247 +0700" stop="20261129125047 +0700" channel="RedBullTV.global">
+    <title lang="en">ACTION: Red Bull Soapbox Race – Crazy Obstacle Courses</title>
+    <desc lang="en">Meet fearless teams who race fast and push their soapbox cars beyond the limits… and sometimes rules.</desc>
   </programme>
   <programme start="20261129015008 +0700" stop="20261129021557 +0700" channel="RedBullPadel.global">
     <title lang="en">Italy Major Premier Padel highlights</title>
@@ -9100,11 +9084,11 @@
     <title lang="en">Paris Major Premier Padel highlights</title>
     <desc lang="en">Watch the highlights from the Paris Major Premier Padel tournament held at Roland-Garros stadium.</desc>
   </programme>
-  <programme start="20261129024202 +0700" stop="20261129030810 +0700" channel="RedBullPadel.global">
+  <programme start="20261129024202 +0700" stop="20261129030809 +0700" channel="RedBullPadel.global">
     <title lang="en">Malaga Premier Padel P1 highlights</title>
     <desc lang="en">Watch the highlights from the Malaga Premier Padel P1 tournament.</desc>
   </programme>
-  <programme start="20261129030810 +0700" stop="20261129033414 +0700" channel="RedBullPadel.global">
+  <programme start="20261129030809 +0700" stop="20261129033414 +0700" channel="RedBullPadel.global">
     <title lang="en">Bordeaux Premier Padel P2 highlights</title>
     <desc lang="en">Watch the highlights from the Bordeaux Premier Padel P2 tournament.</desc>
   </programme>
@@ -9156,17 +9140,21 @@
     <title lang="en">Paris Major Premier Padel highlights</title>
     <desc lang="en">Watch the highlights from the Paris Major Premier Padel tournament held at Roland-Garros stadium.</desc>
   </programme>
-  <programme start="20261129002021 +0700" stop="20261129004531 +0700" channel="RedBullBike.global">
-    <title lang="en">Kriss Kyle: Out of Season</title>
-    <desc lang="en">Kriss Kyle transitions from BMXer to all-around bike athlete in classic British winter weather.</desc>
+  <programme start="20261129084233 +0700" stop="20261129090837 +0700" channel="RedBullPadel.global">
+    <title lang="en">Bordeaux Premier Padel P2 highlights</title>
+    <desc lang="en">Watch the highlights from the Bordeaux Premier Padel P2 tournament.</desc>
   </programme>
-  <programme start="20261129004531 +0700" stop="20261129005809 +0700" channel="RedBullBike.global">
-    <title lang="en">Winning strategies</title>
-    <desc lang="en">Mountain bike racers talk about how having a winning strategy makes all the difference to their performance.</desc>
+  <programme start="20261129090837 +0700" stop="20261129093503 +0700" channel="RedBullPadel.global">
+    <title lang="en">Meet padel stars Fernández, Triay, Lebrón and Yanguas</title>
+    <desc lang="en">Four padel players give an inside look into their lives and what makes the sport a global phenomenon.</desc>
   </programme>
-  <programme start="20261129005809 +0700" stop="20261129012237 +0700" channel="RedBullBike.global">
-    <title lang="en">Nepal</title>
-    <desc lang="en">Rob Warner and downhill pro Olly Wilkins ride around the world's tallest mountain range.</desc>
+  <programme start="20261129093503 +0700" stop="20261129100110 +0700" channel="RedBullPadel.global">
+    <title lang="en">Madrid P1 Premier Padel highlights</title>
+    <desc lang="en">Watch the highlights from the Madrid P1 Premier Padel tournament.</desc>
+  </programme>
+  <programme start="20261129100110 +0700" stop="20261129102714 +0700" channel="RedBullPadel.global">
+    <title lang="en">Bordeaux Premier Padel P2 highlights</title>
+    <desc lang="en">Watch the highlights from the Bordeaux Premier Padel P2 tournament.</desc>
   </programme>
   <programme start="20261129012237 +0700" stop="20261129022643 +0700" channel="RedBullBike.global">
     <title lang="en">Emerald Storm</title>
@@ -9180,11 +9168,11 @@
     <title lang="en">Harriet Burbidge-Smith – Australian style</title>
     <desc lang="en">Enjoy the stripped-back action as Harriet Burbidge-Smith puts it down at Maydena Bike Park, Tasmania.</desc>
   </programme>
-  <programme start="20261129025746 +0700" stop="20261129031038 +0700" channel="RedBullBike.global">
+  <programme start="20261129025746 +0700" stop="20261129031037 +0700" channel="RedBullBike.global">
     <title lang="en">French advantage</title>
     <desc lang="en">MTB riders discuss the consistent success of French competitors and speculate about what gives them the edge.</desc>
   </programme>
-  <programme start="20261129031038 +0700" stop="20261129032237 +0700" channel="RedBullBike.global">
+  <programme start="20261129031037 +0700" stop="20261129032237 +0700" channel="RedBullBike.global">
     <title lang="en">Skill vs luck</title>
     <desc lang="en">Top MTB riders share their experiences of the benefits of having the support of a factory team behind them.</desc>
   </programme>
@@ -9236,19 +9224,19 @@
     <title lang="en">Norwegian freeride with Brage Vestavik</title>
     <desc lang="en">Norway's Brage Vestavik has made a name for himself as the toughest freeride mountain biker to hit the scene.</desc>
   </programme>
-  <programme start="20261128235912 +0700" stop="20261129004412 +0700" channel="RedBullAdventure.global">
-    <title lang="en">The Last Ascent</title>
-    <desc lang="en">Will Gadd embarks on a mission to have one last shot at climbing the glaciers of Mount Kilimanjaro.</desc>
+  <programme start="20261129080943 +0700" stop="20261129083453 +0700" channel="RedBullBike.global">
+    <title lang="en">Kriss Kyle: Out of Season</title>
+    <desc lang="en">Kriss Kyle transitions from BMXer to all-around bike athlete in classic British winter weather.</desc>
   </programme>
-  <programme start="20261129004412 +0700" stop="20261129004926 +0700" channel="RedBullAdventure.global">
-    <title lang="en">Wild freerun</title>
-    <desc lang="en">Freerunner Krystian Kowalewski explores Rudawy Landscape Park in his home country of Poland.</desc>
+  <programme start="20261129083453 +0700" stop="20261129092036 +0700" channel="RedBullBike.global">
+    <title lang="en">Gamble</title>
+    <desc lang="en">Raw speed, a heavy-hitting soundtrack and virgin locations – mountain bike riders show off their skills.</desc>
   </programme>
-  <programme start="20261129004926 +0700" stop="20261129015514 +0700" channel="RedBullAdventure.global">
-    <title lang="en">K2 The Impossible Descent</title>
-    <desc lang="en">Andrzej Bargiel reaches Pakistan to descend K2, the world's second-highest peak after Mount Everest, on skis.</desc>
+  <programme start="20261129092036 +0700" stop="20261129092914 +0700" channel="RedBullBike.global">
+    <title lang="en">Taking on the Dolomites</title>
+    <desc lang="en">Legendary trials rider Tom Oehler heads deep into the Italian Dolomites for a hair-raising ride.</desc>
   </programme>
-  <programme start="20261129015514 +0700" stop="20261129021837 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129015513 +0700" stop="20261129021837 +0700" channel="RedBullAdventure.global">
     <title lang="en">United States of Joe's</title>
     <desc lang="en">A band of climbers discover thousands of sandstone boulders, and launch the American bouldering revolution.</desc>
   </programme>
@@ -9276,11 +9264,11 @@
     <title lang="en">Valley Uprising</title>
     <desc lang="en">Join Alex Honnold for an inside look into how climbers carved out a counterculture lifestyle in Yosemite.</desc>
   </programme>
-  <programme start="20261129054414 +0700" stop="20261129060226 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129054414 +0700" stop="20261129060225 +0700" channel="RedBullAdventure.global">
     <title lang="en">The VR experiment</title>
     <desc lang="en">Alex Honnold, Nico Hojac and team take on an iconic face in the Italian Dolomites while filming a VR film.</desc>
   </programme>
-  <programme start="20261129060226 +0700" stop="20261129065451 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129060225 +0700" stop="20261129065451 +0700" channel="RedBullAdventure.global">
     <title lang="en">Best moments from Copenhagen</title>
     <desc lang="en">These are the best moments from the third event of the 2022 Red Bull Cliff Diving World Series in Denmark.</desc>
   </programme>
@@ -9292,45 +9280,41 @@
     <title lang="en">The Nose speed record part 3</title>
     <desc lang="en">After weeks of practice and more than a few mishaps, Alex Honnold and Tommy Caldwell attempt the record.</desc>
   </programme>
-  <programme start="20261129074206 +0700" stop="20261129075453 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129074206 +0700" stop="20261129075452 +0700" channel="RedBullAdventure.global">
     <title lang="en">Jason Paul’s Wild Ride</title>
     <desc lang="en">Pro freerunner Jason Paul and friends head to Germany’s Mammut roller coaster for a unique parkour session.</desc>
   </programme>
-  <programme start="20261129075453 +0700" stop="20261129083122 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129075452 +0700" stop="20261129083122 +0700" channel="RedBullAdventure.global">
     <title lang="en">Red Bull Dual Ascent</title>
     <desc lang="en">Sixteen world-class athletes on eight teams battle to be the fastest up a wall of six gruelling pitches.</desc>
   </programme>
-  <programme start="20261129083122 +0700" stop="20261129091923 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129083122 +0700" stop="20261129091922 +0700" channel="RedBullAdventure.global">
     <title lang="en">360 Ascent</title>
     <desc lang="en">Climbers Janja Garnbret and Domen Škofic scale the tallest artificial multi-pitch route in the world.</desc>
   </programme>
-  <programme start="20261129091923 +0700" stop="20261129092657 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129091922 +0700" stop="20261129092657 +0700" channel="RedBullAdventure.global">
     <title lang="en">City of Gold</title>
     <desc lang="en">Freerunner Dominic Di Tommaso is transported inside a video game where he must collect gold coins to escape.</desc>
   </programme>
-  <programme start="20261129092657 +0700" stop="20261129095029 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129092657 +0700" stop="20261129095028 +0700" channel="RedBullAdventure.global">
     <title lang="en">Filming free solo on Les Drus in France</title>
     <desc lang="en">Alex Honnold, Nico Hojac and team take on an epic climb and film shoot on Les Drus in the Mont Blanc massif.</desc>
   </programme>
-  <programme start="20261129095029 +0700" stop="20261129105616 +0700" channel="RedBullAdventure.global">
+  <programme start="20261129095028 +0700" stop="20261129105615 +0700" channel="RedBullAdventure.global">
     <title lang="en">K2 The Impossible Descent</title>
     <desc lang="en">Andrzej Bargiel reaches Pakistan to descend K2, the world's second-highest peak after Mount Everest, on skis.</desc>
   </programme>
-  <programme start="20261129002650 +0700" stop="20261129004902 +0700" channel="RedBullMotorsports.global">
-    <title lang="en">Ripping it up in Romania</title>
-    <desc lang="en">Mani Lettenbichler and Paul Bolton get prepped to face the beast that is Red Bull Romaniacs.</desc>
+  <programme start="20261129105615 +0700" stop="20261129111303 +0700" channel="RedBullAdventure.global">
+    <title lang="en">Beneath the Ice</title>
+    <desc lang="en">Will Gadd uses his unmatched ice climbing skills and knowledge to lead a scientific expedition into a previously unexplored territory beneath the Greenland ice sheet.</desc>
   </programme>
-  <programme start="20261129004902 +0700" stop="20261129011124 +0700" channel="RedBullMotorsports.global">
-    <title lang="en">Revving it up for HERO Challenge</title>
-    <desc lang="en">Manuel Lettenbichler and Paul Bolton check out the HERO Challenge track and catch up with other riders.</desc>
+  <programme start="20261129111303 +0700" stop="20261129111818 +0700" channel="RedBullAdventure.global">
+    <title lang="en">Wild freerun</title>
+    <desc lang="en">Freerunner Krystian Kowalewski explores Rudawy Landscape Park in his home country of Poland.</desc>
   </programme>
-  <programme start="20261129011124 +0700" stop="20261129012348 +0700" channel="RedBullMotorsports.global">
-    <title lang="en">Making a mark</title>
-    <desc lang="en">Rene Hofer is the first Austrian this century to represent the most successful team in the MX World Champs.</desc>
-  </programme>
-  <programme start="20261129012348 +0700" stop="20261129014456 +0700" channel="RedBullMotorsports.global">
-    <title lang="en">Dead Sea season opener</title>
-    <desc lang="en">Enduro riders Manuel Lettenbichler and Paul Bolton head towards the Dead Sea for the Hard Enduro season opener.</desc>
+  <programme start="20261129111818 +0700" stop="20261129114431 +0700" channel="RedBullAdventure.global">
+    <title lang="en">The Nose speed record part 3</title>
+    <desc lang="en">After weeks of practice and more than a few mishaps, Alex Honnold and Tommy Caldwell attempt the record.</desc>
   </programme>
   <programme start="20261129014456 +0700" stop="20261129024722 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Erzbergfodeo Red Bull Hare Scramble</title>
@@ -9344,11 +9328,11 @@
     <title lang="en">The view from the top</title>
     <desc lang="en">Tony Cairoli is the most successful rider in the championship. Can he still compete at the top?</desc>
   </programme>
-  <programme start="20261129031759 +0700" stop="20261129041704 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261129031759 +0700" stop="20261129041703 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Mint 400</title>
     <desc lang="en">The Great American Off-Road Race runs wild on the desert outside Las Vegas, Nevada, United States.</desc>
   </programme>
-  <programme start="20261129041704 +0700" stop="20261129042746 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261129041703 +0700" stop="20261129042746 +0700" channel="RedBullMotorsports.global">
     <title lang="en">The drive to compete</title>
     <desc lang="en">Riders discuss how they got started and the rivalry between Antonio Cairoli and Jeffrey Herlings.</desc>
   </programme>
@@ -9376,11 +9360,11 @@
     <title lang="en">Family affair</title>
     <desc lang="en">Motocross riders talk about how the support of their families inspires and drives them to succeed.</desc>
   </programme>
-  <programme start="20261129081533 +0700" stop="20261129091901 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261129081533 +0700" stop="20261129091900 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Crandon World Cup</title>
     <desc lang="en">Top racers from each pro-level class compete for the off-road title in Wisconsin, USA.</desc>
   </programme>
-  <programme start="20261129091901 +0700" stop="20261129094246 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261129091900 +0700" stop="20261129094246 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Moto Maverick</title>
     <desc lang="en">Motorcycle rider Ryan Sipes examines the state of motocross and supercross racing through a cinematic lens.</desc>
   </programme>
@@ -9396,13 +9380,21 @@
     <title lang="en">Meet Honda HRC's newest rider</title>
     <desc lang="en">Jett and Hunter put their design skills to the test, while brother Tate joins the Honda HRC team.</desc>
   </programme>
-  <programme start="20261129002621 +0700" stop="20261129004028 +0700" channel="RedBullSurfing.global">
-    <title lang="en">Aloha Mr Lenny</title>
-    <desc lang="en">Growing up among the world’s best watermen shaped him, but Kai Lenny is now taking it to the next level.</desc>
+  <programme start="20261129105306 +0700" stop="20261129110756 +0700" channel="RedBullMotorsports.global">
+    <title lang="en">Silk Way Rally</title>
+    <desc lang="en">KAMAZ debuted a new look truck at the Silk Way Rally as Red Bull KTM Factory Racing got back to winning ways.</desc>
   </programme>
-  <programme start="20261129004028 +0700" stop="20261129012348 +0700" channel="RedBullSurfing.global">
-    <title lang="en">Chapters</title>
-    <desc lang="en">Travel with surf star Kanoa Igarashi for insider access to the World Championship Tour.</desc>
+  <programme start="20261129110756 +0700" stop="20261129112631 +0700" channel="RedBullMotorsports.global">
+    <title lang="en">Bringing a 1993 Yamaha PW50 back to life</title>
+    <desc lang="en">It’s a nostalgia build as Aaron Colton restores the first motorcycle he ever rode.</desc>
+  </programme>
+  <programme start="20261129112631 +0700" stop="20261129115216 +0700" channel="RedBullMotorsports.global">
+    <title lang="en">ABC of… Drifting</title>
+    <desc lang="en">Drift driver Dave Egan gives the lowdown on the motorsport that's all about speed, style, smoke and skill.</desc>
+  </programme>
+  <programme start="20261129115216 +0700" stop="20261129125951 +0700" channel="RedBullMotorsports.global">
+    <title lang="en">Crandon World Cup</title>
+    <desc lang="en">America's best off-road drivers race on the longest, fastest short-course track at Crandon Raceway.</desc>
   </programme>
   <programme start="20261129012348 +0700" stop="20261129021141 +0700" channel="RedBullSurfing.global">
     <title lang="en">Shaping Jordy</title>
@@ -9444,19 +9436,19 @@
     <title lang="en">And Two If By Sea</title>
     <desc lang="en">Twin surfers. Rival careers. Pro surfers and identical twins CJ and Damien Hobgood battle sibling rivalry.</desc>
   </programme>
-  <programme start="20261129092852 +0700" stop="20261129095643 +0700" channel="RedBullSurfing.global">
+  <programme start="20261129092852 +0700" stop="20261129095642 +0700" channel="RedBullSurfing.global">
     <title lang="en">Mateus Herdy explores Florianópolis</title>
     <desc lang="en">Mateus Herdy takes us the entire 600km stretch of Santa Catarina to meet the crew in Florianópolis.</desc>
   </programme>
-  <programme start="20261129095643 +0700" stop="20261129104619 +0700" channel="RedBullSurfing.global">
+  <programme start="20261129095642 +0700" stop="20261129104619 +0700" channel="RedBullSurfing.global">
     <title lang="en">Ítalo Ferreira's Tales</title>
     <desc lang="en">Follow Brazilian surfer Ítalo Ferreira from Tokyo to the 2021 WSL Championship Tour.</desc>
   </programme>
-  <programme start="20261129104619 +0700" stop="20261129111231 +0700" channel="RedBullSurfing.global">
+  <programme start="20261129104619 +0700" stop="20261129111230 +0700" channel="RedBullSurfing.global">
     <title lang="en">Leon Glatzer surfs Costa Rica</title>
     <desc lang="en">Leon Glatzer unpacks the incredible history of Pavones and explores its thriving roots surf scene.</desc>
   </programme>
-  <programme start="20261129111231 +0700" stop="20261129122951 +0700" channel="RedBullSurfing.global">
+  <programme start="20261129111230 +0700" stop="20261129122951 +0700" channel="RedBullSurfing.global">
     <title lang="en">Shaka</title>
     <desc lang="en">From the slopes to the waves – snowboarding legend Mathieu Crépel surfs Jaws.</desc>
   </programme>
@@ -9476,27 +9468,19 @@
     <title lang="en">The beast awakens</title>
     <desc lang="en">Surfer Kai heads to a Nazaré swell, but ends up fighting for his life after his biggest wipeout ever.</desc>
   </programme>
-  <programme start="20261129002827 +0700" stop="20261129005548 +0700" channel="RedBullSkateboarding.global">
-    <title lang="en">Douglas Miles Jr and Apache Skateboards</title>
-    <desc lang="en">Madars Apse reveals the incredible story of the community skate company thriving on a reservation in Arizona.</desc>
+  <programme start="20261129134600 +0700" stop="20261129140359 +0700" channel="RedBullSurfing.global">
+    <title lang="en">Lucas 'Chumbo' Chianca</title>
+    <desc lang="en">Join Brazil’s Lucas 'Chumbo' Chianca as he tackles the biggest waves on Earth across two memorable winters.</desc>
   </programme>
-  <programme start="20261129005548 +0700" stop="20261129011844 +0700" channel="RedBullSkateboarding.global">
-    <title lang="en">Skate Tales: Detroit</title>
-    <desc lang="en">Madars Apse hears the incredible story of blind skateboarder Dan Mancina's journey back to skating.</desc>
+  <programme start="20261129140359 +0700" stop="20261129141806 +0700" channel="RedBullSurfing.global">
+    <title lang="en">Aloha Mr Lenny</title>
+    <desc lang="en">Growing up among the world’s best watermen shaped him, but Kai Lenny is now taking it to the next level.</desc>
   </programme>
-  <programme start="20261129011844 +0700" stop="20261129012931 +0700" channel="RedBullSkateboarding.global">
-    <title lang="en">Skating the streets of Barcelona</title>
-    <desc lang="en">Gustavo Ribeiro and the Ementa crew try some tricks on the streets of skateboarding’s first city – Barcelona.</desc>
-  </programme>
-  <programme start="20261129012931 +0700" stop="20261129015458 +0700" channel="RedBullSkateboarding.global">
-    <title lang="en">ABC of... Skateboarding</title>
-    <desc lang="en">Take a look at the history of skateboarding, from the pioneers of sidewalk surfing to today's skateboarders.</desc>
-  </programme>
-  <programme start="20261129015458 +0700" stop="20261129022411 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129015458 +0700" stop="20261129022410 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">Madars Apse meets Mike Vallely</title>
     <desc lang="en">Madars Apse meets Mike Vallely – the pioneer of modern skateboard culture – in Des Moines, Iowa.</desc>
   </programme>
-  <programme start="20261129022411 +0700" stop="20261129023709 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129022410 +0700" stop="20261129023709 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">TJ Rogers</title>
     <desc lang="en">Get to know the daily life of pro skateboarder TJ Rogers, from what he eats, to how he lives and more.</desc>
   </programme>
@@ -9528,11 +9512,11 @@
     <title lang="en">How a skateboard gets made</title>
     <desc lang="en">How do you make a skateboard? Gustavo Ribeiro visits the Basque Country to see his pro board being made.</desc>
   </programme>
-  <programme start="20261129042952 +0700" stop="20261129043814 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129042952 +0700" stop="20261129043813 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">Larvikite Lines</title>
     <desc lang="en">Torey Pudwill and friends create, shred and then donate ancient stone skate spots in Norway.</desc>
   </programme>
-  <programme start="20261129043814 +0700" stop="20261129050341 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129043813 +0700" stop="20261129050341 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">ABC of... Skateboarding</title>
     <desc lang="en">Take a look at the history of skateboarding, from the pioneers of sidewalk surfing to today's skateboarders.</desc>
   </programme>
@@ -9544,11 +9528,11 @@
     <title lang="en">Madars and Kilian Martin</title>
     <desc lang="en">Madars Apse meets professional freestyle skateboarder and fashion model Kilian Martin in Madrid.</desc>
   </programme>
-  <programme start="20261129053808 +0700" stop="20261129060721 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129053808 +0700" stop="20261129060720 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">Madars Apse meets Mike Vallely</title>
     <desc lang="en">Madars Apse meets Mike Vallely – the pioneer of modern skateboard culture – in Des Moines, Iowa.</desc>
   </programme>
-  <programme start="20261129060721 +0700" stop="20261129061443 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261129060720 +0700" stop="20261129061443 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">Pura Pura Skatepark, Bolivia</title>
     <desc lang="en">It's the highest skatepark in the world and it was built in less than a month by more than 100 volunteers.</desc>
   </programme>
@@ -9556,21 +9540,21 @@
     <title lang="en">Skate Ethiopia</title>
     <desc lang="en">Madars Apse travels to Ethiopia to discover the growing, 150-strong skate scene in Addis Ababa.</desc>
   </programme>
-  <programme start="20261129001528 +0700" stop="20261129013238 +0700" channel="RedBullWinter.global">
-    <title lang="en">The Art of Flight</title>
-    <desc lang="en">Travis Rice and Curt Morgan's follow-up to That's It, That's All raises the bar of snowboarding – again.</desc>
+  <programme start="20261129063540 +0700" stop="20261129070301 +0700" channel="RedBullSkateboarding.global">
+    <title lang="en">Douglas Miles Jr and Apache Skateboards</title>
+    <desc lang="en">Madars Apse reveals the incredible story of the community skate company thriving on a reservation in Arizona.</desc>
   </programme>
-  <programme start="20261129013238 +0700" stop="20261129014220 +0700" channel="RedBullWinter.global">
-    <title lang="en">Spring training days with Scotty James</title>
-    <desc lang="en">The sun has set on Scotty James's 2021 competitive halfpipe season, but now there's spring training.</desc>
+  <programme start="20261129070301 +0700" stop="20261129071323 +0700" channel="RedBullSkateboarding.global">
+    <title lang="en">Inside Gustavo Ribeiro's skatepark</title>
+    <desc lang="en">This is your opportunity to take a tour of Gustavo Ribeiro's private indoor skatepark.</desc>
   </programme>
-  <programme start="20261129014220 +0700" stop="20261129015213 +0700" channel="RedBullWinter.global">
-    <title lang="en">Back in Switzerland with Scotty James</title>
-    <desc lang="en">It's spring break in Switzerland for Scotty James and there's nothing but blue skies and empty halfpipes.</desc>
+  <programme start="20261129071323 +0700" stop="20261129073053 +0700" channel="RedBullSkateboarding.global">
+    <title lang="en">Sergio Yuppie</title>
+    <desc lang="en">Travel to Brazil with Madars Apse to learn from downhill skateboarding legend Sergio Yuppie.</desc>
   </programme>
-  <programme start="20261129015213 +0700" stop="20261129015920 +0700" channel="RedBullWinter.global">
-    <title lang="en">How to create the perfect cable cam shot</title>
-    <desc lang="en">John Jackson and the Pirate film crew are in deep powder in Japan capturing amazing cable cam shots.</desc>
+  <programme start="20261129073053 +0700" stop="20261129074054 +0700" channel="RedBullSkateboarding.global">
+    <title lang="en">Alex Sorgente</title>
+    <desc lang="en">We head down to Carlsbad, California, to tag along with skateboarder Alex Sorgente for a day in his life.</desc>
   </programme>
   <programme start="20261129015920 +0700" stop="20261129022232 +0700" channel="RedBullWinter.global">
     <title lang="en">Bang on Time</title>
@@ -9632,89 +9616,105 @@
     <title lang="en">Back in Switzerland with Scotty James</title>
     <desc lang="en">It's spring break in Switzerland for Scotty James and there's nothing but blue skies and empty halfpipes.</desc>
   </programme>
-  <programme start="20261129070019 +0700" stop="20261129072239 +0700" channel="RedBullWinter.global">
+  <programme start="20261129070019 +0700" stop="20261129072238 +0700" channel="RedBullWinter.global">
     <title lang="en">Finland</title>
     <desc lang="en">Snowboarders Mark and Craig McMorris link up with their childhood hero, Eero Ettala, in Finland.</desc>
   </programme>
-  <programme start="20261129003035 +0700" stop="20261129003543 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Follow Fabio</title>
-    <desc lang="en">Follow trials bike ace Fabio Wibmer with a racing drone to capture him shredding some iconic German landmarks.</desc>
+  <programme start="20261129072238 +0700" stop="20261129073107 +0700" channel="RedBullWinter.global">
+    <title lang="en">How to capture perfect drone shots</title>
+    <desc lang="en">Loads of people have a drone – but how can you use them best for professional action shots?</desc>
   </programme>
-  <programme start="20261129003543 +0700" stop="20261129004044 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Off-road</title>
-    <desc lang="en">Watch off-roaders Seth Quintero and Mitch Guthrie Jr carve their lines in the King of the Hammers desert.</desc>
+  <programme start="20261129073107 +0700" stop="20261129084817 +0700" channel="RedBullWinter.global">
+    <title lang="en">The Art of Flight</title>
+    <desc lang="en">Travis Rice and Curt Morgan's follow-up to That's It, That's All raises the bar of snowboarding – again.</desc>
   </programme>
-  <programme start="20261129004044 +0700" stop="20261129004333 +0700" channel="RedBullActionReel.global">
+  <programme start="20261129084817 +0700" stop="20261129085524 +0700" channel="RedBullWinter.global">
+    <title lang="en">How to create the perfect cable cam shot</title>
+    <desc lang="en">John Jackson and the Pirate film crew are in deep powder in Japan capturing amazing cable cam shots.</desc>
+  </programme>
+  <programme start="20261129085524 +0700" stop="20261129093726 +0700" channel="RedBullWinter.global">
+    <title lang="en">Chasing Winter</title>
+    <desc lang="en">Pro snowboarder Mark McMorris and friends prepare for the upcoming high-stakes competition season.</desc>
+  </programme>
+  <programme start="20261129020232 +0700" stop="20261129020508 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Downhill drone chase</title>
+    <desc lang="en">The talented FPV drone pilots chase Tomáš Slavík down the iconic Red Bull Valparaíso track.</desc>
+  </programme>
+  <programme start="20261129020508 +0700" stop="20261129020922 +0700" channel="RedBullActionReel.global">
+    <title lang="en">CJ Collins FER DAYZ</title>
+    <desc lang="en">Abandoned pools, DIYs and even some street action from everyone's favourite all-terrain animal, CJ Collins.</desc>
+  </programme>
+  <programme start="20261129020922 +0700" stop="20261129021211 +0700" channel="RedBullActionReel.global">
     <title lang="en">The mighty waves of Nazaré</title>
     <desc lang="en">Enjoy big-wave surfers taking on the monstrous slabs at Nazaré.</desc>
   </programme>
-  <programme start="20261129004333 +0700" stop="20261129004845 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Eli Hanneman 2020</title>
-    <desc lang="en">Eli Hanneman's RAW edit brings you his finest work from the past Pacific winter.</desc>
+  <programme start="20261129021211 +0700" stop="20261129021711 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Off-road</title>
+    <desc lang="en">Watch off-roaders Seth Quintero and Mitch Guthrie Jr carve their lines in the King of the Hammers desert.</desc>
   </programme>
-  <programme start="20261129004845 +0700" stop="20261129005034 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Brandon Semenuk unleashed in an abandoned mine</title>
-    <desc lang="en">For his sixth contribution to our Raw 100 series, Brandon Semenuk heads to Merritt, British Columbia.</desc>
+  <programme start="20261129021711 +0700" stop="20261129022218 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Dropping in on Dubai</title>
+    <desc lang="en">Watch Kriss Kyle jump from a helicopter onto the roof of Burj Al Arab in Dubai – on his BMX bike.</desc>
   </programme>
-  <programme start="20261129005034 +0700" stop="20261129005535 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Kriss Kyle swaps BMX for MTB</title>
-    <desc lang="en">The wild woods of Wales bear witness to the bike-handling maestro, Kriss Kyle, in a classic British winter.</desc>
+  <programme start="20261129022218 +0700" stop="20261129022449 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Caroline Marks</title>
+    <desc lang="en">Meet 2018 Rookie of the Year Caroline Marks in filmer Jacob Vanderwork’s stunning short film.</desc>
   </programme>
-  <programme start="20261129005535 +0700" stop="20261129005718 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Nouria Newman kayaks in British Columbia</title>
-    <desc lang="en">Follow Nouria Newman as she visits Canada to kayak the white water of British Columbia's Spillimacheen River.</desc>
+  <programme start="20261129022449 +0700" stop="20261129022650 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Kate Courtney</title>
+    <desc lang="en">Enjoy the stripped-back action as XC mountain biker Kate Courtney tears up the trails in Sedona, Arizona.</desc>
   </programme>
-  <programme start="20261129005718 +0700" stop="20261129005959 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Catching storm waves</title>
-    <desc lang="en">As a big North Pacific storm bears down on the Hawaiian islands the guys take to the wild waves of Jaws.</desc>
+  <programme start="20261129022650 +0700" stop="20261129022854 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Best moments</title>
+    <desc lang="en">Watch the best moments from when freerunners turned the Athenian Riviera into their own personal playground.</desc>
   </programme>
-  <programme start="20261129005959 +0700" stop="20261129010223 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Matt Jones</title>
-    <desc lang="en">Step inside Matt Jones’s secret compound to find out just what it takes to take on the best in MTB.</desc>
+  <programme start="20261129022854 +0700" stop="20261129023536 +0700" channel="RedBullActionReel.global">
+    <title lang="en">From sim to reality</title>
+    <desc lang="en">Max Verstappen gets sucked into his simulator and needs to clear different levels to get to the Belgium GP.</desc>
   </programme>
-  <programme start="20261129010223 +0700" stop="20261129010509 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Tahnée Seagrave tears up Lousã, Portugal</title>
-    <desc lang="en">British cyclist Tahnée Seagrave returns after serious injury to the UCI Downhill Mountain Bike World Cup.</desc>
+  <programme start="20261129023536 +0700" stop="20261129023827 +0700" channel="RedBullActionReel.global">
+    <title lang="en">What tourists don't see</title>
+    <desc lang="en">Dominic Di Tommaso gives a tour through the city of Bruges, Belgium unlike anything tourists have ever seen.</desc>
   </programme>
-  <programme start="20261129010509 +0700" stop="20261129010716 +0700" channel="RedBullActionReel.global">
-    <title lang="en">The Folgefonna session</title>
-    <desc lang="en">Go behind the scenes with The Collective crew as they capture some of the film's best shots in Folgefonna.</desc>
+  <programme start="20261129023827 +0700" stop="20261129024326 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Skating in Mayan lands</title>
+    <desc lang="en">Watch a skate remix of Madars Apse, Angelo Caro, Jaakko Ojanen and Zack Wallin in the land of the Maya.</desc>
   </programme>
-  <programme start="20261129010716 +0700" stop="20261129011608 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Ricciardo takes on the Outback</title>
-    <desc lang="en">The 'Honey Badger' in Oz – Red Bull Racing send driver Daniel Ricciardo to Melbourne's Albert Park circuit.</desc>
+  <programme start="20261129024326 +0700" stop="20261129024521 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Infinity Cube</title>
+    <desc lang="en">The Red Bull BC One All Stars show off their moves in a mirror cube that gives the illusion of infinity.</desc>
   </programme>
-  <programme start="20261129011608 +0700" stop="20261129011902 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Emil Johansson in New Zealand</title>
-    <desc lang="en">During his downtime in New Zealand, here’s what stylish Swede Emil Johansson got up to with Hunt Cinema.</desc>
+  <programme start="20261129024521 +0700" stop="20261129024808 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Laurie Greenland</title>
+    <desc lang="en">Enjoy the raw sight and sound of MTB pro Laurie Greenland as he rides down a mountainside in New Zealand.</desc>
   </programme>
-  <programme start="20261129011902 +0700" stop="20261129012043 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Carson Storch</title>
-    <desc lang="en">Watch Carson Storch ride through a forest and take on a train and rail track in 100 seconds of raw MTB action.</desc>
+  <programme start="20261129024808 +0700" stop="20261129025443 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Skate highlights</title>
+    <desc lang="en">Watch the best of an all-action eight-day skate demo mission through Europe with Ryan Sheckler and crew.</desc>
   </programme>
-  <programme start="20261129012043 +0700" stop="20261129012411 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Realm featuring Brandon Semenuk</title>
-    <desc lang="en">We challenged Brandon Semenuk and Justin Wyper to build unique features. Here’s what they came up with.</desc>
+  <programme start="20261129025443 +0700" stop="20261129025642 +0700" channel="RedBullActionReel.global">
+    <title lang="en">GP Ice Race</title>
+    <desc lang="en">Watch Max Verstappen enjoy his first track action of 2022 with ice speedway star Franky Zorn.</desc>
   </programme>
-  <programme start="20261129012411 +0700" stop="20261129012701 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Cherry blossoms</title>
-    <desc lang="en">Check out all the great spots skateboarder Simon Stricker found to shred on a trip to Taiwan.</desc>
+  <programme start="20261129025642 +0700" stop="20261129030146 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Warehouse paradise</title>
+    <desc lang="en">Mini ramp suspended from ceiling – challenge accepted by skateboarders Jaakko Ojanen, Philipp Schuster and co.</desc>
   </programme>
-  <programme start="20261129012701 +0700" stop="20261129013236 +0700" channel="RedBullActionReel.global">
+  <programme start="20261129030146 +0700" stop="20261129030452 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Brandon Semenuk – Japan</title>
+    <desc lang="en">Brandon Semenuk and Revel Co head to Hakuba, Japan, for the latest instalment of MTB RAW.</desc>
+  </programme>
+  <programme start="20261129030452 +0700" stop="20261129031027 +0700" channel="RedBullActionReel.global">
     <title lang="en">Duct Out</title>
     <desc lang="en">Tyler Bereman and Robbie Maddison escape LA's gridlock and turn the city into a personal MX playground.</desc>
   </programme>
-  <programme start="20261129013236 +0700" stop="20261129013828 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Running reverse</title>
-    <desc lang="en">Watch freerunner Jason Paul put things right with a series of breathtaking and high-stakes moves.</desc>
+  <programme start="20261129031027 +0700" stop="20261129031208 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Carson Storch</title>
+    <desc lang="en">Watch Carson Storch ride through a forest and take on a train and rail track in 100 seconds of raw MTB action.</desc>
   </programme>
-  <programme start="20261129013828 +0700" stop="20261129014223 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Project Istanbulls</title>
-    <desc lang="en">Pierre Gasly and Alex Albon took to the streets of Istanbul, Turkey, with a driving display through the city.</desc>
-  </programme>
-  <programme start="20261129014223 +0700" stop="20261129014451 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Wakeboarding on dams</title>
-    <desc lang="en">Wakeboarder Dominik Hernler takes the sport where it’s never been before when he shreds the Purgstall dams.</desc>
+  <programme start="20261129031208 +0700" stop="20261129031728 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Benny Milam’s snowmobile session with Levi LaVallee</title>
+    <desc lang="en">What do you do if you want to snowboard, but everything around you is flat? Benny Milam has an idea.</desc>
   </programme>
   <programme start="20261129003000 +0700" stop="20261129010000 +0700" channel="MNC_abc-australia_350.id">
     <title lang="id">Dr. Karl's How Things Work</title>
@@ -16049,1315 +16049,1501 @@
     <desc lang="en">Discover the charm of Japan on video.Discover Japanoffers a comprehensive view of Japanese culture, nature, science and technology and tourism.</desc>
     <icon src="https://cltv36.tv/wp-content/uploads/2020/09/DISCOVER-JAPAN.png" />
   </programme>
-  <programme start="20261128060500 +0500" stop="20261128070000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Соңғы хат» телехикаясы. 75-бөлімі. (Түркия, 2023 ж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128082000 +0500" channel="Qazaqstan.kz">
+  <programme start="20261129061000 +0500" stop="20261129082000 +0500" channel="Qazaqstan.kz">
     <title lang="kk">«Абысындар»</title>
     <desc lang="kk">Телехикая</desc>
     <icon src="https://cdn05.qazaqstan.tv/128x/2019/9/5/1567672148579.png" />
   </programme>
-  <programme start="20261128082000 +0500" stop="20261128090000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Көңіл толқыны» (38-бағдарлама)</title>
+  <programme start="20261129082000 +0500" stop="20261129090000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Көңіл толқыны» (39-бағдарлама)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2025/2/21/1740118033168.png" />
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128100000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«ҒАЖАЙЫП МҰРА» телехикаясы. 22-бөлімінің 2-бөлігі (26-бөлім) (Корея, 2009 ж.)</title>
+  <programme start="20261129090000 +0500" stop="20261129100000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«ҒАЖАЙЫП МҰРА» телехикаясы. 23-бөлімінің 1-бөлігі (27-бөлім) (Корея, 2009 ж.)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128120000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Мелек» телехикаясы. 2-маусым. 175,176-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
+  <programme start="20261129100000 +0500" stop="20261129120000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Мелек» телехикаясы. 2-маусым. 177,178-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128122000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«ІЗГІЛІК ФОРМУЛАСЫ»</title>
-    <desc lang="kk">Санавиация қызметкерлері</desc>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/25/1787633845_6a8d20b5135fe.jpg" />
+  <programme start="20261129120000 +0500" stop="20261129122500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«ЖАСАМПАЗ ҰЛТ»</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/14/1789371531_6aa7a48bd7930.jpg" />
   </programme>
-  <programme start="20261128122000 +0500" stop="20261128145000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«SuperStar Kz» Мега жобасы (12-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/07/1788758076_6a9e483c76016.jpg" />
+  <programme start="20261129122500 +0500" stop="20261129143000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">Мұзбалақ</title>
+    <desc lang="kk">Ұшқын Жамалбектің концерті</desc>
   </programme>
-  <programme start="20261128145000 +0500" stop="20261128151000 +0500" channel="Qazaqstan.kz">
+  <programme start="20261129143000 +0500" stop="20261129154000 +0500" channel="Qazaqstan.kz">
     <title lang="kk">Дисней ұсынады: Сақшы арыстан</title>
     <desc lang="kk">Мультхикая</desc>
   </programme>
-  <programme start="20261128151000 +0500" stop="20261128174500 +0500" channel="Qazaqstan.kz">
+  <programme start="20261129154000 +0500" stop="20261129174000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Тақиялы періште»</title>
+    <desc lang="kk">Көркем фильм</desc>
+  </programme>
+  <programme start="20261129174000 +0500" stop="20261129180000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«АҚОРДА» (41-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904437_6a9141b53ea9d.jpg" />
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129200000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«МЕЛЕК» телехикаясы. 2-маусым. 179,180-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«AПTA» сараптамалық бағдарламасы. Тікелей эфир (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625571_6ae88de39f7dc.PNG" />
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129205000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«ӘЛЕМ ЖӘНЕ БІЗ». (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625610_6ae88e0a82504.PNG" />
+  </programme>
+  <programme start="20261129205000 +0500" stop="20261129214500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«СОҢҒЫ ХАТ» телехикаясы. 76-соңғы бөлімі. (Түркия, 2023 ж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
+  </programme>
+  <programme start="20261129214500 +0500" stop="20261129223500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«ОН ЖЕТІНШІ КӨКТЕМ» телехикаясы. 4-бөлімі. (Түркия, 2026 ж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/18/1795002756_6afd9184afc0f.jpg" />
+  </programme>
+  <programme start="20261129223500 +0500" stop="20261129233000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Ғажайып мұра» телехикаясы. 23-бөлімінің 1-бөлігі (27-бөлім) (Корея, 2009 ж.)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
+  </programme>
+  <programme start="20261129233000 +0500" stop="20261130014500 +0500" channel="Qazaqstan.kz">
     <title lang="kk">Саудаға түскен сәби</title>
     <desc lang="kk">Көркем фильм</desc>
   </programme>
-  <programme start="20261128174500 +0500" stop="20261128180000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«ҚҰРЫЛТАЙ» (14-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904249_6a9140f93c405.jpg" />
+  <programme start="20261129014500 +0500" stop="20261129021500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Апта» сараптамалық бағдарламасы. (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625571_6ae88de39f7dc.PNG" />
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128200000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«МЕЛЕК» телехикаясы. 2-маусым. 177,178-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
+  <programme start="20261129021500 +0500" stop="20261129023500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Ақорда» (41-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904437_6a9141b53ea9d.jpg" />
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128222500 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«SUPERSTAR KZ» МЕГА ЖОБАСЫ. Тікелей эфир (13-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/07/1788758076_6a9e483c76016.jpg" />
+  <programme start="20261129023500 +0500" stop="20261129025500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Әлем және біз». (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625610_6ae88e0a82504.PNG" />
   </programme>
-  <programme start="20261128222500 +0500" stop="20261128231500 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«ОН ЖЕТІНШІ КӨКТЕМ» телехикаясы. 3-бөлімі. (Түркия, 2026 ж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/18/1795002756_6afd9184afc0f.jpg" />
-  </programme>
-  <programme start="20261128231500 +0500" stop="20261129001000 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Ғажайып мұра» телехикаясы. 22-бөлімінің 2-бөлігі (26-бөлім) (Корея, 2009 ж.)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
-  </programme>
-  <programme start="20261128053000 +0500" stop="20261128053500 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">Әнұран</title>
-  </programme>
-  <programme start="20261128053500 +0500" stop="20261128055500 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Көңіл толқыны»</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2025/2/21/1740118033168.png" />
-  </programme>
-  <programme start="20261128055500 +0500" stop="20261128065500 +0500" channel="Qazaqstan.kz">
-    <title lang="kk">«Ізгілік формуласы»</title>
-    <desc lang="kk">Санавиация қызметкерлері</desc>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/25/1787633845_6a8d20b5135fe.jpg" />
-  </programme>
-  <programme start="20261128060500 +0500" stop="20261128070000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Соңғы хат» телехикаясы. 75-бөлімі. (Түркия, 2023 ж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128082000 +0500" channel="QazaqstanInt.kz">
+  <programme start="20261129025500 +0500" stop="20261129043500 +0500" channel="Qazaqstan.kz">
     <title lang="kk">«Абысындар»</title>
     <desc lang="kk">Телехикая</desc>
     <icon src="https://cdn05.qazaqstan.tv/128x/2019/9/5/1567672148579.png" />
   </programme>
-  <programme start="20261128082000 +0500" stop="20261128090000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Көңіл толқыны» (38-бағдарлама)</title>
+  <programme start="20261129043500 +0500" stop="20261129053000 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129053000 +0500" stop="20261129053500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129053500 +0500" stop="20261129063500 +0500" channel="Qazaqstan.kz">
+    <title lang="kk">«Cоңғы хат»</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
+  </programme>
+  <programme start="20261129061000 +0500" stop="20261129082000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Абысындар»</title>
+    <desc lang="kk">Телехикая</desc>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2019/9/5/1567672148579.png" />
+  </programme>
+  <programme start="20261129082000 +0500" stop="20261129090000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Көңіл толқыны» (39-бағдарлама)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2025/2/21/1740118033168.png" />
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128100000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«ҒАЖАЙЫП МҰРА» телехикаясы. 22-бөлімінің 2-бөлігі (26-бөлім) (Корея, 2009 ж.)</title>
+  <programme start="20261129090000 +0500" stop="20261129100000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«ҒАЖАЙЫП МҰРА» телехикаясы. 23-бөлімінің 1-бөлігі (27-бөлім) (Корея, 2009 ж.)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128120000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Мелек» телехикаясы. 2-маусым. 175,176-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
+  <programme start="20261129100000 +0500" stop="20261129120000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Мелек» телехикаясы. 2-маусым. 177,178-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128122000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«ІЗГІЛІК ФОРМУЛАСЫ»</title>
-    <desc lang="kk">Санавиация қызметкерлері</desc>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/25/1787633845_6a8d20b5135fe.jpg" />
+  <programme start="20261129120000 +0500" stop="20261129122500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«ЖАСАМПАЗ ҰЛТ»</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/14/1789371531_6aa7a48bd7930.jpg" />
   </programme>
-  <programme start="20261128122000 +0500" stop="20261128145000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«SuperStar Kz» Мега жобасы (12-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/07/1788758076_6a9e483c76016.jpg" />
+  <programme start="20261129122500 +0500" stop="20261129143000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">Мұзбалақ</title>
+    <desc lang="kk">Ұшқын Жамалбектің концерті</desc>
   </programme>
-  <programme start="20261128145000 +0500" stop="20261128151000 +0500" channel="QazaqstanInt.kz">
+  <programme start="20261129143000 +0500" stop="20261129154000 +0500" channel="QazaqstanInt.kz">
     <title lang="kk">Дисней ұсынады: Сақшы арыстан</title>
     <desc lang="kk">Мультхикая</desc>
   </programme>
-  <programme start="20261128151000 +0500" stop="20261128174500 +0500" channel="QazaqstanInt.kz">
+  <programme start="20261129154000 +0500" stop="20261129174000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Тақиялы періште»</title>
+    <desc lang="kk">Көркем фильм</desc>
+  </programme>
+  <programme start="20261129174000 +0500" stop="20261129180000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«АҚОРДА» (41-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904437_6a9141b53ea9d.jpg" />
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129200000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«МЕЛЕК» телехикаясы. 2-маусым. 179,180-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«AПTA» сараптамалық бағдарламасы. Тікелей эфир (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625571_6ae88de39f7dc.PNG" />
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129205000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«ӘЛЕМ ЖӘНЕ БІЗ». (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625610_6ae88e0a82504.PNG" />
+  </programme>
+  <programme start="20261129205000 +0500" stop="20261129214500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«СОҢҒЫ ХАТ» телехикаясы. 76-соңғы бөлімі. (Түркия, 2023 ж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
+  </programme>
+  <programme start="20261129214500 +0500" stop="20261129223500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«ОН ЖЕТІНШІ КӨКТЕМ» телехикаясы. 4-бөлімі. (Түркия, 2026 ж.) (субтитрмен)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/18/1795002756_6afd9184afc0f.jpg" />
+  </programme>
+  <programme start="20261129223500 +0500" stop="20261129233000 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Ғажайып мұра» телехикаясы. 23-бөлімінің 1-бөлігі (27-бөлім) (Корея, 2009 ж.)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
+  </programme>
+  <programme start="20261129233000 +0500" stop="20261130014500 +0500" channel="QazaqstanInt.kz">
     <title lang="kk">Саудаға түскен сәби</title>
     <desc lang="kk">Көркем фильм</desc>
   </programme>
-  <programme start="20261128174500 +0500" stop="20261128180000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«ҚҰРЫЛТАЙ» (14-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904249_6a9140f93c405.jpg" />
+  <programme start="20261129014500 +0500" stop="20261129021500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Апта» сараптамалық бағдарламасы. (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625571_6ae88de39f7dc.PNG" />
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128200000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«МЕЛЕК» телехикаясы. 2-маусым. 177,178-бөлімдері (Түркия, 2019-2021 жж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
+  <programme start="20261129021500 +0500" stop="20261129023500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Ақорда» (41-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/28/1787904437_6a9141b53ea9d.jpg" />
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128222500 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«SUPERSTAR KZ» МЕГА ЖОБАСЫ. Тікелей эфир (13-бағдарлама)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/07/1788758076_6a9e483c76016.jpg" />
+  <programme start="20261129023500 +0500" stop="20261129025500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Әлем және біз». (16-бағдарлама)</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/02/1793625610_6ae88e0a82504.PNG" />
   </programme>
-  <programme start="20261128222500 +0500" stop="20261128231500 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«ОН ЖЕТІНШІ КӨКТЕМ» телехикаясы. 3-бөлімі. (Түркия, 2026 ж.) (субтитрмен)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/18/1795002756_6afd9184afc0f.jpg" />
+  <programme start="20261129025500 +0500" stop="20261129043500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Абысындар»</title>
+    <desc lang="kk">Телехикая</desc>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2019/9/5/1567672148579.png" />
   </programme>
-  <programme start="20261128231500 +0500" stop="20261129001000 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Ғажайып мұра» телехикаясы. 22-бөлімінің 2-бөлігі (26-бөлім) (Корея, 2009 ж.)</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/11/06/1793959372_6aeda5cccfd22.png" />
-  </programme>
-  <programme start="20261128053000 +0500" stop="20261128053500 +0500" channel="QazaqstanInt.kz">
+  <programme start="20261129043500 +0500" stop="20261129053000 +0500" channel="QazaqstanInt.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128053500 +0500" stop="20261128055500 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Көңіл толқыны»</title>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2025/2/21/1740118033168.png" />
-  </programme>
-  <programme start="20261128055500 +0500" stop="20261128065500 +0500" channel="QazaqstanInt.kz">
-    <title lang="kk">«Ізгілік формуласы»</title>
-    <desc lang="kk">Санавиация қызметкерлері</desc>
-    <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/25/1787633845_6a8d20b5135fe.jpg" />
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="Balapan.kz">
+  <programme start="20261129053000 +0500" stop="20261129053500 +0500" channel="QazaqstanInt.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128071500 +0500" channel="Balapan.kz">
+  <programme start="20261129053500 +0500" stop="20261129063500 +0500" channel="QazaqstanInt.kz">
+    <title lang="kk">«Cоңғы хат»</title>
+    <icon src="https://cdn05.qazaqstan.tv/128x/2026/09/03/1788437826_6a996542bd47e.jpg" />
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="Balapan.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070500 +0500" stop="20261129071500 +0500" channel="Balapan.kz">
     <title lang="kk">Сәби</title>
   </programme>
-  <programme start="20261128071500 +0500" stop="20261128073000 +0500" channel="Balapan.kz">
+  <programme start="20261129071500 +0500" stop="20261129073000 +0500" channel="Balapan.kz">
     <title lang="kk">Шекарашы балақай</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/05/08/1778224996_69fd8f64ae6f8.jpg" />
   </programme>
-  <programme start="20261128073000 +0500" stop="20261128073500 +0500" channel="Balapan.kz">
+  <programme start="20261129073000 +0500" stop="20261129073500 +0500" channel="Balapan.kz">
     <title lang="kk">Алақай, балақай</title>
     <icon src="https://cdn02.balapan.tv/128x/old/project/1/project_109.jpg" />
   </programme>
-  <programme start="20261128073500 +0500" stop="20261128075500 +0500" channel="Balapan.kz">
+  <programme start="20261129073500 +0500" stop="20261129075500 +0500" channel="Balapan.kz">
     <title lang="kk">Ақылды тентектер</title>
-    <icon src="https://cdn02.balapan.tv/128x/2025/10/14/1760451172_68ee5a642513f.png" />
+    <icon src="https://cdn02.balapan.tv/128x/2024/12/27/1735298801286.jpg" />
   </programme>
-  <programme start="20261128075500 +0500" stop="20261128081000 +0500" channel="Balapan.kz">
+  <programme start="20261129075500 +0500" stop="20261129081000 +0500" channel="Balapan.kz">
     <title lang="kk">Ерке төлдер</title>
     <icon src="https://cdn02.balapan.tv/128x/2025/09/16/1758023556_68c94f843a432.jpg" />
   </programme>
-  <programme start="20261128081000 +0500" stop="20261128082000 +0500" channel="Balapan.kz">
+  <programme start="20261129081000 +0500" stop="20261129082000 +0500" channel="Balapan.kz">
     <title lang="kk">Ғылымға саяхат</title>
     <icon src="https://cdn02.balapan.tv/128x/2024/1/3/1704285027902.png" />
   </programme>
-  <programme start="20261128082000 +0500" stop="20261128083500 +0500" channel="Balapan.kz">
+  <programme start="20261129082000 +0500" stop="20261129083500 +0500" channel="Balapan.kz">
     <title lang="kk">Трансформер Тұлпар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/10/12/1634013998944.png" />
   </programme>
-  <programme start="20261128083500 +0500" stop="20261128085000 +0500" channel="Balapan.kz">
+  <programme start="20261129083500 +0500" stop="20261129085000 +0500" channel="Balapan.kz">
     <title lang="kk">Сезім қаласы</title>
   </programme>
-  <programme start="20261128085000 +0500" stop="20261128091000 +0500" channel="Balapan.kz">
+  <programme start="20261129085000 +0500" stop="20261129091000 +0500" channel="Balapan.kz">
     <title lang="kk">Ойыншықтар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/6/3/1622694767045.jpg" />
   </programme>
-  <programme start="20261128091000 +0500" stop="20261128092500 +0500" channel="Balapan.kz">
+  <programme start="20261129091000 +0500" stop="20261129092500 +0500" channel="Balapan.kz">
     <title lang="kk">Зерттеуші Зейін</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/01/15/1768488461_6968fe0d21416.jpeg" />
   </programme>
-  <programme start="20261128092500 +0500" stop="20261128093000 +0500" channel="Balapan.kz">
+  <programme start="20261129092500 +0500" stop="20261129093000 +0500" channel="Balapan.kz">
     <title lang="kk">Бірге ойнап, бірге үйренейік!</title>
   </programme>
-  <programme start="20261128093000 +0500" stop="20261128094500 +0500" channel="Balapan.kz">
+  <programme start="20261129093000 +0500" stop="20261129094500 +0500" channel="Balapan.kz">
     <title lang="kk">Ibars</title>
     <icon src="https://cdn02.balapan.tv/128x/2024/6/7/1717752391243.png" />
   </programme>
-  <programme start="20261128094500 +0500" stop="20261128100000 +0500" channel="Balapan.kz">
+  <programme start="20261129094500 +0500" stop="20261129100000 +0500" channel="Balapan.kz">
     <title lang="kk">Жігерлі достар</title>
     <icon src="https://cdn02.balapan.tv/128x/2024/12/23/1734947698691.jpg" />
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128103000 +0500" channel="Balapan.kz">
+  <programme start="20261129100000 +0500" stop="20261129103000 +0500" channel="Balapan.kz">
     <title lang="kk">Көңілді жексенбі</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/9/14/1631591055997.jpg" />
   </programme>
-  <programme start="20261128103000 +0500" stop="20261128104000 +0500" channel="Balapan.kz">
+  <programme start="20261129103000 +0500" stop="20261129104000 +0500" channel="Balapan.kz">
     <title lang="kk">Ырысты ыдыстар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/1/13/1610523872923.jpg" />
   </programme>
-  <programme start="20261128104000 +0500" stop="20261128110500 +0500" channel="Balapan.kz">
+  <programme start="20261129104000 +0500" stop="20261129110500 +0500" channel="Balapan.kz">
     <title lang="kk">Смурфтар</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/01/29/1769664005_697aee0546b90.jpg" />
   </programme>
-  <programme start="20261128110500 +0500" stop="20261128112000 +0500" channel="Balapan.kz">
+  <programme start="20261129110500 +0500" stop="20261129112000 +0500" channel="Balapan.kz">
     <title lang="kk">Тинипин әлемі</title>
   </programme>
-  <programme start="20261128112000 +0500" stop="20261128113000 +0500" channel="Balapan.kz">
+  <programme start="20261129112000 +0500" stop="20261129113000 +0500" channel="Balapan.kz">
     <title lang="kk">Өнертапқыш</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/9/14/1631591031079.jpg" />
   </programme>
-  <programme start="20261128113000 +0500" stop="20261128115500 +0500" channel="Balapan.kz">
+  <programme start="20261129113000 +0500" stop="20261129115500 +0500" channel="Balapan.kz">
     <title lang="kk">Құбыжықтар қожайыны</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/06/19/1781872421_6a353725e4a7d.jpg" />
   </programme>
-  <programme start="20261128115500 +0500" stop="20261128120000 +0500" channel="Balapan.kz">
+  <programme start="20261129115500 +0500" stop="20261129120000 +0500" channel="Balapan.kz">
     <title lang="kk">Бала Boom</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/08/21/1787291978_6a87e94aa8d52.jfif" />
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128121500 +0500" channel="Balapan.kz">
+  <programme start="20261129120000 +0500" stop="20261129121500 +0500" channel="Balapan.kz">
     <title lang="kk">Кішкентай зерттеушілер</title>
   </programme>
-  <programme start="20261128121500 +0500" stop="20261128122500 +0500" channel="Balapan.kz">
+  <programme start="20261129121500 +0500" stop="20261129122500 +0500" channel="Balapan.kz">
     <title lang="kk">Батыл ұшқыштар</title>
-    <icon src="https://cdn02.balapan.tv/128x/2026/08/17/1786967268_6a82f4e4e5b96.jfif" />
   </programme>
-  <programme start="20261128122500 +0500" stop="20261128124000 +0500" channel="Balapan.kz">
+  <programme start="20261129122500 +0500" stop="20261129124000 +0500" channel="Balapan.kz">
     <title lang="kk">Диностер тобы</title>
     <icon src="https://cdn02.balapan.tv/128x/2025/09/25/1758806042_68d5401acf942.png" />
   </programme>
-  <programme start="20261128124000 +0500" stop="20261128130500 +0500" channel="Balapan.kz">
+  <programme start="20261129124000 +0500" stop="20261129130500 +0500" channel="Balapan.kz">
     <title lang="kk">Драгонеро. Паладиндер аңызы</title>
   </programme>
-  <programme start="20261128130500 +0500" stop="20261128131500 +0500" channel="Balapan.kz">
+  <programme start="20261129130500 +0500" stop="20261129131500 +0500" channel="Balapan.kz">
     <title lang="kk">Тұлым</title>
-    <icon src="https://cdn02.balapan.tv/128x/2023/9/5/1693895109523.jpg" />
   </programme>
-  <programme start="20261128131500 +0500" stop="20261128133000 +0500" channel="Balapan.kz">
-    <title lang="kk">Маймылдар</title>
+  <programme start="20261129131500 +0500" stop="20261129143000 +0500" channel="Balapan.kz">
+    <title lang="kk">Қайсар Хэдвиг</title>
   </programme>
-  <programme start="20261128133000 +0500" stop="20261128135500 +0500" channel="Balapan.kz">
-    <title lang="kk">Мекард шары</title>
-    <icon src="https://cdn02.balapan.tv/128x/2026/11/19/1795085800_6afed5e8ca03e.jfif" />
+  <programme start="20261129143000 +0500" stop="20261129150000 +0500" channel="Balapan.kz">
+    <title lang="kk">Балдәурен</title>
   </programme>
-  <programme start="20261128135500 +0500" stop="20261128140500 +0500" channel="Balapan.kz">
-    <title lang="kk">Топо Джиджио</title>
-  </programme>
-  <programme start="20261128140500 +0500" stop="20261128143000 +0500" channel="Balapan.kz">
-    <title lang="kk">Элвин мен алақоржындар</title>
-    <icon src="https://cdn02.balapan.tv/128x/2025/5/14/1747224880273.jpg" />
-  </programme>
-  <programme start="20261128143000 +0500" stop="20261128150000 +0500" channel="Balapan.kz">
-    <title lang="kk">Дара бала</title>
-    <icon src="https://cdn02.balapan.tv/128x/2024/9/10/1725941404725.jpeg" />
-  </programme>
-  <programme start="20261128150000 +0500" stop="20261128151000 +0500" channel="Balapan.kz">
+  <programme start="20261129150000 +0500" stop="20261129151000 +0500" channel="Balapan.kz">
     <title lang="kk">Ырысты ыдыстар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/1/13/1610523872923.jpg" />
   </programme>
-  <programme start="20261128151000 +0500" stop="20261128153500 +0500" channel="Balapan.kz">
+  <programme start="20261129151000 +0500" stop="20261129153500 +0500" channel="Balapan.kz">
     <title lang="kk">Смурфтер</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/01/29/1769664005_697aee0546b90.jpg" />
   </programme>
-  <programme start="20261128153500 +0500" stop="20261128155000 +0500" channel="Balapan.kz">
+  <programme start="20261129153500 +0500" stop="20261129155000 +0500" channel="Balapan.kz">
     <title lang="kk">Тинипин әлемі</title>
   </programme>
-  <programme start="20261128155000 +0500" stop="20261128155500 +0500" channel="Balapan.kz">
+  <programme start="20261129155000 +0500" stop="20261129155500 +0500" channel="Balapan.kz">
     <title lang="kk">Бірге ойнап, бірге үйренейік!</title>
   </programme>
-  <programme start="20261128155500 +0500" stop="20261128161000 +0500" channel="Balapan.kz">
+  <programme start="20261129155500 +0500" stop="20261129161000 +0500" channel="Balapan.kz">
     <title lang="kk">Зерттеуші Зейін</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/01/15/1768488461_6968fe0d21416.jpeg" />
   </programme>
-  <programme start="20261128161000 +0500" stop="20261128162000 +0500" channel="Balapan.kz">
+  <programme start="20261129161000 +0500" stop="20261129162000 +0500" channel="Balapan.kz">
     <title lang="kk">Өнертапқыш</title>
+    <icon src="https://cdn02.balapan.tv/128x/2021/9/14/1631591031079.jpg" />
   </programme>
-  <programme start="20261128162000 +0500" stop="20261128163500 +0500" channel="Balapan.kz">
+  <programme start="20261129162000 +0500" stop="20261129163500 +0500" channel="Balapan.kz">
     <title lang="kk">Трансформер Тұлпар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/10/12/1634013998944.png" />
   </programme>
-  <programme start="20261128163500 +0500" stop="20261128165500 +0500" channel="Balapan.kz">
+  <programme start="20261129163500 +0500" stop="20261129165500 +0500" channel="Balapan.kz">
     <title lang="kk">Ойыншықтар</title>
     <icon src="https://cdn02.balapan.tv/128x/2021/6/3/1622694767045.jpg" />
   </programme>
-  <programme start="20261128165500 +0500" stop="20261128171000 +0500" channel="Balapan.kz">
+  <programme start="20261129165500 +0500" stop="20261129171000 +0500" channel="Balapan.kz">
     <title lang="kk">Кішкентай зерттеушілер</title>
   </programme>
-  <programme start="20261128171000 +0500" stop="20261128173500 +0500" channel="Balapan.kz">
+  <programme start="20261129171000 +0500" stop="20261129173500 +0500" channel="Balapan.kz">
     <title lang="kk">Драгонеро. Паладиндер аңызы</title>
   </programme>
-  <programme start="20261128173500 +0500" stop="20261128180000 +0500" channel="Balapan.kz">
-    <title lang="kk">Балдәурен</title>
+  <programme start="20261129173500 +0500" stop="20261129180000 +0500" channel="Balapan.kz">
+    <title lang="kk">Дара бала</title>
+    <icon src="https://cdn02.balapan.tv/128x/2024/9/10/1725941404725.jpeg" />
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128191500 +0500" channel="Balapan.kz">
-    <title lang="kk">Қайсар Хэдвиг</title>
+  <programme start="20261129180000 +0500" stop="20261129182500 +0500" channel="Balapan.kz">
+    <title lang="kk">Мекард шары</title>
+    <icon src="https://cdn02.balapan.tv/128x/2026/11/19/1795085800_6afed5e8ca03e.jfif" />
   </programme>
-  <programme start="20261128191500 +0500" stop="20261128193000 +0500" channel="Balapan.kz">
+  <programme start="20261129182500 +0500" stop="20261129185000 +0500" channel="Balapan.kz">
+    <title lang="kk">Құбыжықтар қожайыны</title>
+    <icon src="https://cdn02.balapan.tv/128x/2026/06/19/1781872421_6a353725e4a7d.jpg" />
+  </programme>
+  <programme start="20261129185000 +0500" stop="20261129190000 +0500" channel="Balapan.kz">
+    <title lang="kk">Топо Джиджио</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129191500 +0500" channel="Balapan.kz">
+    <title lang="kk">Диностер тобы</title>
+    <icon src="https://cdn02.balapan.tv/128x/2025/09/25/1758806042_68d5401acf942.png" />
+  </programme>
+  <programme start="20261129191500 +0500" stop="20261129193000 +0500" channel="Balapan.kz">
     <title lang="kk">Панда мен Ақбөкен</title>
     <icon src="https://cdn02.balapan.tv/128x/2025/8/30/1756561929591.jpg" />
   </programme>
-  <programme start="20261128193000 +0500" stop="20261128194500 +0500" channel="Balapan.kz">
+  <programme start="20261129193000 +0500" stop="20261129194500 +0500" channel="Balapan.kz">
     <title lang="kk">Маймылдар</title>
   </programme>
-  <programme start="20261128194500 +0500" stop="20261128201000 +0500" channel="Balapan.kz">
+  <programme start="20261129194500 +0500" stop="20261129201000 +0500" channel="Balapan.kz">
     <title lang="kk">Агент 203</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/06/05/1780637256_6a225e48397dd.jpg" />
   </programme>
-  <programme start="20261128201000 +0500" stop="20261128203500 +0500" channel="Balapan.kz">
+  <programme start="20261129201000 +0500" stop="20261129203500 +0500" channel="Balapan.kz">
     <title lang="kk">Жүзден жүйрік</title>
   </programme>
-  <programme start="20261128203500 +0500" stop="20261128205500 +0500" channel="Balapan.kz">
+  <programme start="20261129203500 +0500" stop="20261129205500 +0500" channel="Balapan.kz">
     <title lang="kk">Дарын мен Айзере</title>
   </programme>
-  <programme start="20261128205500 +0500" stop="20261128211000 +0500" channel="Balapan.kz">
+  <programme start="20261129205500 +0500" stop="20261129211000 +0500" channel="Balapan.kz">
     <title lang="kk">Лео мен Тиг</title>
   </programme>
-  <programme start="20261128211000 +0500" stop="20261128212500 +0500" channel="Balapan.kz">
+  <programme start="20261129211000 +0500" stop="20261129212500 +0500" channel="Balapan.kz">
     <title lang="kk">Күн шуақты отбасы</title>
     <icon src="https://cdn02.balapan.tv/128x/2026/07/09/1783595665_6a4f8291d0f2b.jpg" />
   </programme>
-  <programme start="20261128212500 +0500" stop="20261128214000 +0500" channel="Balapan.kz">
+  <programme start="20261129212500 +0500" stop="20261129214000 +0500" channel="Balapan.kz">
     <title lang="kk">Жігерлі достар</title>
     <icon src="https://cdn02.balapan.tv/128x/2024/12/23/1734947698691.jpg" />
   </programme>
-  <programme start="20261128214000 +0500" stop="20261128215500 +0500" channel="Balapan.kz">
+  <programme start="20261129214000 +0500" stop="20261129215500 +0500" channel="Balapan.kz">
     <title lang="kk">Сиқырлы бөлме</title>
     <icon src="https://cdn02.balapan.tv/128x/old/project/6/project_681.jpg" />
   </programme>
-  <programme start="20261128215500 +0500" stop="20261128225500 +0500" channel="Balapan.kz">
+  <programme start="20261129215500 +0500" stop="20261129225500 +0500" channel="Balapan.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="AbaiTV.kz">
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="AbaiTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128075500 +0500" channel="AbaiTV.kz">
+  <programme start="20261129070500 +0500" stop="20261129080000 +0500" channel="AbaiTV.kz">
     <title lang="kk">Uly dala sazy</title>
-    <desc lang="kk">2-бағдарлама</desc>
+    <desc lang="kk">3-бағдарлама</desc>
   </programme>
-  <programme start="20261128075500 +0500" stop="20261128082500 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Көне дәуір құпиялары.</title>
-    <desc lang="kk">7 - бөлім</desc>
-  </programme>
-  <programme start="20261128082500 +0500" stop="20261128085500 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Түркі әлемі.</title>
-    <desc lang="kk">Түркі ғалымдары</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2021/8/13/1628852120183.jpg" />
-  </programme>
-  <programme start="20261128085500 +0500" stop="20261128092000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Pro Art.</title>
-    <desc lang="kk">Сергей Иванович Калмыков</desc>
-  </programme>
-  <programme start="20261128092000 +0500" stop="20261128101000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Супертелескоп.</title>
-    <desc lang="kk">Ғалам шетіндегі миссия</desc>
-  </programme>
-  <programme start="20261128101000 +0500" stop="20261128110000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Бірегей</title>
-    <desc lang="kk">Жұмекен Нәжімеденов</desc>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128113000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">ЗЕРТХАНА</title>
-    <desc lang="kk">Пайдаланылған батареяларды қайта өңдеу және құрамындағы пайдалы заттарды бөліп алу</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2026/10/02/1790939743_6abf925fd3fc6.jpg" />
-  </programme>
-  <programme start="20261128113000 +0500" stop="20261128123000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Інжу-маржан.</title>
-    <desc lang="kk">Еділ мен Жайық</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/13/1702459420520.png" />
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128130000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Эпос.</title>
-    <desc lang="kk">Алтын сақа.</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790770912_6abcfee0195e8.jpg" />
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128133000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Өрнек.</title>
-    <desc lang="kk">Гүлнәз Жұмажанқызы</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/29/1790685316_6abbb084387e6.jpg" />
-  </programme>
-  <programme start="20261128133000 +0500" stop="20261128142000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Сарасөз.</title>
-    <desc lang="kk">Еркін Қыдыр</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790771034_6abcff5ab264d.jpg" />
-  </programme>
-  <programme start="20261128142000 +0500" stop="20261128152000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Жетісу Облыстық Дәнеш Рақышев атындағы филармониясы эстрада-симфониялық оркестрінің концерті</title>
-  </programme>
-  <programme start="20261128152000 +0500" stop="20261128170000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Алдар Көсе.</title>
-    <desc lang="kk">Көркем фильм</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/12/1702382148109.jpg" />
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128173000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">АШЫҚ АКАДЕМИЯ.</title>
-    <desc lang="kk">Эльмира Нұрғазиева</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2024/7/30/1722334337065.jpeg" />
-  </programme>
-  <programme start="20261128173000 +0500" stop="20261128180000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Шебер.</title>
-    <desc lang="kk">Архат Оразғалиев</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2020/7/18/1595085996826.jpg" />
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128190000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">ҰМЫТПАЙМЫЗ.</title>
-    <desc lang="kk">Аманғазы Кәріпжанұлы дайындаған бағдарламалар туралы</desc>
-  </programme>
-  <programme start="20261128190000 +0500" stop="20261128193000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">В ритме танца.</title>
-    <desc lang="kk">Казахский танец</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/12/1702382100690.jpg" />
-  </programme>
-  <programme start="20261128193000 +0500" stop="20261128200000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Ақын әлемі</title>
-    <desc lang="kk">Мақсат Дауылбай</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/29/1790685435_6abbb0fbb9825.jpg" />
-  </programme>
-  <programme start="20261128200000 +0500" stop="20261128210000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">ВЕЧНЫЕ ЦЕННОСТИ</title>
-    <desc lang="kk">Иван Жуков</desc>
+  <programme start="20261129080000 +0500" stop="20261129083000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Көшпенділер</title>
+    <desc lang="kk">Музыка өнері</desc>
     <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790777082_6abd16fa2cb78.PNG" />
   </programme>
-  <programme start="20261128210000 +0500" stop="20261128220000 +0500" channel="AbaiTV.kz">
+  <programme start="20261129083000 +0500" stop="20261129090000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Бір туынды</title>
+    <desc lang="kk">Жеңіс Кәкенұлы</desc>
+  </programme>
+  <programme start="20261129090000 +0500" stop="20261129093000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Менің кітапханам</title>
+    <desc lang="kk">Арайлым Ризақызы</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790770894_6abcfece01bac.jpg" />
+  </programme>
+  <programme start="20261129093000 +0500" stop="20261129103000 +0500" channel="AbaiTV.kz">
     <title lang="kk">Zaman art</title>
     <desc lang="kk">Көне аспаптардың заманауи келбеті</desc>
     <icon src="https://cdn02.qazaqstan.tv/128x/2025/5/19/1747667222349.png" />
   </programme>
-  <programme start="20261128220000 +0500" stop="20261128234000 +0500" channel="AbaiTV.kz">
+  <programme start="20261129103000 +0500" stop="20261129105500 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Сырлы саз</title>
+    <desc lang="kk">Оңтүстік өңірінің әншілік мектебі</desc>
+  </programme>
+  <programme start="20261129105500 +0500" stop="20261129112000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Мұра. Қалжан Ахун</title>
+  </programme>
+  <programme start="20261129112000 +0500" stop="20261129114500 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Кинокеңістік</title>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/10/02/1790939755_6abf926b1f991.jpg" />
+  </programme>
+  <programme start="20261129114500 +0500" stop="20261129124500 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Ұмытпаймыз</title>
+    <desc lang="kk">Аманғазы Кәріпжанұлы дайындаған бағдарламалар туралы</desc>
+  </programme>
+  <programme start="20261129124500 +0500" stop="20261129130500 +0500" channel="AbaiTV.kz">
+    <title lang="kk">В ритме танцы</title>
+    <desc lang="kk">Спортивно-бальные танцы</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/12/1702382100690.jpg" />
+  </programme>
+  <programme start="20261129130500 +0500" stop="20261129141000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Вечные ценности</title>
+    <desc lang="kk">Иван Жуков</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790777082_6abd16fa2cb78.PNG" />
+  </programme>
+  <programme start="20261129141000 +0500" stop="20261129152000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">«Япурай» хор-спектаклі</title>
+  </programme>
+  <programme start="20261129152000 +0500" stop="20261129170000 +0500" channel="AbaiTV.kz">
     <title lang="kk">Қараш-қараш оқиғасы</title>
     <desc lang="kk">Көркем фильм</desc>
     <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/12/1702382148109.jpg" />
   </programme>
-  <programme start="20261128234000 +0500" stop="20261129005000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">Шексіздік</title>
+  <programme start="20261129170000 +0500" stop="20261129180000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">ҮРКЕР</title>
+    <desc lang="kk">Сафина Ақтайдың «Ганин» романын талдау</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/30/1790771321_6abd00790420c.jpg" />
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129183000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">ӨРНЕК</title>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/29/1790685316_6abbb084387e6.jpg" />
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129193000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">ПАЙЫМ</title>
+    <desc lang="kk">Сөздің салмағы: қоғамды сөз өзгерте ала ма?</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2025/12/15/1765787051_693fc5ab5b7ea.jpg" />
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Бір елдің перзенттері</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">АЛ АРХИВ НЕ ДЕЙДІ?</title>
+    <desc lang="kk">Қазақстан қалай одақтас республика болды?</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/10/29/1793279645_6ae3469d7d7ff.jpeg" />
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129210000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">ЖАСАМПАЗ ҰЛТ</title>
+    <desc lang="kk">Сана мен сандық технологиясы</desc>
+  </programme>
+  <programme start="20261129210000 +0500" stop="20261129223000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">ҚОСАЛҚА</title>
+    <desc lang="kk">Жәния Естайқызы, Алмат Сайжан, Жанар Жүсіп</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/29/1790685451_6abbb10bb4f13.jpg" />
+  </programme>
+  <programme start="20261129223000 +0500" stop="20261129230000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Ақын әлемі</title>
+    <desc lang="kk">Мақсат Дауылбай</desc>
+    <icon src="https://cdn02.qazaqstan.tv/128x/2026/09/29/1790685435_6abbb0fbb9825.jpg" />
+  </programme>
+  <programme start="20261129230000 +0500" stop="20261130000000 +0500" channel="AbaiTV.kz">
+    <title lang="kk">Шексіздік. 2-бөлім.</title>
     <desc lang="kk">Деректі фильм</desc>
     <icon src="https://cdn02.qazaqstan.tv/128x/2023/12/12/1702382148109.jpg" />
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="Qazsport.kz">
+  <programme start="20261129000000 +0500" stop="20261129010000 +0500" channel="AbaiTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128080000 +0500" channel="Qazsport.kz">
-    <title lang="kk">УЕФА Еуропа және Конференция Лигасының шолуы</title>
-    <desc lang="kk">Футбол</desc>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="Qazsport.kz">
+    <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128080000 +0500" stop="20261128094000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Мәнерлеп сырғанау</title>
-    <desc lang="kk">Гран-при. Мұздағы би. Еркін бағдарлама</desc>
+  <programme start="20261129070500 +0500" stop="20261129085000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Славия Прага (Чехия) – Вильярреал (Испания)</title>
+    <desc lang="kk">Футбол. УЕФА Чемпиондар Лигасы. 5 тур</desc>
   </programme>
-  <programme start="20261128094000 +0500" stop="20261128100000 +0500" channel="Qazsport.kz">
+  <programme start="20261129085000 +0500" stop="20261129090500 +0500" channel="Qazsport.kz">
     <title lang="kk">Sport review</title>
     <desc lang="kk">Ақпараттық-сараптамалық бағдарламасы</desc>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128120000 +0500" channel="Qazsport.kz">
+  <programme start="20261129090500 +0500" stop="20261129113000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Мәнерлеп сырғанау</title>
+    <desc lang="kk">Гран-при. Гала-концерт</desc>
+  </programme>
+  <programme start="20261129113000 +0500" stop="20261129114000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Cабах (Әзербайжан) – Барселона (Испания) ойынының шолуы</title>
+    <desc lang="kk">Футбол. УЕФА Чемпиондар Лигасы. 5 тур</desc>
+  </programme>
+  <programme start="20261129114000 +0500" stop="20261129122000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Шорт-трек</title>
+    <desc lang="kk">Әлемдік тур кезеңі</desc>
+  </programme>
+  <programme start="20261129122000 +0500" stop="20261129123500 +0500" channel="Qazsport.kz">
+    <title lang="kk">Sport review</title>
+    <desc lang="kk">Ақпараттық-сараптамалық бағдарламасы</desc>
+  </programme>
+  <programme start="20261129123500 +0500" stop="20261129130000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Шорт-трек</title>
+    <desc lang="kk">Әлемдік тур кезеңі</desc>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129134500 +0500" channel="Qazsport.kz">
+    <title lang="kk">Шорт-трек</title>
+    <desc lang="kk">Әлемдік тур кезеңі</desc>
+  </programme>
+  <programme start="20261129134500 +0500" stop="20261129140000 +0500" channel="Qazsport.kz">
+    <title lang="kk">ПСЖ (Франция) – Рома (Италия) ойынының шолуы</title>
+    <desc lang="kk">Футбол. УЕФА Чемпиондар Лигасы. 5 тур</desc>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129153500 +0500" channel="Qazsport.kz">
     <title lang="kk">Таеквондо</title>
     <desc lang="kk">Гран-при</desc>
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128123000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Pro hockey</title>
-    <desc lang="kk">3-шығарылым</desc>
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128142000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Мәнерлеп сырғанау</title>
-    <desc lang="kk">Гран-при. Әйелдер. Еркін бағдарлама</desc>
-  </programme>
-  <programme start="20261128142000 +0500" stop="20261128150000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Qazsport алаңы</title>
-    <desc lang="kk">Қазақ каратесінің алтын дәуірі</desc>
-  </programme>
-  <programme start="20261128150000 +0500" stop="20261128191000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Таеквондо</title>
-    <desc lang="kk">Гран-при</desc>
-  </programme>
-  <programme start="20261128191000 +0500" stop="20261128193000 +0500" channel="Qazsport.kz">
+  <programme start="20261129153500 +0500" stop="20261129155000 +0500" channel="Qazsport.kz">
     <title lang="kk">Sport review</title>
     <desc lang="kk">Ақпараттық-сараптамалық бағдарламасы</desc>
   </programme>
-  <programme start="20261128193000 +0500" stop="20261128210000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Оңтүстік Корея - Қазақстан</title>
-    <desc lang="kk">Гандбол. Азия Чемпионаты (Әйелдер)</desc>
+  <programme start="20261129155000 +0500" stop="20261129183000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Нефтехимик (Нижнекамск) - Барыс (Астана)</title>
+    <desc lang="kk">Хоккей. ҚХЛ</desc>
   </programme>
-  <programme start="20261128210000 +0500" stop="20261128212000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Sport review</title>
-    <desc lang="kk">Ақпараттық-сараптамалық бағдарламасы</desc>
-  </programme>
-  <programme start="20261128212000 +0500" stop="20261128215000 +0500" channel="Qazsport.kz">
+  <programme start="20261129183000 +0500" stop="20261129185500 +0500" channel="Qazsport.kz">
     <title lang="kk">УЕФА Чемпиондар Лигасының журналы</title>
     <desc lang="kk">Футбол</desc>
   </programme>
-  <programme start="20261128215000 +0500" stop="20261129000000 +0500" channel="Qazsport.kz">
-    <title lang="kk">Торино - Лацио</title>
-    <desc lang="kk">Футбол. Италия чемпионаты. 12 тур</desc>
+  <programme start="20261129185500 +0500" stop="20261129205500 +0500" channel="Qazsport.kz">
+    <title lang="kk">Берел - Қуаныш</title>
+    <desc lang="kk">Волейбол. Қазақстан чемпионаты (Әйелдер)</desc>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="AqjaiyqTV.kz">
+  <programme start="20261129205500 +0500" stop="20261129224000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Интер (Италия) – Штутгарт (Германия)</title>
+    <desc lang="kk">УЕФА Чемпиондар Лигасы. 5 тур</desc>
+  </programme>
+  <programme start="20261129224000 +0500" stop="20261129231500 +0500" channel="Qazsport.kz">
+    <title lang="kk">Qazsport алаңы</title>
+    <desc lang="kk">Қазақ каратесінің алтын дәуірі</desc>
+  </programme>
+  <programme start="20261129231500 +0500" stop="20261130010000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Сельта (Испания) – Борнмут (Англия)</title>
+    <desc lang="kk">Футбол. УЕФА Еуропа Лигасы. 5 тур.</desc>
+  </programme>
+  <programme start="20261129010000 +0500" stop="20261129020000 +0500" channel="Qazsport.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="AqjaiyqTV.kz">
     <title lang="kk">ӘНҰРАН</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128073500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ЖӘДІГЕР"</title>
-  </programme>
-  <programme start="20261128073500 +0500" stop="20261128090000 +0500" channel="AqjaiyqTV.kz">
+  <programme start="20261129070500 +0500" stop="20261129091500 +0500" channel="AqjaiyqTV.kz">
     <title lang="kk">"ЗАМАНДАСТАР" ТЕЛЕХИКАЯСЫ</title>
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128093000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"AQJAIYQ AQPARAT". Ақпараттық бағдарлама. Қайталау</title>
+  <programme start="20261129091500 +0500" stop="20261129110000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"ЖҮРЕГІҢНЕН БІР ОРЫН БЕР" КОНЦЕРТІ</title>
   </programme>
-  <programme start="20261128093000 +0500" stop="20261128100000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"AQJAIYQ AQPARAT". Информационная программа. Повтор</title>
+  <programme start="20261129110000 +0500" stop="20261129112000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Арнайы шығарылым</title>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128104500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ФАЗИЛЕТ" ТЕЛЕХИКАЯСЫ</title>
+  <programme start="20261129112000 +0500" stop="20261129113000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"МЕНІҢ ОТАНЫМ – ҚАЗАҚСТАН"</title>
   </programme>
-  <programme start="20261128104500 +0500" stop="20261128111500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ВРЕМЯ ВАШЕГО ВОПРОСА"</title>
+  <programme start="20261129113000 +0500" stop="20261129115000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Специальный выпуск</title>
   </programme>
-  <programme start="20261128111500 +0500" stop="20261128113500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ЦИФРЛЫ АЙМАҚ"</title>
-  </programme>
-  <programme start="20261128113500 +0500" stop="20261128131000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">ЖАРҚЫН ЖҮЗДЕСУ</title>
-  </programme>
-  <programme start="20261128131000 +0500" stop="20261128170000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ШЕТЕЛДЕГІ ҚАЗАҚ БАЛАЛАРЫ"</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128183500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ТОПЫРАҚ ПЕН ХАУА" ТЕЛЕХИКАЯСЫ</title>
-  </programme>
-  <programme start="20261128183500 +0500" stop="20261128185500 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ТОПЖАРҒАН". Танымдық бағдарлама</title>
-  </programme>
-  <programme start="20261128185500 +0500" stop="20261128193000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"АЛДАСПАН"</title>
-  </programme>
-  <programme start="20261128193000 +0500" stop="20261128200000 +0500" channel="AqjaiyqTV.kz">
-    <title lang="kk">"ЖАНЫМНЫҢ ЖАҒАЛАУЫ". Мәдени-танымдық хабар</title>
-  </programme>
-  <programme start="20261128200000 +0500" stop="20261129000000 +0500" channel="AqjaiyqTV.kz">
+  <programme start="20261129115000 +0500" stop="20261129170000 +0500" channel="AqjaiyqTV.kz">
     <title lang="kk">"ШАЛҚАР ШАБЫТ". Концерттік бағдарлама</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129170000 +0500" stop="20261129172000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Арнайы шығарылым</title>
+  </programme>
+  <programme start="20261129172000 +0500" stop="20261129173000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"МЕНІҢ ОТАНЫМ – ҚАЗАҚСТАН"</title>
+  </programme>
+  <programme start="20261129173000 +0500" stop="20261129175000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Специальный выпуск</title>
+  </programme>
+  <programme start="20261129175000 +0500" stop="20261129193000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"ШАЛҚАР ШАБЫТ". Концерттік бағдарлама</title>
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"БІЗДІҢ ПОДКАСТ"</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Арнайы шығарылым</title>
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129210000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Специальный выпуск</title>
+  </programme>
+  <programme start="20261129210000 +0500" stop="20261129212000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"ЖӘДІГЕР"</title>
+  </programme>
+  <programme start="20261129212000 +0500" stop="20261129220000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"ДОРОГА ЖИЗНИ"</title>
+  </programme>
+  <programme start="20261129220000 +0500" stop="20261129223000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Арнайы шығарылым</title>
+  </programme>
+  <programme start="20261129223000 +0500" stop="20261130223000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"САЙЛАУ-2026". Специальный выпуск</title>
+  </programme>
+  <programme start="20261129223000 +0500" stop="20261130000000 +0500" channel="AqjaiyqTV.kz">
+    <title lang="kk">"ЗАМАНДАСТАР" ТЕЛЕХИКАЯСЫ</title>
+  </programme>
+  <programme start="20261129000000 +0500" stop="20261129010000 +0500" channel="AqjaiyqTV.kz">
     <title lang="kk">ӘНҰРАН</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128073000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">ЖАҢАЛЫҚТАР</title>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">ӘНҰРАН</title>
   </programme>
-  <programme start="20261128073000 +0500" stop="20261128080000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">НОВОСТИ</title>
+  <programme start="20261129070500 +0500" stop="20261129090000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАН АНА"</title>
   </programme>
-  <programme start="20261128080000 +0500" stop="20261128090000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ӨНЕР ТЕҢІЗІНДЕГІ ТОЛҚЫНДАСТАР"</title>
-  </programme>
-  <programme start="20261128090000 +0500" stop="20261128103000 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129090000 +0500" stop="20261129103000 +0500" channel="AqtobeTV.kz">
     <title lang="kk">"ТОПЫРАҚ ПЕН ХАУА-2"</title>
   </programme>
-  <programme start="20261128103000 +0500" stop="20261128113000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ҚОҒАМ ҮНІ"</title>
-  </programme>
-  <programme start="20261128113000 +0500" stop="20261128115000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ЖАС ДАРЫН"</title>
-  </programme>
-  <programme start="20261128115000 +0500" stop="20261128121000 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129103000 +0500" stop="20261129110000 +0500" channel="AqtobeTV.kz">
     <title lang="kk">"ТӘУЕКЕЛ-2"</title>
   </programme>
-  <programme start="20261128121000 +0500" stop="20261128122500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"АДАЛ ЕҢБЕК"</title>
+  <programme start="20261129110000 +0500" stop="20261129111000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАҢАЛЫҚТАР" АРНАЙЫ ШЫҒАРЫЛЫМ</title>
   </programme>
-  <programme start="20261128122500 +0500" stop="20261128130000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"СӘТІ ТҮСКЕН СҰҚБАТ"</title>
+  <programme start="20261129111000 +0500" stop="20261129112000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"НОВОСТИ" СПЕЦИАЛЬНЫЙ ВЫПУСК</title>
   </programme>
-  <programme start="20261128130000 +0500" stop="20261128131500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"АЛТЫН ҰЯ"</title>
+  <programme start="20261129112000 +0500" stop="20261129114500 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАС ДАРЫН"</title>
   </programme>
-  <programme start="20261128131500 +0500" stop="20261128170000 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129114500 +0500" stop="20261129120000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЕР ТАРҒЫН"</title>
+  </programme>
+  <programme start="20261129120000 +0500" stop="20261129130000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ҚОҒАМ ҮНІ"</title>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129131000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАҢАЛЫҚТАР" АРНАЙЫ ШЫҒАРЫЛЫМ</title>
+  </programme>
+  <programme start="20261129131000 +0500" stop="20261129132000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"НОВОСТИ" СПЕЦИАЛЬНЫЙ ВЫПУСК</title>
+  </programme>
+  <programme start="20261129132000 +0500" stop="20261129170000 +0500" channel="AqtobeTV.kz">
     <title lang="kk">"ШАБДАЛЫ"</title>
   </programme>
-  <programme start="20261128170000 +0500" stop="20261128180000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"АҚПАРАТТЫҚ САҒАТ"</title>
+  <programme start="20261129170000 +0500" stop="20261129171000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАҢАЛЫҚТАР" АРНАЙЫ ШЫҒАРЫЛЫМ</title>
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128183000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ҰЛЫ ДАЛА МҰРАСЫ"</title>
+  <programme start="20261129171000 +0500" stop="20261129172000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"НОВОСТИ" СПЕЦИАЛЬНЫЙ ВЫПУСК</title>
   </programme>
-  <programme start="20261128183000 +0500" stop="20261128190000 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129172000 +0500" stop="20261129181500 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"БЕСТІҢ ШАЙЫ"</title>
+  </programme>
+  <programme start="20261129181500 +0500" stop="20261129183000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАРЫҚ СӘУЛЕ"</title>
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129190000 +0500" channel="AqtobeTV.kz">
     <title lang="kk">«ЖАС STAR»</title>
   </programme>
-  <programme start="20261128190000 +0500" stop="20261128191000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ТЕАТР ТЫНЫСЫ"</title>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"АПТА ТЫНЫСЫ"</title>
   </programme>
-  <programme start="20261128191000 +0500" stop="20261128191500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"САЗДЫ СӘЛЕМ"</title>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"АПТА ТЫНЫСЫ"</title>
   </programme>
-  <programme start="20261128191500 +0500" stop="20261128200500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ЖЕЛІДЕ 103"</title>
+  <programme start="20261129200000 +0500" stop="20261129202000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ШАНХАЙ ЫНТЫМАҚТАСТЫҚ ҰЙЫМЫ. ЕУРАЗИЯ ДИАЛОГЫ"</title>
   </programme>
-  <programme start="20261128200500 +0500" stop="20261128205000 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ШАБДАЛЫ"</title>
+  <programme start="20261129202000 +0500" stop="20261129203500 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"ЖАҢАЛЫҚТАР" АРНАЙЫ ШЫҒАРЫЛЫМ</title>
   </programme>
-  <programme start="20261128205000 +0500" stop="20261128233500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ҚАЗАҚША PODCAST"</title>
+  <programme start="20261129203500 +0500" stop="20261129205000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"НОВОСТИ" СПЕЦИАЛЬНЫЙ ВЫПУСК</title>
   </programme>
-  <programme start="20261128233500 +0500" stop="20261128235500 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129205000 +0500" stop="20261129222500 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"VOICE OF TURAN"</title>
+  </programme>
+  <programme start="20261129222500 +0500" stop="20261129233000 +0500" channel="AqtobeTV.kz">
+    <title lang="kk">"АДАМҒА ДЕГЕН ІЛТИФАТ"</title>
+  </programme>
+  <programme start="20261129233000 +0500" stop="20261129235500 +0500" channel="AqtobeTV.kz">
     <title lang="kk">"ӘНДІGROUND"</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129005500 +0500" channel="AqtobeTV.kz">
+  <programme start="20261129235500 +0500" stop="20261130005500 +0500" channel="AqtobeTV.kz">
     <title lang="kk">ӘНҰРАН</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="AtyrauTV.kz">
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="AtyrauTV.kz">
     <title lang="kk">Әнұран, Аңдатпа</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128080500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ГАУҺАРТАС" - мәдени-танымдық бағдарлама. (Qazaqstan Ұлттық телеарнасы-2023)</title>
+  <programme start="20261129070500 +0500" stop="20261129083500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ЖАРҚЫН ЖҮЗДЕСУ" - мәдени-танымдық бағдарлама. (Qazaqstan Ұлттық телеарнасы-2024)</title>
   </programme>
-  <programme start="20261128080500 +0500" stop="20261128081500 +0500" channel="AtyrauTV.kz">
+  <programme start="20261129083500 +0500" stop="20261129084500 +0500" channel="AtyrauTV.kz">
     <title lang="kk">"КӨҢІЛДІ КӨКӨНІСТЕР" - анимация. (Balapan телеарнасы)</title>
   </programme>
-  <programme start="20261128081500 +0500" stop="20261128084500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">«ЖАҢАЛЫҚТАР» - ақпараттық бағдарлама</title>
-  </programme>
-  <programme start="20261128084500 +0500" stop="20261128091500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">«НОВОСТИ» - информационная программа</title>
-  </programme>
-  <programme start="20261128091500 +0500" stop="20261128100000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"КҮМІС КӨМЕЙ", Ұлттық музыкалық-танымдық бағдарлама</title>
-  </programme>
-  <programme start="20261128100000 +0500" stop="20261128101500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ХРАНИТЕЛИ ТЕАТРА", деректі фильм</title>
-  </programme>
-  <programme start="20261128101500 +0500" stop="20261128105000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ӨЗЕКТІ" - қоғамдық-саяси бағдарлама, қайталау</title>
-  </programme>
-  <programme start="20261128105000 +0500" stop="20261128113500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"АНАМ АНКАРА", телехикая, 44 бөлім (Түркия)</title>
-  </programme>
-  <programme start="20261128113500 +0500" stop="20261128123000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ФАЗИЛЕТ ХАНЫМ", телехикая, 2 маусым, 103 бөлім (Түркия)</title>
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128133000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"САНА" - әлеуметтік-қоғамдық ток шоу (Abaı ТВ)</title>
-  </programme>
-  <programme start="20261128133000 +0500" stop="20261128170000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"АУЫЛЫМ" -ақпаратты-танымдық бағдарлама</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128170500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">Аңдатпа</title>
-  </programme>
-  <programme start="20261128170500 +0500" stop="20261128173500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ШАҢЫРАҚ СЫРЫ" - ақпаратты-танымдық бағдарлама</title>
-  </programme>
-  <programme start="20261128173500 +0500" stop="20261128180500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">" 102.0 FM". ақпаратты танымдық бағдарлама</title>
-  </programme>
-  <programme start="20261128180500 +0500" stop="20261128181500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"БАЛАПАН ЖӘНЕ ОНЫҢ ДОСТАРЫ" - анимациялық мультфильм. (Balapan телеарнасы, 2013 ж.)</title>
-  </programme>
-  <programme start="20261128181500 +0500" stop="20261128184000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ЕЛ ҮШІН" - қоғамдық-саяси бағдарлама</title>
-  </programme>
-  <programme start="20261128184000 +0500" stop="20261128190000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ЖҰМЫСЫМ ОСЫНДАЙ" - танымдық бағдарлама, қайталау</title>
-  </programme>
-  <programme start="20261128190000 +0500" stop="20261128192000 +0500" channel="AtyrauTV.kz">
+  <programme start="20261129084500 +0500" stop="20261129090500 +0500" channel="AtyrauTV.kz">
     <title lang="kk">"АТАМЕКЕН" - әлеуметтік бағдарлама</title>
   </programme>
-  <programme start="20261128192000 +0500" stop="20261128194000 +0500" channel="AtyrauTV.kz">
+  <programme start="20261129090500 +0500" stop="20261129095500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"КҮМІС КӨМЕЙ", Ұлттық музыкалық-танымдық бағдарлама</title>
+  </programme>
+  <programme start="20261129095500 +0500" stop="20261129101000 +0500" channel="AtyrauTV.kz">
     <title lang="kk">"ДОС БОЛАЙЫҚ!" - подкаст</title>
   </programme>
-  <programme start="20261128194000 +0500" stop="20261128200000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"АРНАЙЫ ЖОБА" -ақпаратты - сараптамалық бағдарлама</title>
-  </programme>
-  <programme start="20261128200000 +0500" stop="20261128203000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"ДАРЫН" - интелектуалдық теле жоба</title>
-  </programme>
-  <programme start="20261128203000 +0500" stop="20261128214000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">"КӨҢІЛ ТОЛҚЫНЫ", С.Тұрысбековтың шығармашылық кеші</title>
-  </programme>
-  <programme start="20261128214000 +0500" stop="20261128234000 +0500" channel="AtyrauTV.kz">
+  <programme start="20261129101000 +0500" stop="20261129103500 +0500" channel="AtyrauTV.kz">
     <title lang="kk">"06 АЙМАҚ" - ойын-сауықтық бағдарлама</title>
   </programme>
-  <programme start="20261128234000 +0500" stop="20261128235500 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">ӘН ШАШУ</title>
+  <programme start="20261129103500 +0500" stop="20261129105500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"АРНАЙЫ ЖОБА" -ақпаратты - сараптамалық бағдарлама</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129000000 +0500" channel="AtyrauTV.kz">
-    <title lang="kk">Аңдатпа, Әнұран</title>
+  <programme start="20261129105500 +0500" stop="20261129123000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ФАЗИЛЕТ ХАНЫМ", телехикая, 2 маусым, 104, 105 бөлім (Түркия)</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070200 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Әнұран</title>
+  <programme start="20261129123000 +0500" stop="20261129133000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"САНА" - әлеуметтік-қоғамдық ток шоу (Abaı ТВ)</title>
   </programme>
-  <programme start="20261128070200 +0500" stop="20261128090000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Заманауи музыка жүлдесі</title>
+  <programme start="20261129133000 +0500" stop="20261129170000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"MӘДЕНИЕТ" - ақпараттық танымдық бағдарлама</title>
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128110000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Сәлем, әлем!</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128115000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Бақыттың кілті</title>
-  </programme>
-  <programme start="20261128115000 +0500" stop="20261128120000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Балапан және оның достары</title>
-  </programme>
-  <programme start="20261128120000 +0500" stop="20261128122000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">1 Студия</title>
-  </programme>
-  <programme start="20261128122000 +0500" stop="20261128123500 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Наш милый доктор</title>
-  </programme>
-  <programme start="20261128123500 +0500" stop="20261128130000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Ғажайып өлке</title>
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128133000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Парақтар сөйлесін</title>
-  </programme>
-  <programme start="20261128133000 +0500" stop="20261128150000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Шырағың сөнбесін</title>
-  </programme>
-  <programme start="20261128150000 +0500" stop="20261128180000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Техникалық үзіліс</title>
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128183000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Талбесік</title>
-  </programme>
-  <programme start="20261128183000 +0500" stop="20261128201000 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Әуен әлемі</title>
-  </programme>
-  <programme start="20261128201000 +0500" stop="20261128224500 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Жерұйық</title>
-  </programme>
-  <programme start="20261128224500 +0500" stop="20261128234500 +0500" channel="ErtisTV.kz">
-    <title lang="kk">Көңіл толқыны</title>
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="JambylTV.kz">
-    <title lang="kk">Арнаның ашылуы</title>
-  </programme>
-  <programme start="20261128070500 +0500" stop="20261128080000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ФЕРИХА</title>
-  </programme>
-  <programme start="20261128080000 +0500" stop="20261128090000 +0500" channel="JambylTV.kz">
-    <title lang="kk">САНА</title>
-  </programme>
-  <programme start="20261128090000 +0500" stop="20261128094500 +0500" channel="JambylTV.kz">
-    <title lang="kk">КӨНІЛДІ ЖЕКСЕНБІ</title>
-  </programme>
-  <programme start="20261128094500 +0500" stop="20261128100000 +0500" channel="JambylTV.kz">
-    <title lang="kk">КӨҢІЛДІ КӨЛІКТЕР</title>
-  </programme>
-  <programme start="20261128100000 +0500" stop="20261128101500 +0500" channel="JambylTV.kz">
-    <title lang="kk">ПАТРИОТ</title>
-  </programme>
-  <programme start="20261128101500 +0500" stop="20261128110000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ЗАМАНДАСТАР</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128114000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ҒАСЫРЛАР ПЕРНЕСІ</title>
-  </programme>
-  <programme start="20261128114000 +0500" stop="20261128123000 +0500" channel="JambylTV.kz">
-    <title lang="kk">КЕК ЖОЛЫНДА</title>
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128130000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ВАЖНЫЙ РАЗГОВОР</title>
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128133000 +0500" channel="JambylTV.kz">
-    <title lang="kk">АҢЫЗДЫҢ АҚИҚАТЫ</title>
-  </programme>
-  <programme start="20261128133000 +0500" stop="20261128140000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ҰЛТ САУЛЫҒЫ</title>
-  </programme>
-  <programme start="20261128140000 +0500" stop="20261128170000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ТЕХНИКАЛЫҚ ҮЗІЛІС</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128170500 +0500" channel="JambylTV.kz">
+  <programme start="20261129170000 +0500" stop="20261129170500 +0500" channel="AtyrauTV.kz">
     <title lang="kk">Аңдатпа</title>
   </programme>
-  <programme start="20261128170500 +0500" stop="20261128180000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ФЕРИХА</title>
+  <programme start="20261129170500 +0500" stop="20261129173500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ОНЛАЙН ЕМХАНА" - ақпаратты танымдық бағдарлама</title>
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128183000 +0500" channel="JambylTV.kz">
-    <title lang="kk">САРАПТАЙМ</title>
+  <programme start="20261129173500 +0500" stop="20261129181000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">" 102.0 FM". ақпаратты танымдық бағдарлама</title>
   </programme>
-  <programme start="20261128183000 +0500" stop="20261128190000 +0500" channel="JambylTV.kz">
-    <title lang="kk">СОБЫТИЯ НЕДЕЛИ</title>
+  <programme start="20261129181000 +0500" stop="20261129182000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"БАЛАПАН ЖӘНЕ ОНЫҢ ДОСТАРЫ" - анимациялық мультфильм. (Balapan телеарнасы, 2013 ж.)</title>
   </programme>
-  <programme start="20261128190000 +0500" stop="20261128193000 +0500" channel="JambylTV.kz">
-    <title lang="kk">МҮМКІН ЕМЕС</title>
+  <programme start="20261129182000 +0500" stop="20261129184500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ТЕКТІЛІК" - ақпаратты-танымдық бағдарлама</title>
   </programme>
-  <programme start="20261128193000 +0500" stop="20261128200000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ТАРАЗ. ТҰЛҒА. ТАЛАНТ</title>
+  <programme start="20261129184500 +0500" stop="20261129190000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"КӨҢІЛ ТОЛҚЫНЫ"</title>
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128203000 +0500" channel="JambylTV.kz">
-    <title lang="kk">БАҚЫТ МЕКЕНІ</title>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ДАРЫН" - интелектуалдық теле жоба</title>
   </programme>
-  <programme start="20261128203000 +0500" stop="20261128213000 +0500" channel="JambylTV.kz">
-    <title lang="kk">КҮМІС КӨМЕЙ</title>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">АПТА - ақпараттық - сараптамалық бағдарлама</title>
   </programme>
-  <programme start="20261128213000 +0500" stop="20261128230000 +0500" channel="JambylTV.kz">
-    <title lang="kk">ЗАМАНДАСТАР</title>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"АТЫРАУ ЖАСТАРЫ" - танымдық бағдарлама</title>
   </programme>
-  <programme start="20261128230000 +0500" stop="20261128235500 +0500" channel="JambylTV.kz">
-    <title lang="kk">АЙНАЛДЫМ ҚАЗАҚ ДЕГЕН ХАЛЫҚТАН</title>
+  <programme start="20261129203000 +0500" stop="20261129204500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">«ЖАҢАЛЫҚТАР» - ақпараттық бағдарлама</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129005500 +0500" channel="JambylTV.kz">
+  <programme start="20261129204500 +0500" stop="20261129210000 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">«НОВОСТИ» - информационная программа</title>
+  </programme>
+  <programme start="20261129210000 +0500" stop="20261129223500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"VOICE OF TURAN", (Халықаралық қазақ әндері фестивалі)</title>
+  </programme>
+  <programme start="20261129223500 +0500" stop="20261129233500 +0500" channel="AtyrauTV.kz">
+    <title lang="kk">"ФАЗИЛЕТ ХАНЫМ", телехикая, 2 маусым, 106, 107 бөлім (Түркия)</title>
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070200 +0500" channel="ErtisTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">Әнұран</title>
+  <programme start="20261129070200 +0500" stop="20261129082500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Бүркіт пен Аишаның концерті</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128072500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"КӨКШЕ ӘУЕНДЕРІ"</title>
+  <programme start="20261129082500 +0500" stop="20261129090000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Умай</title>
   </programme>
-  <programme start="20261128072500 +0500" stop="20261128073000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  <programme start="20261129090000 +0500" stop="20261129110000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сәлем, әлем!</title>
   </programme>
-  <programme start="20261128073000 +0500" stop="20261128090000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"КОНЦЕРТ"</title>
+  <programme start="20261129110000 +0500" stop="20261129110500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128093000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"KÓKSHE AQPARAT" Ақпараттық бағдарлама</title>
+  <programme start="20261129110500 +0500" stop="20261129111000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128093000 +0500" stop="20261128100000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ҮЗДІК ҚОЙЫЛЫМ" м/х 4 бөлім</title>
+  <programme start="20261129111000 +0500" stop="20261129120000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Бақыттың кілті</title>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128103000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"KÓKSHE AQPARAT" Информационная программа</title>
+  <programme start="20261129120000 +0500" stop="20261129122000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">1 Студия</title>
   </programme>
-  <programme start="20261128103000 +0500" stop="20261128120000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТОПЫРАҚ ПЕН ХАУА". Телехикая 5,6 бөлім</title>
+  <programme start="20261129122000 +0500" stop="20261129123500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Наш милый доктор</title>
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128120500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  <programme start="20261129123500 +0500" stop="20261129130000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Көрікті мекен</title>
   </programme>
-  <programme start="20261128120500 +0500" stop="20261128121500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"МИСС КӘУСАР" 13,14,15 бөлім</title>
+  <programme start="20261129130000 +0500" stop="20261129131000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128121500 +0500" stop="20261128122500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">«НАРОДНАЯ СТРОЙКА» ақпараттық бағдарлама</title>
+  <programme start="20261129131000 +0500" stop="20261129132000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128122500 +0500" stop="20261128124500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ДИАЛОГ ДНЯ". Ақпараттық-саяси бағдарлама</title>
+  <programme start="20261129132000 +0500" stop="20261129144500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Шырағың сөнбесін</title>
   </programme>
-  <programme start="20261128124500 +0500" stop="20261128125500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ПРО АГРО" ақпараттық бағдарлама</title>
+  <programme start="20261129144500 +0500" stop="20261129150000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Жерұйык</title>
   </programme>
-  <programme start="20261128125500 +0500" stop="20261128130000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  <programme start="20261129150000 +0500" stop="20261129180000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Техникалық үзіліс</title>
   </programme>
-  <programme start="20261128130000 +0500" stop="20261128133000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ҮЗДІК ҚОЙЫЛЫМ" м/х 5 бөлім</title>
+  <programme start="20261129180000 +0500" stop="20261129181500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128133000 +0500" stop="20261128134000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"БРЕНД АҚМОЛА" ақпараттық бағдарлама</title>
+  <programme start="20261129181500 +0500" stop="20261129183000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128134000 +0500" stop="20261128140000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"КӨКШЕ ӘУЕНДЕРІ"</title>
+  <programme start="20261129183000 +0500" stop="20261129190000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Ат үстіндегі әңгіме</title>
   </programme>
-  <programme start="20261128140000 +0500" stop="20261128170000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕХНИКАЛЫҚ ҮЗІЛІС"</title>
+  <programme start="20261129190000 +0500" stop="20261129194000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">ОйLike</title>
   </programme>
-  <programme start="20261128170000 +0500" stop="20261128183000 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"КОНЦЕРТ"</title>
+  <programme start="20261129194000 +0500" stop="20261129210000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Махаббат бекеті</title>
   </programme>
-  <programme start="20261128183000 +0500" stop="20261128185100 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"МИСС КӘУСАР" 16,17,18 бөлім</title>
+  <programme start="20261129210000 +0500" stop="20261129212500 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Аламан</title>
   </programme>
-  <programme start="20261128185100 +0500" stop="20261128185600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  <programme start="20261129212500 +0500" stop="20261129221000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Парақ сөйлесін</title>
   </programme>
-  <programme start="20261128185600 +0500" stop="20261128193100 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"МӘДЕНИЕТ ЖАУҺАРЛАРЫ-2" 1 бөлім. Бағдарлама</title>
+  <programme start="20261129221000 +0500" stop="20261129222000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128193100 +0500" stop="20261128202100 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"16 ЖАСАР ЧЕМПИОН". Телехикая. 3 бөлім</title>
+  <programme start="20261129222000 +0500" stop="20261129224000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Сайлау - 2026</title>
   </programme>
-  <programme start="20261128202100 +0500" stop="20261128202600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  <programme start="20261129224000 +0500" stop="20261129234000 +0500" channel="ErtisTV.kz">
+    <title lang="kk">Гауһартас</title>
   </programme>
-  <programme start="20261128202600 +0500" stop="20261128210600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"АҚ ПЕН ҚАРА" ақпараттық бағдарлама</title>
-  </programme>
-  <programme start="20261128210600 +0500" stop="20261128211600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">«АРНАЙЫ РЕПОРТАЖ». Ақпараттық сараптамалық бағдарлама</title>
-  </programme>
-  <programme start="20261128211600 +0500" stop="20261128230100 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
-  </programme>
-  <programme start="20261128230100 +0500" stop="20261128230600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
-  </programme>
-  <programme start="20261128230600 +0500" stop="20261128232600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"СПОРТ АЛАҢЫ" Ақпараттық бағдарлама</title>
-  </programme>
-  <programme start="20261128232600 +0500" stop="20261128233600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"КҮН БЕДЕРІНДЕ" Ақпараттық бағдарлама</title>
-  </programme>
-  <programme start="20261128233600 +0500" stop="20261129003600 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"В ТЕЧЕНИЕ ДНЯ" Ақпараттық бағдарлама</title>
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Әнұран</title>
-  </programme>
-  <programme start="20261128070500 +0500" stop="20261128071000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Инфомикс</title>
-  </programme>
-  <programme start="20261128071000 +0500" stop="20261128080000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Топырақ пен Хауа"</title>
-  </programme>
-  <programme start="20261128080000 +0500" stop="20261128090000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Сәлем, Маңғыстау!</title>
-  </programme>
-  <programme start="20261128090000 +0500" stop="20261128093000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"MAŃǴYSTAU AQPARAT"</title>
-  </programme>
-  <programme start="20261128093000 +0500" stop="20261128100000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"MAŃǴYSTAU AQPARAT"</title>
-  </programme>
-  <programme start="20261128100000 +0500" stop="20261128110000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Тең қоғам"</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128123000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Фазилет ханым"</title>
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128133000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Мақамы мәшһүр Маңғыстау"</title>
-  </programme>
-  <programme start="20261128133000 +0500" stop="20261128180000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Қазақ радиосының 105 жылдығына арналған концерт</title>
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128183000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Ақтау Life</title>
-  </programme>
-  <programme start="20261128183000 +0500" stop="20261128193000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Өзекті мәселе"</title>
-  </programme>
-  <programme start="20261128193000 +0500" stop="20261128200000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Құтты қоныс"</title>
-  </programme>
-  <programme start="20261128200000 +0500" stop="20261128203000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Маңғыстау мақтаныштары"</title>
-  </programme>
-  <programme start="20261128203000 +0500" stop="20261128212000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Сөз сардары - Сәттіғұл"</title>
-  </programme>
-  <programme start="20261128212000 +0500" stop="20261128221000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">"Мақамы мәшһүр Маңғыстау"</title>
-  </programme>
-  <programme start="20261128221000 +0500" stop="20261128230000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Әуезді әуен</title>
-  </programme>
-  <programme start="20261128230000 +0500" stop="20261129000000 +0500" channel="MangystauTV.kz">
-    <title lang="kk">Әнұран</title>
-  </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="OntustikTV.kz">
-    <title lang="kk">Арнаның ашылуы.Гимн</title>
-  </programme>
-  <programme start="20261128070500 +0500" stop="20261128095500 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Ән шашу»</title>
-  </programme>
-  <programme start="20261128095500 +0500" stop="20261128104000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Ойна да, ойлан»</title>
-  </programme>
-  <programme start="20261128104000 +0500" stop="20261128110000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Сарбаз»</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128111500 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Ғажайып мекен»</title>
-  </programme>
-  <programme start="20261128111500 +0500" stop="20261128120000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Дәуір даналары»</title>
-  </programme>
-  <programme start="20261128120000 +0500" stop="20261128123000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Бүгінгі әңгіме»</title>
-  </programme>
-  <programme start="20261128123000 +0500" stop="20261128130000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Табиғат сақшылары»</title>
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128150000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Ән шашу»</title>
-  </programme>
-  <programme start="20261128150000 +0500" stop="20261128170000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Техникалық үзіліс» 15:00 - 17:00</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128170500 +0500" channel="OntustikTV.kz">
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="JambylTV.kz">
     <title lang="kk">Арнаның ашылуы</title>
   </programme>
-  <programme start="20261128170500 +0500" stop="20261128173000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Ғұмырдария»</title>
+  <programme start="20261129070500 +0500" stop="20261129080000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ФЕРИХА</title>
   </programme>
-  <programme start="20261128173000 +0500" stop="20261128180000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Iyirtimiz jamoli»</title>
+  <programme start="20261129080000 +0500" stop="20261129090000 +0500" channel="JambylTV.kz">
+    <title lang="kk">САНА</title>
   </programme>
-  <programme start="20261128180000 +0500" stop="20261128182000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Балдәурен»</title>
+  <programme start="20261129090000 +0500" stop="20261129094500 +0500" channel="JambylTV.kz">
+    <title lang="kk">КӨНІЛДІ ЖЕКСЕНБІ</title>
   </programme>
-  <programme start="20261128182000 +0500" stop="20261128190500 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Зияткер»</title>
+  <programme start="20261129094500 +0500" stop="20261129100000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КӨҢІЛДІ КӨЛІКТЕР</title>
   </programme>
-  <programme start="20261128190500 +0500" stop="20261128192000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«112 Шымкент»</title>
+  <programme start="20261129100000 +0500" stop="20261129101500 +0500" channel="JambylTV.kz">
+    <title lang="kk">БҰЛАҚ КӨРСЕҢ</title>
   </programme>
-  <programme start="20261128192000 +0500" stop="20261128200000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Менің әлемім»</title>
+  <programme start="20261129101500 +0500" stop="20261129110000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ЗАМАНДАСТАР</title>
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128203500 +0500" channel="OntustikTV.kz">
+  <programme start="20261129110000 +0500" stop="20261129114000 +0500" channel="JambylTV.kz">
+    <title lang="kk">МҮМКІН ЕМЕС</title>
+  </programme>
+  <programme start="20261129114000 +0500" stop="20261129123000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КЕК ЖОЛЫНДА</title>
+  </programme>
+  <programme start="20261129123000 +0500" stop="20261129134000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КҮМІС КӨМЕЙ</title>
+  </programme>
+  <programme start="20261129134000 +0500" stop="20261129140000 +0500" channel="JambylTV.kz">
+    <title lang="kk">СЛУЖБА СПАСЕНИЯ</title>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129170000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ТЕХНИКАЛЫҚ ҮЗІЛІС</title>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129170500 +0500" channel="JambylTV.kz">
+    <title lang="kk">Аңдатпа</title>
+  </programme>
+  <programme start="20261129170500 +0500" stop="20261129180000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ФЕРИХА</title>
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129183000 +0500" channel="JambylTV.kz">
+    <title lang="kk">САРАПТАЙМ</title>
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129190000 +0500" channel="JambylTV.kz">
+    <title lang="kk">СОБЫТИЯ НЕДЕЛИ</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КЕШКІ ҚОНАҚ</title>
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ЗАҢ ЖӘНЕ ТӘРТІП</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ПАТРИОТ</title>
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129214000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КҮМІС КӨМЕЙ</title>
+  </programme>
+  <programme start="20261129214000 +0500" stop="20261129221000 +0500" channel="JambylTV.kz">
+    <title lang="kk">ЗАМАНДАСТАР</title>
+  </programme>
+  <programme start="20261129221000 +0500" stop="20261129230000 +0500" channel="JambylTV.kz">
+    <title lang="kk">КЕК ЖОЛЫНДА</title>
+  </programme>
+  <programme start="20261129230000 +0500" stop="20261129235500 +0500" channel="JambylTV.kz">
+    <title lang="kk">МЕН СЫРДАРИЯМЫН</title>
+  </programme>
+  <programme start="20261129235500 +0500" stop="20261130005500 +0500" channel="JambylTV.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070500 +0500" stop="20261129072000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"КӨКШЕ ӘУЕНДЕРІ"</title>
+  </programme>
+  <programme start="20261129072000 +0500" stop="20261129072500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129072500 +0500" stop="20261129073000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ПӘРМЕНДІ ПІКІР". Бағдарлама аралық телеинтервью</title>
+  </programme>
+  <programme start="20261129073000 +0500" stop="20261129091000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"КОНЦЕРТ"</title>
+  </programme>
+  <programme start="20261129091000 +0500" stop="20261129092500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ҮЗДІК ҚОЙЫЛЫМ" м/х 5 бөлім</title>
+  </programme>
+  <programme start="20261129092500 +0500" stop="20261129093000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129093000 +0500" stop="20261129094500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ҚАЗЫНА" ақпараттық бағдарлама</title>
+  </programme>
+  <programme start="20261129094500 +0500" stop="20261129111500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТОПЫРАҚ ПЕН ХАУА". Телехикая 7,8 бөлім</title>
+  </programme>
+  <programme start="20261129111500 +0500" stop="20261129112500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ПРО АГРО" ақпараттық бағдарлама</title>
+  </programme>
+  <programme start="20261129112500 +0500" stop="20261129113000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129113000 +0500" stop="20261129123000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ЖӘДІГЕР-2" 7,8 бөлім /Бағдарлама</title>
+  </programme>
+  <programme start="20261129123000 +0500" stop="20261129131000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"16 ЖАСАР ЧЕМПИОН". Телехикая. 3 бөлім</title>
+  </programme>
+  <programme start="20261129131000 +0500" stop="20261129132000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">«АРНАЙЫ РЕПОРТАЖ». Ақпараттық сараптамалық бағдарлама</title>
+  </programme>
+  <programme start="20261129132000 +0500" stop="20261129132500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129132500 +0500" stop="20261129134000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"МИСС КӘУСАР" 16,17,18 бөлім</title>
+  </programme>
+  <programme start="20261129134000 +0500" stop="20261129140000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"БҮГІНГІ ТАҚЫРЫП". Ақпараттық-саяси бағдарлама</title>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129170000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕХНИКАЛЫҚ ҮЗІЛІС"</title>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129183000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"КОНЦЕРТ"</title>
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129190000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"МИСС КӘУСАР" 19,20,21 бөлім</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129194000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"AQMOLA APTA" Апталық сараптамалық бағдарлама</title>
+  </programme>
+  <programme start="20261129194000 +0500" stop="20261129195000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">«АРНАЙЫ РЕПОРТАЖ». Ақпараттық сараптамалық бағдарлама</title>
+  </programme>
+  <programme start="20261129195000 +0500" stop="20261129195500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ОҢАЙ ENGLISH" Ақпараттық бағдарлама</title>
+  </programme>
+  <programme start="20261129195500 +0500" stop="20261129200000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129204000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"AQMOLA APTA". Еженедельная аналитическая программа</title>
+  </programme>
+  <programme start="20261129204000 +0500" stop="20261129205500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"КӨКШЕ ӘУЕНДЕРІ"</title>
+  </programme>
+  <programme start="20261129205500 +0500" stop="20261129210000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129210000 +0500" stop="20261129214500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"16 ЖАСАР ЧЕМПИОН". Телехикая. 4 бөлім</title>
+  </programme>
+  <programme start="20261129214500 +0500" stop="20261129215000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ПӘРМЕНДІ ПІКІР". Бағдарлама аралық телеинтервью</title>
+  </programme>
+  <programme start="20261129215000 +0500" stop="20261129215500 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
+  </programme>
+  <programme start="20261129215500 +0500" stop="20261129234000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"ТОПЫРАҚ ПЕН ХАУА". Телехикая 9,10 бөлім</title>
+  </programme>
+  <programme start="20261129234000 +0500" stop="20261129234600 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"КҮН БЕДЕРІНДЕ" Ақпараттық бағдарлама</title>
+  </programme>
+  <programme start="20261129234600 +0500" stop="20261129235000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129235000 +0500" stop="20261130000000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">"В ТЕЧЕНИЕ ДНЯ" Ақпараттық бағдарлама</title>
+  </programme>
+  <programme start="20261129000000 +0500" stop="20261129010000 +0500" channel="KoksheTV.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070500 +0500" stop="20261129071000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">Иновейшин</title>
+  </programme>
+  <programme start="20261129071000 +0500" stop="20261129080000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Топырақ пен Хауа"</title>
+  </programme>
+  <programme start="20261129080000 +0500" stop="20261129090000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Сәлем, Маңғыстау!</title>
+  </programme>
+  <programme start="20261129090000 +0500" stop="20261129093000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Кесім мен шешім"</title>
+  </programme>
+  <programme start="20261129093000 +0500" stop="20261129100000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Ер қанаты"</title>
+  </programme>
+  <programme start="20261129100000 +0500" stop="20261129110000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Мамандар сөйлейді"</title>
+  </programme>
+  <programme start="20261129110000 +0500" stop="20261129111500 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"MAŃǴYSTAU AQPARAT"</title>
+  </programme>
+  <programme start="20261129111500 +0500" stop="20261129112000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Маңғыстау мақтаныштары"</title>
+  </programme>
+  <programme start="20261129112000 +0500" stop="20261129130000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Фазилет ханым"</title>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129133000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"MAŃǴYSTAU AQPARAT"</title>
+  </programme>
+  <programme start="20261129133000 +0500" stop="20261129140000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Арнайы репортаж"</title>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129180000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Дара"</title>
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129185000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"100 жаса"</title>
+  </programme>
+  <programme start="20261129185000 +0500" stop="20261129190000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Тәуелсіздікке 35 жыл"</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129200000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Шамшырақ"</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Тұлпар тізгінінде"</title>
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129213000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"MAŃǴYSTAU AQPARAT"</title>
+  </programme>
+  <programme start="20261129213000 +0500" stop="20261129220000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Сөз сардары - Сәттіғұл"</title>
+  </programme>
+  <programme start="20261129220000 +0500" stop="20261129223000 +0500" channel="MangystauTV.kz">
+    <title lang="kk">Деректі фильм</title>
+  </programme>
+  <programme start="20261129223000 +0500" stop="20261129235800 +0500" channel="MangystauTV.kz">
+    <title lang="kk">"Фериха"</title>
+  </programme>
+  <programme start="20261129235800 +0500" stop="20261130005800 +0500" channel="MangystauTV.kz">
+    <title lang="kk">Әнұран</title>
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="OntustikTV.kz">
+    <title lang="kk">Арнаның ашылуы.Гимн</title>
+  </programme>
+  <programme start="20261129070500 +0500" stop="20261129075000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Дәуір даналары»</title>
+  </programme>
+  <programme start="20261129075000 +0500" stop="20261129100000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Ән шашу»</title>
+  </programme>
+  <programme start="20261129100000 +0500" stop="20261129104000 +0500" channel="OntustikTV.kz">
     <title lang="kk">«Апта айнасы»</title>
   </programme>
-  <programme start="20261128203500 +0500" stop="20261128212000 +0500" channel="OntustikTV.kz">
+  <programme start="20261129104000 +0500" stop="20261129110000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Балдәурен»</title>
+  </programme>
+  <programme start="20261129110000 +0500" stop="20261129114000 +0500" channel="OntustikTV.kz">
     <title lang="kk">«Цифрлық серпін»</title>
   </programme>
-  <programme start="20261128212000 +0500" stop="20261128225000 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Өнегелі өмір»</title>
+  <programme start="20261129114000 +0500" stop="20261129122000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Зияткер»</title>
   </programme>
-  <programme start="20261128225000 +0500" stop="20261128235500 +0500" channel="OntustikTV.kz">
-    <title lang="kk">«Сүйірік»</title>
+  <programme start="20261129122000 +0500" stop="20261129130000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Үміт»</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129005500 +0500" channel="OntustikTV.kz">
+  <programme start="20261129130000 +0500" stop="20261129133000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Әсем әуен»</title>
+  </programme>
+  <programme start="20261129133000 +0500" stop="20261129135000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Jańalyqtar»</title>
+  </programme>
+  <programme start="20261129135000 +0500" stop="20261129140500 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Құрылыс күнделігі»</title>
+  </programme>
+  <programme start="20261129140500 +0500" stop="20261129143000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Jastar life»</title>
+  </programme>
+  <programme start="20261129143000 +0500" stop="20261129150000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Iyirtimiz jamoli»</title>
+  </programme>
+  <programme start="20261129150000 +0500" stop="20261129170000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Техникалық үзіліс» 15:00 - 17:00</title>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129170500 +0500" channel="OntustikTV.kz">
+    <title lang="kk">Арнаның ашылуы</title>
+  </programme>
+  <programme start="20261129170500 +0500" stop="20261129174000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Табиғат сақшылары»</title>
+  </programme>
+  <programme start="20261129174000 +0500" stop="20261129180000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Тастүлек»</title>
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129183000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Jańalyqtar»</title>
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129190000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Күй керуені»</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Мегаполис тынысы»</title>
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129202000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Человек с острова кулалы»</title>
+  </programme>
+  <programme start="20261129202000 +0500" stop="20261129204000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Еңбек адамы»</title>
+  </programme>
+  <programme start="20261129204000 +0500" stop="20261129210000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Cахнаға сапар»</title>
+  </programme>
+  <programme start="20261129210000 +0500" stop="20261129213000 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Jańalyqtar»</title>
+  </programme>
+  <programme start="20261129213000 +0500" stop="20261129221500 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Ойна да, ойлан»</title>
+  </programme>
+  <programme start="20261129221500 +0500" stop="20261129235500 +0500" channel="OntustikTV.kz">
+    <title lang="kk">«Тақиялы періште»</title>
+  </programme>
+  <programme start="20261129235500 +0500" stop="20261130005500 +0500" channel="OntustikTV.kz">
     <title lang="kk">Арнаның жабылуы.Гимн</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128080000 +0500" channel="QostanaiTV.kz">
+  <programme start="20261129070000 +0500" stop="20261129083000 +0500" channel="QostanaiTV.kz">
     <title lang="kk">«Астана асыл арманым» М.Мухаметқызының концерті</title>
   </programme>
-  <programme start="20261128080000 +0500" stop="20261128090000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ТОПЫРАҚ ПЕН ХАУА» телехикая 18 бөлім (Түркия, 2025 ж.)</title>
+  <programme start="20261129083000 +0500" stop="20261129100000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ТОПЫРАҚ ПЕН ХАУА» телехикая 19,20 бөлім (Түркия, 2025 ж.)</title>
   </programme>
-  <programme start="20261128090000 +0500" stop="20261128100000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ARQA AQPARAT» (ақпараттық бағдарлама ) (қайталау)</title>
-    <desc lang="kk">ақпараттық бағдарлама</desc>
+  <programme start="20261129100000 +0500" stop="20261129110000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«АЙНАЛАЙЫН, АЛТЫНЫМ» М.Арынбаевтың концерті</title>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128103000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ТЕМА» (қоғамдық-саяси бағдарлама) (қайталау)</title>
-    <desc lang="kk">қоғамдық-саяси бағдарлама</desc>
+  <programme start="20261129110000 +0500" stop="20261129120000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ФЕРИХА» телехикая 33 бөлім (Түркия)</title>
   </programme>
-  <programme start="20261128103000 +0500" stop="20261128110000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«БЕТПЕРДЕЛІ БАТЫР» мультхикая («BalapanTV» 2020 ж.)</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128120000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ФЕРИХА» телехикая 32 бөлім (Түркия)</title>
-  </programme>
-  <programme start="20261128120000 +0500" stop="20261128130000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ӘУЛЕТ АРЫ» телехикая (2 бөлім) («JIBEK JOLY» 2024 ж.)</title>
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128140000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">ТАБИҒАТ САҚШЫЛАРЫ» телехикая («Balapan TV, 2021ж»)</title>
-  </programme>
-  <programme start="20261128140000 +0500" stop="20261128170000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">Техникалық үзіліс (14:00-17:00)</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128180000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«АУЫЛ САҚШЫСЫ» телехикая (3 бөлім) («Qazaqstan» ҰТА, 2013 ж.)</title>
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128183000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ЕЛГЕ ҚЫЗМЕТ» (каз) (қоғамдық бағдарлама )</title>
+  <programme start="20261129120000 +0500" stop="20261129121500 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ЕЛ МҮДДЕСІ» (қоғамдық бағдарлама) (қайталау)</title>
     <desc lang="kk">қоғамдық бағдарлама</desc>
   </programme>
-  <programme start="20261128183000 +0500" stop="20261128191000 +0500" channel="QostanaiTV.kz">
+  <programme start="20261129121500 +0500" stop="20261129124000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ARQA AQPARAT» (ақпараттық бағдарлама )</title>
+    <desc lang="kk">ақпараттық бағдарлама</desc>
+  </programme>
+  <programme start="20261129124000 +0500" stop="20261129130000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«БЕТПЕРДЕЛІ БАТЫР» мультхикая («BalapanTV» 2020 ж.)</title>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129140000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ARQA AQPARAT» (ақпараттық бағдарлама )</title>
+    <desc lang="kk">ақпараттық бағдарлама</desc>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129141000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">Техникалық үзіліс (14:00-17:00)</title>
+  </programme>
+  <programme start="20261129141000 +0500" stop="20261129170000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ARQA AQPARAT» (ақпараттық бағдарлама ) рус</title>
+    <desc lang="kk">ақпараттық бағдарлама</desc>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129183000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«АУЫЛ САҚШЫСЫ» телехикая (4,5 бөлім) («Qazaqstan» ҰТА, 2013 ж.)</title>
+  </programme>
+  <programme start="20261129183000 +0500" stop="20261129191000 +0500" channel="QostanaiTV.kz">
     <title lang="kk">«АЛТЫН ҚАҚПА» (интеллектуалды бағдарлама)</title>
     <desc lang="kk">интеллектуалды бағдарлама</desc>
   </programme>
-  <programme start="20261128191000 +0500" stop="20261128200000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«СЫРЛЫ САХНА» (мәдени-танымдық бағдарлама)</title>
+  <programme start="20261129191000 +0500" stop="20261129200000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«МЕНІҢ ҚОЛТАҢБАМ» (мәдени-танымдық бағдарлама)</title>
     <desc lang="kk">мәдени-танымдық бағдарлама</desc>
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128210000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«ЕЛ МҮДДЕСІ» (қоғамдық бағдарлама)</title>
-    <desc lang="kk">қоғамдық бағдарлама</desc>
+  <programme start="20261129200000 +0500" stop="20261129210000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ARQA AQPARAT» (ақпараттық бағдарлама )</title>
+    <desc lang="kk">ақпараттық бағдарлама</desc>
   </programme>
-  <programme start="20261128210000 +0500" stop="20261128213000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«АPТА-АQPARAT» (Апталық ақпараттық-сараптамалық бағдарлама)</title>
-    <desc lang="kk">Апталық ақпараттық-сараптамалық бағдарлама</desc>
+  <programme start="20261129210000 +0500" stop="20261129213000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«АPТА-АQPARAT» (Информ-аналит.выпуск)</title>
   </programme>
-  <programme start="20261128213000 +0500" stop="20261128223000 +0500" channel="QostanaiTV.kz">
-    <title lang="kk">«КОД ЛИЧНОСТИ» (мәдени-танымдық бағдарлама)</title>
+  <programme start="20261129213000 +0500" stop="20261129221000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«КОД ЛИЧНОСТИ» (мәдени-танымдық бағдарлама) (қайталау)</title>
     <desc lang="kk">мәдени-танымдық бағдарлама</desc>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129221000 +0500" stop="20261130000000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">«ТОПЫРАҚ ПЕН ХАУА» телехикая 21,22 бөлім (Түркия, 2025 ж.)</title>
+  </programme>
+  <programme start="20261129000000 +0500" stop="20261129010000 +0500" channel="QostanaiTV.kz">
+    <title lang="kk">Техникалық үзіліс</title>
+  </programme>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128071500 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129070500 +0500" stop="20261129071500 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">КӨҢІЛДІ КӨЛІКТЕР</title>
   </programme>
-  <programme start="20261128071500 +0500" stop="20261128080000 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129071500 +0500" stop="20261129080000 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">ТОПЫРАҚ ПЕН ХАУА</title>
   </programme>
-  <programme start="20261128080000 +0500" stop="20261128083000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ESIL-АҚПАРАТ</title>
-  </programme>
-  <programme start="20261128083000 +0500" stop="20261128090000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ESIL-АҚПАРАТ</title>
-  </programme>
-  <programme start="20261128090000 +0500" stop="20261128100000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">САНА</title>
-  </programme>
-  <programme start="20261128100000 +0500" stop="20261128103000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">СДЕЛАНО В СЕВЕРНОМ КАЗАХСТАНЕ</title>
-  </programme>
-  <programme start="20261128103000 +0500" stop="20261128110000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">АУЫЛ</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128120000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ФАЗИЛЕТ ХАНЫМ</title>
-  </programme>
-  <programme start="20261128120000 +0500" stop="20261128134000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">АУЫЛ МҰҒАЛІМІ</title>
-  </programme>
-  <programme start="20261128134000 +0500" stop="20261128140000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ҚАРА ЖОРҒА</title>
-  </programme>
-  <programme start="20261128140000 +0500" stop="20261128170000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">техникалық үзіліс</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128173000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ПАРАСАТ</title>
-  </programme>
-  <programme start="20261128173000 +0500" stop="20261128180000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ЖӘДІГЕР</title>
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128190000 +0500" channel="QyzyljarTV.kz">
-    <title lang="kk">ТОПЫРАҚ ПЕН ХАУА</title>
-  </programme>
-  <programme start="20261128190000 +0500" stop="20261128200000 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129080000 +0500" stop="20261129090000 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">ҚР жұлдыздарының қатысуымен концерт</title>
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128230000 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129090000 +0500" stop="20261129100000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">САНА</title>
+  </programme>
+  <programme start="20261129100000 +0500" stop="20261129101500 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ҰРПАҚ</title>
+  </programme>
+  <programme start="20261129101500 +0500" stop="20261129103000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">АТАМЕКЕН</title>
+  </programme>
+  <programme start="20261129103000 +0500" stop="20261129110000 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">КІТАП ОҚИЫҚ</title>
   </programme>
-  <programme start="20261128230000 +0500" stop="20261128235500 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129110000 +0500" stop="20261129120000 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">ФАЗИЛЕТ ХАНЫМ</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129005500 +0500" channel="QyzyljarTV.kz">
+  <programme start="20261129120000 +0500" stop="20261129130000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">АУЫЛ МҰҒАЛІМІ</title>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129131000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ESIL-АҚПАРАТ</title>
+  </programme>
+  <programme start="20261129131000 +0500" stop="20261129133000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ESIL-АҚПАРАТ</title>
+  </programme>
+  <programme start="20261129133000 +0500" stop="20261129140000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ҚАРА ЖОРҒА</title>
+  </programme>
+  <programme start="20261129140000 +0500" stop="20261129170000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">техникалық үзіліс</title>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129180000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ПАРАСАТ</title>
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129190000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ТОПЫРАҚ ПЕН ХАУА</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">QYZYLJAR АПТА</title>
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129200000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">QYZYLJAR АПТА</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129201500 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ESIL-АҚПАРАТ</title>
+  </programme>
+  <programme start="20261129201500 +0500" stop="20261129203000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ESIL-АҚПАРАТ</title>
+  </programme>
+  <programme start="20261129203000 +0500" stop="20261129213000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ҚР жұлдыздарының қатысуымен концерт</title>
+  </programme>
+  <programme start="20261129213000 +0500" stop="20261129220000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ДӘУІР ДАНАЛАРЫ</title>
+  </programme>
+  <programme start="20261129220000 +0500" stop="20261129223000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">QYZYLJAR АПТА</title>
+  </programme>
+  <programme start="20261129223000 +0500" stop="20261129230000 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">QYZYLJAR АПТА</title>
+  </programme>
+  <programme start="20261129230000 +0500" stop="20261129235500 +0500" channel="QyzyljarTV.kz">
+    <title lang="kk">ФАЗИЛЕТ ХАНЫМ</title>
+  </programme>
+  <programme start="20261129235500 +0500" stop="20261130005500 +0500" channel="QyzyljarTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">Әнұран</title>
+  <programme start="20261129070500 +0500" stop="20261129082000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Сәлем саған, туған ел!" концерті</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128080000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Ақмаңдайлым". Р.Бағланова атындағы әншілер байқауы</title>
+  <programme start="20261129082000 +0500" stop="20261129090000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Көңілді жексенбі"</title>
   </programme>
-  <programme start="20261128080000 +0500" stop="20261128082500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">ЖАҢАЛЫҚТАР /қайталау/</title>
+  <programme start="20261129090000 +0500" stop="20261129093000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Бала орда" /танымдық/</title>
   </programme>
-  <programme start="20261128082500 +0500" stop="20261128084000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">НОВОСТИ /қайталау/</title>
-  </programme>
-  <programme start="20261128084000 +0500" stop="20261128090000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"АНЫҚTIMES" /қайталау/</title>
-  </programme>
-  <programme start="20261128090000 +0500" stop="20261128093000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"ЗИЯТКЕР" /танымдық/</title>
-  </programme>
-  <programme start="20261128093000 +0500" stop="20261128101500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Топырақ пен Хауа" т/с. /213-сер., 2-маусым/</title>
-  </programme>
-  <programme start="20261128101500 +0500" stop="20261128103500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Жәдігер"</title>
-  </programme>
-  <programme start="20261128103500 +0500" stop="20261128110000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"35 белес". "Асқардың асқары"</title>
-  </programme>
-  <programme start="20261128110000 +0500" stop="20261128120000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Фериха" т/с. /32-сер./</title>
-  </programme>
-  <programme start="20261128120000 +0500" stop="20261128122000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">АРНАЙЫ ЖОБА</title>
-  </programme>
-  <programme start="20261128122000 +0500" stop="20261128130000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"QYZYQ ORDA"</title>
-  </programme>
-  <programme start="20261128130000 +0500" stop="20261128170000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"БОТАҚАН"облыстық балалар телефестивалі -2026" /3-бөлім/</title>
-  </programme>
-  <programme start="20261128170000 +0500" stop="20261128180000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Тар заман" т/с. /9-сер./</title>
-  </programme>
-  <programme start="20261128180000 +0500" stop="20261128191000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"ҚҰДАЙЫ ҚОНАҚ"</title>
-  </programme>
-  <programme start="20261128191000 +0500" stop="20261128192500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Құнды жәдігер"</title>
-  </programme>
-  <programme start="20261128192500 +0500" stop="20261128200000 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"БАЛА ОРДА"</title>
-  </programme>
-  <programme start="20261128200000 +0500" stop="20261128223500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Фериха" т/с. /33-сер./</title>
-  </programme>
-  <programme start="20261128223500 +0500" stop="20261128232000 +0500" channel="QyzylordaTV.kz">
+  <programme start="20261129093000 +0500" stop="20261129101500 +0500" channel="QyzylordaTV.kz">
     <title lang="kk">"Топырақ пен Хауа" т/с. /214-сер., 2-маусым/</title>
   </programme>
-  <programme start="20261128232000 +0500" stop="20261128235500 +0500" channel="QyzylordaTV.kz">
-    <title lang="kk">"Күй-керуен"</title>
+  <programme start="20261129101500 +0500" stop="20261129110000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Күй-керуен" /мәдени-танымдық/</title>
   </programme>
-  <programme start="20261128235500 +0500" stop="20261129005500 +0500" channel="QyzylordaTV.kz">
+  <programme start="20261129110000 +0500" stop="20261129120000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Фериха" т/с. /33-сер.//Түркия, 2011 жыл/</title>
+  </programme>
+  <programme start="20261129120000 +0500" stop="20261129130000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Адамзат пен махаббат". "Томирис" би ансамблінің концерті</title>
+  </programme>
+  <programme start="20261129130000 +0500" stop="20261129131500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">ЖАҢАЛЫҚТАР /түпнұска/</title>
+  </programme>
+  <programme start="20261129131500 +0500" stop="20261129134500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">НОВОСТИ /түпнұсқа/</title>
+  </programme>
+  <programme start="20261129134500 +0500" stop="20261129170000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Құдайы қонақ"</title>
+  </programme>
+  <programme start="20261129170000 +0500" stop="20261129180000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Тар заман" т/с. /10-сер./</title>
+  </programme>
+  <programme start="20261129180000 +0500" stop="20261129182500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">ЖАҢАЛЫҚТАР /түпнұска/</title>
+  </programme>
+  <programme start="20261129182500 +0500" stop="20261129190000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">НОВОСТИ /түпнұсқа/</title>
+  </programme>
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Зияткер"</title>
+  </programme>
+  <programme start="20261129193000 +0500" stop="20261129194000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"ЗАҢГЕР КЕҢЕСІ"</title>
+  </programme>
+  <programme start="20261129194000 +0500" stop="20261129200000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Үлес"</title>
+  </programme>
+  <programme start="20261129200000 +0500" stop="20261129201500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">ЖАҢАЛЫҚТАР /түпнұска/</title>
+  </programme>
+  <programme start="20261129201500 +0500" stop="20261129204000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">НОВОСТИ /түпнұсқа/</title>
+  </programme>
+  <programme start="20261129204000 +0500" stop="20261129220000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Фериха" т/с. /34-сер./</title>
+  </programme>
+  <programme start="20261129220000 +0500" stop="20261129224000 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"11- СТУДИЯ"</title>
+  </programme>
+  <programme start="20261129224000 +0500" stop="20261129232500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Топырақ пен Хауа" т/с. /215-сер., 2-маусым/</title>
+  </programme>
+  <programme start="20261129232500 +0500" stop="20261129235500 +0500" channel="QyzylordaTV.kz">
+    <title lang="kk">"Ғасырлар пернесі" /мәдени-танымдық/</title>
+  </programme>
+  <programme start="20261129235500 +0500" stop="20261130005500 +0500" channel="QyzylordaTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128065800 +0500" stop="20261128070000 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129065800 +0500" stop="20261129070000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">Әнұран</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128074500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Арқа ақпарат»</title>
+  <programme start="20261129070000 +0500" stop="20261129080000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Әсем әуен»</title>
   </programme>
-  <programme start="20261128074500 +0500" stop="20261128080000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Өзекті»</title>
-  </programme>
-  <programme start="20261128080000 +0500" stop="20261128084500 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129080000 +0500" stop="20261129084500 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Самалмен сырласу»</title>
   </programme>
-  <programme start="20261128084500 +0500" stop="20261128093500 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129084500 +0500" stop="20261129093500 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Күміс көмей»</title>
   </programme>
-  <programme start="20261128093500 +0500" stop="20261128100000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Истории и судьбы»</title>
+  <programme start="20261129093500 +0500" stop="20261129100000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Ұлт қазынасы». Батыл құс</title>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128104500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Арқа ақпарат»</title>
+  <programme start="20261129100000 +0500" stop="20261129110000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Көңіл толқыны»</title>
   </programme>
-  <programme start="20261128104500 +0500" stop="20261128110000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Өзекті»</title>
+  <programme start="20261129110000 +0500" stop="20261129111000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«ҚР мәслихаттары депутаттарының сайлауы»</title>
   </programme>
-  <programme start="20261128110000 +0500" stop="20261128114500 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129111000 +0500" stop="20261129120000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Фериха»</title>
   </programme>
-  <programme start="20261128114500 +0500" stop="20261128120000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Таразыда тәртіп»</title>
+  <programme start="20261129120000 +0500" stop="20261129130000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Сағындырған әндер-ай». Ретро-концерт</title>
   </programme>
-  <programme start="20261128120000 +0500" stop="20261128144500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Әкемнің арманы». Апош Сарбаздың шығармашылық кеші</title>
+  <programme start="20261129130000 +0500" stop="20261129131500 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«ҚР мәслихаттары депутаттарының сайлауы»</title>
   </programme>
-  <programme start="20261128144500 +0500" stop="20261128170000 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129131500 +0500" stop="20261129143000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Сағындырған әндер-ай». Ретро-концерт (жалғасы)</title>
+  </programme>
+  <programme start="20261129143000 +0500" stop="20261129170000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">ТЕХНИКАЛЫҚ ҮЗІЛІС</title>
   </programme>
-  <programme start="20261128170000 +0500" stop="20261128175000 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129170000 +0500" stop="20261129172000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«ҚР мәслихаттары депутаттарының сайлауы»</title>
+  </programme>
+  <programme start="20261129172000 +0500" stop="20261129181000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Біздің дәрігер»</title>
   </programme>
-  <programme start="20261128175000 +0500" stop="20261128183500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Ғасырлар сазы»</title>
+  <programme start="20261129181000 +0500" stop="20261129184500 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Ізгілік іздері»</title>
   </programme>
-  <programme start="20261128183500 +0500" stop="20261128190000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Умай»</title>
+  <programme start="20261129184500 +0500" stop="20261129190000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Цифровой след». Док. Фильм</title>
   </programme>
-  <programme start="20261128190000 +0500" stop="20261128193000 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129190000 +0500" stop="20261129193000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Апта»</title>
   </programme>
-  <programme start="20261128193000 +0500" stop="20261128195000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Егемен ел. 35 белес». «Тоқаев және «QARMET»</title>
+  <programme start="20261129193000 +0500" stop="20261129195500 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Большой регион»</title>
   </programme>
-  <programme start="20261128195000 +0500" stop="20261128200000 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">Бейнеклип</title>
+  <programme start="20261129195500 +0500" stop="20261129203000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Жошы хан және Алтын Орда»</title>
   </programme>
-  <programme start="20261128200000 +0500" stop="20261128204500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Главная студия»</title>
+  <programme start="20261129203000 +0500" stop="20261129210000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«ҚР мәслихаттары депутаттарының сайлауы»</title>
   </programme>
-  <programme start="20261128204500 +0500" stop="20261128210500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Аймақ айнасы»</title>
+  <programme start="20261129210000 +0500" stop="20261129224000 +0500" channel="SaryarqaTV.kz">
+    <title lang="kk">«Жарқын жүздесу». Айгүл Қосанова</title>
   </programme>
-  <programme start="20261128210500 +0500" stop="20261128231500 +0500" channel="SaryarqaTV.kz">
-    <title lang="kk">«Ұлттың үнжариясы Қазақ радиосына – 105 жыл»</title>
-  </programme>
-  <programme start="20261128231500 +0500" stop="20261129001500 +0500" channel="SaryarqaTV.kz">
+  <programme start="20261129224000 +0500" stop="20261129234000 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Фериха»</title>
   </programme>
-  <programme start="20261128234000 +0500" stop="20261129070000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Саған сенемін" 8-бөлім Телехикая</title>
+  <programme start="20261129070000 +0500" stop="20261129070500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Әнұран. Тележаршы</title>
   </programme>
-  <programme start="20261128070000 +0500" stop="20261128070500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">Әнұран.Тележаршы</title>
+  <programme start="20261129070500 +0500" stop="20261129090500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">«Semei» телеарнасының мұрағатынан концерт</title>
   </programme>
-  <programme start="20261128070500 +0500" stop="20261128085500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Semei" телеарнасының мұрағатынан концерт</title>
+  <programme start="20261129090500 +0500" stop="20261129093500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Деректі фильм</title>
   </programme>
-  <programme start="20261128085500 +0500" stop="20261128092500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Semei" телеарнасының мұрағатынан, Абай әлемі</title>
+  <programme start="20261129093500 +0500" stop="20261129100000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Сақалар" мультфильмі</title>
   </programme>
-  <programme start="20261128092500 +0500" stop="20261128100000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Ғасырлар пернесі" бағдарламасы</title>
+  <programme start="20261129100000 +0500" stop="20261129104000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Соққы" Телехикая</title>
   </programme>
-  <programme start="20261128100000 +0500" stop="20261128102500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">ЖАҢАЛЫҚТАР-ақпараттық шығарылым./қайталау</title>
+  <programme start="20261129104000 +0500" stop="20261129104500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Тележаршы</title>
   </programme>
-  <programme start="20261128102500 +0500" stop="20261128105500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">НОВОСТИ-информационная выпуск./повтор</title>
+  <programme start="20261129104500 +0500" stop="20261129122500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Жүрегіңнен бір орын бер" Саят Әбеновтың шығармашылық кеші</title>
   </programme>
-  <programme start="20261128105500 +0500" stop="20261128111000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Күлкі іздеген Күнікей" мультфильмі</title>
+  <programme start="20261129122500 +0500" stop="20261129124000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Қызмет етемін" бағдарламасы</title>
   </programme>
-  <programme start="20261128111000 +0500" stop="20261128121500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Қара жорға" Телехикая</title>
+  <programme start="20261129124000 +0500" stop="20261129132000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Бір тағдыр-бір әлем журналист Фатима Бегенбаеваның өмір жолы</title>
   </programme>
-  <programme start="20261128121500 +0500" stop="20261128123000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"ЖЕРГІЛІКТІ ӨНІМ" бағдарламасы</title>
+  <programme start="20261129132000 +0500" stop="20261129132500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Тележаршы</title>
   </programme>
-  <programme start="20261128123000 +0500" stop="20261128125500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"АУЫЛДАСТАР" бағдарламасы</title>
+  <programme start="20261129132500 +0500" stop="20261129150000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Әскерден хат" Телехикая</title>
   </programme>
-  <programme start="20261128125500 +0500" stop="20261128142500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Замандастар" Телехикая</title>
+  <programme start="20261129150000 +0500" stop="20261129154500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Спектакль "Айна"</title>
   </programme>
-  <programme start="20261128142500 +0500" stop="20261128145500 +0500" channel="SemeiTV.kz">
-    <title lang="kk">Сұхбат Т.Жұртбай</title>
+  <programme start="20261129154500 +0500" stop="20261129164500 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Дархан батыр" телехикая</title>
   </programme>
-  <programme start="20261128145500 +0500" stop="20261128163000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Дархан батыр" Телехикая</title>
+  <programme start="20261129164500 +0500" stop="20261129170000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Ел ішінде" бағдарламасы</title>
   </programme>
-  <programme start="20261128163000 +0500" stop="20261128170000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Қаладан ауылға"</title>
+  <programme start="20261129170000 +0500" stop="20261129183000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Қазақ әнінің Ақбұлағы Болат Сыбановтың еске алу кеші</title>
   </programme>
-  <programme start="20261128170000 +0500" stop="20261128184000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Фазылет ханым" Телехикая</title>
+  <programme start="20261129183000 +0500" stop="20261129200000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Орман иесі" Телехикая</title>
   </programme>
-  <programme start="20261128184000 +0500" stop="20261128191000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Диагноз" бағдарламасы/ ақпараттық-танымдық</title>
+  <programme start="20261129200000 +0500" stop="20261129203000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"АПТА ТЫНЫСЫ" ақпараттық бағдарлама/түпнұсқа</title>
   </programme>
-  <programme start="20261128191000 +0500" stop="20261129000000 +0500" channel="SemeiTV.kz">
-    <title lang="kk">"Абай жұлдыздары" бағдарламасы</title>
+  <programme start="20261129203000 +0500" stop="20261129210000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"ПУЛЬС НЕДЕЛИ" информационная программа/оригинал</title>
   </programme>
-  <programme start="20261128053000 +0700" stop="20261128061000 +0700" channel="KBSWorld.id">
-    <title lang="en">Pearl in Red Ep.56</title>
-    <desc lang="en">A meticulous and intense revenge chronicle in which two women return under false identities to uncover the truths and sins hidden within the Adel family.</desc>
+  <programme start="20261129210000 +0500" stop="20261129224000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">"Фериха"Телехикая</title>
+  </programme>
+  <programme start="20261129224000 +0500" stop="20261130004000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">С.Бәйтереков "Жан досым" концерті</title>
+  </programme>
+  <programme start="20261129004000 +0500" stop="20261129014000 +0500" channel="SemeiTV.kz">
+    <title lang="kk">Әнұран. Эфирдің жабылуы</title>
   </programme>
   <programme start="20261128061000 +0700" stop="20261128072500 +0700" channel="KBSWorld.id">
     <title lang="en">Problem Child in House Ep.73</title>
