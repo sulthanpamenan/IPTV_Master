@@ -771,12 +771,130 @@ def fetch_all_dens_parallel():
 
 
 # --- 3. INDONESIANA TV MODULE ---
+INDONESIANA_CACHE_FILE = os.path.join("Cache", "indonesiana_cache.json")
+INDONESIANA_CATEGORY_CACHE_FILE = os.path.join("Cache", "indonesiana_categories.json")
+INDONESIANA_TOKEN_TTL_SECONDS = 12 * 3600
+INDONESIANA_CATEGORY_TTL_SECONDS = 7 * 24 * 3600
+
+INDONESIANA_CATEGORY_MAP = {}
+INDONESIANA_CHANNEL_ICONS = {}
+INDONESIANA_STATE_LOCK = threading.Lock()
+
+
+def _indonesiana_headers(auth_token=None, referer="https://indonesiana.tv/live"):
+    hdrs = {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "id,en-US;q=0.9,en;q=0.8",
+        "origin": "https://indonesiana.tv",
+        "referer": referer,
+        "user-agent": HEADERS["User-Agent"],
+    }
+    if auth_token:
+        hdrs["authorization"] = f"Bearer {auth_token}"
+    return hdrs
+
+
+def _extract_indonesiana_media(media_obj):
+    if not media_obj:
+        return ""
+    if isinstance(media_obj, dict):
+        derived = media_obj.get("derived")
+        if isinstance(derived, dict):
+            host = clean_url_str(derived.get("serverHost") or "")
+            path = str(derived.get("path") or "").lstrip("/")
+            if host and path:
+                return clean_url_str(f"{host.rstrip('/')}/{path}")
+    return extract_icon_from_any(media_obj)
+
+
+def _load_indonesiana_categories(auth_token):
+    with INDONESIANA_STATE_LOCK:
+        if INDONESIANA_CATEGORY_MAP:
+            return dict(INDONESIANA_CATEGORY_MAP)
+
+    cached = load_json_cache(INDONESIANA_CATEGORY_CACHE_FILE, max_age_seconds=INDONESIANA_CATEGORY_TTL_SECONDS)
+    if isinstance(cached, dict) and cached:
+        with INDONESIANA_STATE_LOCK:
+            INDONESIANA_CATEGORY_MAP.update(cached)
+        return dict(cached)
+
+    cat_map = {}
+    try:
+        res = requests.get(
+            "https://api.indonesianatv.app/v1/users/categories",
+            params={"skip": 0, "limit": 50},
+            headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/"),
+            timeout=12,
+        )
+        if res.status_code == 200:
+            payload = res.json()
+            items = payload.get("data", {}).get("items", []) if isinstance(payload, dict) else []
+            for item in items:
+                if isinstance(item, dict):
+                    xid = str(item.get("xid") or "").strip()
+                    name = clean_xml_text(item.get("name") or "")
+                    if xid and name:
+                        cat_map[xid] = name
+    except Exception:
+        pass
+
+    if cat_map:
+        save_json_cache(INDONESIANA_CATEGORY_CACHE_FILE, cat_map)
+        with INDONESIANA_STATE_LOCK:
+            INDONESIANA_CATEGORY_MAP.update(cat_map)
+
+    return cat_map
+
+
+def _discover_indonesiana_live_streams(auth_token):
+    with INDONESIANA_STATE_LOCK:
+        if INDONESIANA_CHANNEL_ICONS:
+            return dict(INDONESIANA_CHANNEL_ICONS)
+
+    icon_map = {}
+    try:
+        res = requests.get(
+            "https://api.indonesianatv.app/v1/users/live-streams",
+            params={"skip": 0, "limit": 20},
+            headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/"),
+            timeout=12,
+        )
+        if res.status_code == 200:
+            payload = res.json()
+            items = payload.get("data", {}).get("items", []) if isinstance(payload, dict) else []
+            for item in items:
+                if isinstance(item, dict):
+                    xid = str(item.get("xid") or item.get("code") or "").strip().upper()
+                    icon_url = _extract_indonesiana_media(item.get("icon")) or _extract_indonesiana_media(item.get("cover"))
+                    if xid and icon_url:
+                        icon_map[xid] = icon_url
+    except Exception:
+        pass
+
+    if icon_map:
+        with INDONESIANA_STATE_LOCK:
+            INDONESIANA_CHANNEL_ICONS.update(icon_map)
+
+    return icon_map
+
+
+def _parse_indonesiana_timestamp(val, tz):
+    if val is None or val == "":
+        return None
+    try:
+        raw_str = str(val).strip()
+        if raw_str.isdigit():
+            ts = int(raw_str)
+            if ts > 10**11:
+                ts = ts // 1000
+            return datetime.fromtimestamp(ts, tz)
+        return datetime.fromisoformat(raw_str.replace("Z", "+00:00")).astimezone(tz)
+    except Exception:
+        return None
+
+
 def get_or_refresh_indonesiana_token(channel_code):
     auth_token = None
-    cache_dir = "Cache"
-    os.makedirs(cache_dir, exist_ok=True)
-    cache_file = os.path.join(cache_dir, "indonesiana_cache.json")
-
     github_token = os.environ.get("GITHUB_TOKEN")
     gist_id = os.environ.get("GIST_ID")
     gist_filename = "indonesiana_token.json"
@@ -793,10 +911,10 @@ def get_or_refresh_indonesiana_token(channel_code):
                     saved_token = content.get("token")
                     if saved_token:
                         try:
-                            test_headers = {"authorization": f"Bearer {saved_token}", "accept": "application/json"}
                             test_res = requests.get(
-                                f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs?limit=1",
-                                headers=test_headers,
+                                f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs",
+                                params={"limit": 1},
+                                headers=_indonesiana_headers(saved_token, referer="https://indonesiana.tv/"),
                                 timeout=8,
                             )
                             if test_res.status_code == 200 and test_res.json().get("success"):
@@ -806,25 +924,15 @@ def get_or_refresh_indonesiana_token(channel_code):
         except Exception:
             pass
 
-    if not auth_token and os.path.exists(cache_file):
-        try:
-            with open(cache_file, "r", encoding="utf-8") as f:
-                cache_data = json.load(f)
-                auth_token = cache_data.get("token")
-        except Exception:
-            pass
+    cache_data = load_json_cache(INDONESIANA_CACHE_FILE, max_age_seconds=INDONESIANA_TOKEN_TTL_SECONDS)
+    if isinstance(cache_data, dict):
+        auth_token = cache_data.get("token")
 
     if not auth_token:
         for attempt in range(3):
             try:
                 session = requests.Session()
-                session.headers.update({
-                    "accept": "application/json, text/plain, */*",
-                    "accept-language": "id,en-US;q=0.9,en-US;q=0.8",
-                    "origin": "https://indonesiana.tv",
-                    "referer": "https://indonesiana.tv/",
-                    "user-agent": HEADERS["User-Agent"],
-                })
+                session.headers.update(_indonesiana_headers(referer="https://indonesiana.tv/"))
 
                 anon_url = "https://api.indonesianatv.app/v1/users/anon/sessions"
                 anon_headers = {
@@ -857,8 +965,7 @@ def get_or_refresh_indonesiana_token(channel_code):
 
         if auth_token:
             token_payload = {"token": auth_token, "timestamp": datetime.now(timezone.utc).isoformat()}
-            with open(cache_file, "w", encoding="utf-8") as f:
-                json.dump(token_payload, f)
+            save_json_cache(INDONESIANA_CACHE_FILE, token_payload)
             if github_token and gist_id:
                 try:
                     requests.patch(
@@ -875,8 +982,17 @@ def get_or_refresh_indonesiana_token(channel_code):
 
 def fetch_epg_indonesiana_with_token(target, auth_token):
     epg_id = target["id"]
-    channel_code = target.get("code")
-    channels = [{"id": epg_id, "name": target["name"]}]
+    channel_code = str(target.get("code") or "").strip().upper()
+    offset = target.get("utc_offset", "+0700")
+
+    live_icons = _discover_indonesiana_live_streams(auth_token)
+    cat_map = _load_indonesiana_categories(auth_token)
+
+    ch_entry = {"id": epg_id, "name": target["name"]}
+    if live_icons.get(channel_code):
+        ch_entry["icon"] = live_icons[channel_code]
+
+    channels = [ch_entry]
     programmes = []
 
     wib_tz = timezone(timedelta(hours=7))
@@ -887,16 +1003,14 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
 
     api_url = f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs"
     params = {"filters[startDate]": start_timestamp, "filters[endDate]": end_timestamp, "skip": 0, "limit": 2000}
-    headers = {
-        "accept": "application/json, text/plain, */*",
-        "authorization": f"Bearer {auth_token}",
-        "origin": "https://indonesiana.tv",
-        "referer": "https://indonesiana.tv/live",
-        "user-agent": HEADERS["User-Agent"],
-    }
 
     try:
-        prog_res = requests.get(api_url, params=params, headers=headers, timeout=15)
+        prog_res = requests.get(
+            api_url,
+            params=params,
+            headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/live"),
+            timeout=15,
+        )
         if prog_res.status_code == 200:
             prog_data = prog_res.json()
             if prog_data.get("success"):
@@ -907,20 +1021,53 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
                     return channels, programmes
 
                 for item in items:
-                    title = item.get("name")
-                    start_str = item.get("startDate")
-                    end_str = item.get("endDate")
-                    if start_str and end_str and title:
-                        start_dt = datetime.fromtimestamp(int(start_str), wib_tz)
-                        stop_dt = datetime.fromtimestamp(int(end_str), wib_tz)
-                        programmes.append({
-                            "channel": epg_id,
-                            "start": format_xmltv_date(start_dt, "+0700"),
-                            "stop": format_xmltv_date(stop_dt, "+0700"),
-                            "title": clean_text_str(title),
-                            "desc": "",
-                            "lang": "id",
-                        })
+                    if not isinstance(item, dict):
+                        continue
+                    title = clean_xml_text(item.get("name") or item.get("title") or "")
+                    start_dt = _parse_indonesiana_timestamp(item.get("startDate") or item.get("start_time"), wib_tz)
+                    stop_dt = _parse_indonesiana_timestamp(item.get("endDate") or item.get("end_time"), wib_tz)
+
+                    if not title or not start_dt:
+                        continue
+                    if not stop_dt or stop_dt <= start_dt:
+                        stop_dt = start_dt + timedelta(hours=1)
+
+                    desc = clean_xml_text(item.get("description") or item.get("synopsis") or "")
+
+                    cat_raw = item.get("category")
+                    category_name = ""
+                    if isinstance(cat_raw, dict):
+                        category_name = clean_xml_text(cat_raw.get("name") or "")
+                    elif isinstance(cat_raw, str):
+                        category_name = cat_map.get(cat_raw.strip(), clean_xml_text(cat_raw))
+                    if not category_name:
+                        for xid_key in ("categoryXid", "categoryId", "xid"):
+                            if item.get(xid_key) and str(item.get(xid_key)) in cat_map:
+                                category_name = cat_map[str(item.get(xid_key))]
+                                break
+
+                    prog_icon = (
+                        _extract_indonesiana_media(item.get("cover"))
+                        or _extract_indonesiana_media(item.get("icon"))
+                        or _extract_indonesiana_media(item.get("thumbnail"))
+                        or ch_entry.get("icon", "")
+                    )
+
+                    prog_obj = {
+                        "channel": epg_id,
+                        "start": format_xmltv_date(start_dt, offset),
+                        "stop": format_xmltv_date(stop_dt, offset),
+                        "title": title,
+                        "desc": desc,
+                        "lang": "id",
+                    }
+                    if category_name:
+                        prog_obj["category"] = category_name
+                    if prog_icon:
+                        prog_obj["icon"] = prog_icon
+
+                    programmes.append(prog_obj)
+
                 print(f"[✓] Indonesiana TV [{target['name']}]: Successfully loaded {len(programmes)} programs.")
     except Exception as e:
         print(f"[!] Indonesiana TV API Error [{target['name']}]: {e}")
