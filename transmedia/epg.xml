@@ -6,86 +6,6 @@
   <channel id="trans7">
     <display-name>Trans 7</display-name>
   </channel>
-  <programme start="20261129050000 +0700" stop="20261129063000 +0700" channel="transtv">
-    <title lang="id">ISLAM ITU INDAH</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129063000 +0700" stop="20261129073000 +0700" channel="transtv">
-    <title lang="id">INSERT PAGI</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129073000 +0700" stop="20261129090000 +0700" channel="transtv">
-    <title lang="id">KAJIAN HATI</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129090000 +0700" stop="20261129100000 +0700" channel="transtv">
-    <title lang="id">ARJUNA MENCARI CINTA</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129100000 +0700" stop="20261129113000 +0700" channel="transtv">
-    <title lang="id">AMBYAR IN WEEKEND</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129113000 +0700" stop="20261129123000 +0700" channel="transtv">
-    <title lang="id">INSERT</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129123000 +0700" stop="20261129133000 +0700" channel="transtv">
-    <title lang="id">THE LITTLE TALKCHOW</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129133000 +0700" stop="20261129140000 +0700" channel="transtv">
-    <title lang="id">MASAK ANTI RIBET</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129140000 +0700" stop="20261129150000 +0700" channel="transtv">
-    <title lang="id">TANAH AIR BETA</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129150000 +0700" stop="20261129160000 +0700" channel="transtv">
-    <title lang="id">INSERT INVESTIGASI</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129160000 +0700" stop="20261129170000 +0700" channel="transtv">
-    <title lang="id">SEHARI JADI RATU</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129170000 +0700" stop="20261129180000 +0700" channel="transtv">
-    <title lang="id">BIKIN LAPER</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129180000 +0700" stop="20261129190000 +0700" channel="transtv">
-    <title lang="id">INSERT STORY</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129190000 +0700" stop="20261129213000 +0700" channel="transtv">
-    <title lang="id">TRANSTV FESTIVAL 2026 VOL 8: KONSER MUSIKNYA TRANSTV</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129213000 +0700" stop="20261129233000 +0700" channel="transtv">
-    <title lang="id">BIOSKOP TRANSTV - RESIDENT EVIL: WELCOME TO RACCOON CITY</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129233000 +0700" stop="20261130010000 +0700" channel="transtv">
-    <title lang="id">BIOSKOP TRANSTV - REPRISAL</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
   <programme start="20261130050000 +0700" stop="20261130063000 +0700" channel="transtv">
     <title lang="id">ISLAM ITU INDAH</title>
     <desc lang="id" />
@@ -161,148 +81,148 @@
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129233100 +0700" stop="20261130004500 +0700" channel="trans7">
-    <title lang="id">FTV: RANDU THEATER</title>
+  <programme start="20261130233000 +0700" stop="20261201003000 +0700" channel="trans7">
+    <title lang="id">MOTOGP 2026 VALENCIA GP</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129004600 +0700" stop="20261129013000 +0700" channel="trans7">
-    <title lang="id">KUALIFIKASI MOTO3 2026 VALENCIA</title>
+  <programme start="20261130003100 +0700" stop="20261130013000 +0700" channel="trans7">
+    <title lang="id">MOTO2 2026 VALENCIA GP</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129013100 +0700" stop="20261129021500 +0700" channel="trans7">
-    <title lang="id">MOTOGP SPRINT RACE 2026 VALENCIA</title>
-    <desc lang="id" />
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261129021600 +0700" stop="20261129024500 +0700" channel="trans7">
+  <programme start="20261130013100 +0700" stop="20261130023000 +0700" channel="trans7">
     <title lang="id">BEST FISHING</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129024600 +0700" stop="20261129031500 +0700" channel="trans7">
-    <title lang="id">ON THE SPOT</title>
+  <programme start="20261130023100 +0700" stop="20261130031500 +0700" channel="trans7">
+    <title lang="id">SUPER TAWA</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129031600 +0700" stop="20261129040000 +0700" channel="trans7">
+  <programme start="20261130031600 +0700" stop="20261130040000 +0700" channel="trans7">
     <title lang="id">LOL COMEDIHA!</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129040100 +0700" stop="20261129044500 +0700" channel="trans7">
-    <title lang="id">APA KATA DUNIA</title>
+  <programme start="20261130040100 +0700" stop="20261130044500 +0700" channel="trans7">
+    <title lang="id">BIG-BANG!</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129044600 +0700" stop="20261129053000 +0700" channel="trans7">
-    <title lang="id">JALUR LANGIT</title>
+  <programme start="20261130044600 +0700" stop="20261130053000 +0700" channel="trans7">
+    <title lang="id">SERIBU KISAH</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129053100 +0700" stop="20261129063000 +0700" channel="trans7">
-    <title lang="id">REDAKSI PAGI AKHIR PEKAN</title>
+  <programme start="20261130053100 +0700" stop="20261130063000 +0700" channel="trans7">
+    <title lang="id">REDAKSI PAGI</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129063100 +0700" stop="20261129073000 +0700" channel="trans7">
+  <programme start="20261130063100 +0700" stop="20261130073000 +0700" channel="trans7">
     <title lang="id">SPOTLITE</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129073100 +0700" stop="20261129083000 +0700" channel="trans7">
-    <title lang="id">SELEBRITA PAGI ON THE WEEKEND</title>
+  <programme start="20261130073100 +0700" stop="20261130083000 +0700" channel="trans7">
+    <title lang="id">SELEBRITA PAGI</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129083100 +0700" stop="20261129091500 +0700" channel="trans7">
-    <title lang="id">BIKIN SENENG</title>
+  <programme start="20261130083100 +0700" stop="20261130093000 +0700" channel="trans7">
+    <title lang="id">FOR YOUR PAGI</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129091600 +0700" stop="20261129101500 +0700" channel="trans7">
-    <title lang="id">HEITS ABIS</title>
+  <programme start="20261130093100 +0700" stop="20261130101500 +0700" channel="trans7">
+    <title lang="id">SELEBRITA HEITS</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129101600 +0700" stop="20261129111500 +0700" channel="trans7">
-    <title lang="id">OBROLAN TIAP WAKTU</title>
+  <programme start="20261130101600 +0700" stop="20261130111500 +0700" channel="trans7">
+    <title lang="id">BIG-BANG!</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129111600 +0700" stop="20261129120000 +0700" channel="trans7">
-    <title lang="id">ENAKNYA MANTUL</title>
+  <programme start="20261130111600 +0700" stop="20261130120000 +0700" channel="trans7">
+    <title lang="id">ENAH BIKIN ENAK</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129120100 +0700" stop="20261129124500 +0700" channel="trans7">
-    <title lang="id">JEJAK PETUALANG</title>
+  <programme start="20261130120100 +0700" stop="20261130124500 +0700" channel="trans7">
+    <title lang="id">JEJAK SI GUNDUL</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129124600 +0700" stop="20261129133000 +0700" channel="trans7">
-    <title lang="id">THE EXPLORER</title>
+  <programme start="20261130124600 +0700" stop="20261130133000 +0700" channel="trans7">
+    <title lang="id">BOCAH PETUALANG</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129133100 +0700" stop="20261129141500 +0700" channel="trans7">
-    <title lang="id">MANCING MANIA STRIKE BACK</title>
+  <programme start="20261130133100 +0700" stop="20261130141500 +0700" channel="trans7">
+    <title lang="id">INDONESIAKU</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129141600 +0700" stop="20261129151500 +0700" channel="trans7">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
+  <programme start="20261130141600 +0700" stop="20261130144500 +0700" channel="trans7">
+    <title lang="id">REDAKSI</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129151600 +0700" stop="20261129160000 +0700" channel="trans7">
-    <title lang="id">CUAN BOS</title>
+  <programme start="20261130144600 +0700" stop="20261130151500 +0700" channel="trans7">
+    <title lang="id">SPOTLITE ANTI KUDET</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129160100 +0700" stop="20261129170000 +0700" channel="trans7">
+  <programme start="20261130151600 +0700" stop="20261130160000 +0700" channel="trans7">
+    <title lang="id">REJEKI KELILING</title>
+    <desc lang="id" />
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261130160100 +0700" stop="20261130170000 +0700" channel="trans7">
     <title lang="id">MAKAN RECEH</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129170100 +0700" stop="20261129180000 +0700" channel="trans7">
-    <title lang="id">MOTO3 2026 VALENCIA GP</title>
+  <programme start="20261130170100 +0700" stop="20261130180000 +0700" channel="trans7">
+    <title lang="id">SELEBRITA UPDATE</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129180100 +0700" stop="20261129183000 +0700" channel="trans7">
-    <title lang="id">LEGENDA BERTUAH</title>
+  <programme start="20261130180100 +0700" stop="20261130184500 +0700" channel="trans7">
+    <title lang="id">ON THE SPOT</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129183100 +0700" stop="20261129191500 +0700" channel="trans7">
+  <programme start="20261130184600 +0700" stop="20261130191500 +0700" channel="trans7">
     <title lang="id">SECRET STORY</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129191600 +0700" stop="20261129200000 +0700" channel="trans7">
+  <programme start="20261130191600 +0700" stop="20261130200000 +0700" channel="trans7">
     <title lang="id">POV (PASTI OBROLAN VIRAL)</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129200100 +0700" stop="20261129213000 +0700" channel="trans7">
+  <programme start="20261130200100 +0700" stop="20261130213000 +0700" channel="trans7">
     <title lang="id">ARISAN</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129213100 +0700" stop="20261129224500 +0700" channel="trans7">
-    <title lang="id">BTS</title>
+  <programme start="20261130213100 +0700" stop="20261130224500 +0700" channel="trans7">
+    <title lang="id">LAPOR PAK!</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129224600 +0700" stop="20261129233000 +0700" channel="trans7">
+  <programme start="20261130224600 +0700" stop="20261130233000 +0700" channel="trans7">
     <title lang="id">THE POLICE</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261129233100 +0700" stop="20261130003000 +0700" channel="trans7">
-    <title lang="id">MOTOGP 2026 VALENCIA GP</title>
+  <programme start="20261130233100 +0700" stop="20261201001500 +0700" channel="trans7">
+    <title lang="id">MISTERI DUNIA</title>
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
