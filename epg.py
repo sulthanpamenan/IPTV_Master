@@ -6,7 +6,6 @@ import os
 import re
 import threading
 import time
-import urllib3
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -14,13 +13,17 @@ from urllib.parse import quote
 
 import pandas as pd
 import requests
+import urllib3
 from bs4 import BeautifulSoup
 
 from utils import (
+    clean_text_str,
     clean_url_str,
     clean_xml_text,
     create_robust_session,
     extract_icon_from_any,
+    format_offset_str,
+    get_tz_from_offset,
     load_json_cache,
     save_json_cache,
 )
@@ -87,21 +90,13 @@ EPG_TARGET_SOURCES = [
 
 
 def format_xmltv_date(dt_obj, utc_offset="+0700"):
-    return dt_obj.strftime(f"%Y%m%d%H%M%S {utc_offset}")
+    norm_offset = format_offset_str(utc_offset)
+    return dt_obj.strftime(f"%Y%m%d%H%M%S {norm_offset}")
 
 
 def get_now_in_channel_tz(offset_str):
-    sign = -1 if offset_str[0] == "-" else 1
-    hours = int(offset_str[1:3])
-    return datetime.now(timezone.utc) + timedelta(hours=sign * hours)
-
-
-def clean_text_str(val):
-    if not val:
-        return ""
-    text = str(val).replace("\xa0", " ")
-    text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]", " ", text).strip()
-    return re.sub(r"\s+", " ", text)
+    tz_info = get_tz_from_offset(offset_str)
+    return datetime.now(timezone.utc).astimezone(tz_info)
 
 
 def decode_base64_json(data_b64):
@@ -117,7 +112,6 @@ def decode_base64_json(data_b64):
 
 
 def _extract_balanced_json_assignment(text, var_pattern, open_char, close_char):
-    """Mengekstrak nilai JSON seimbang (bracket/brace matching) setelah assignment variabel JS."""
     results = []
     decoder = json.JSONDecoder()
     for match in re.finditer(var_pattern, text):
@@ -626,11 +620,7 @@ def _extract_dens_epg_items(soup, id_num):
         for _, ch_obj in _extract_balanced_json_assignment(
             script_txt, rf"\b({re.escape(ch_var)})\s*=\s*", "{", "}"
         ):
-            default_img = (
-                ch_obj.get("meta", {})
-                .get("images", {})
-                .get("default", "")
-            )
+            default_img = ch_obj.get("meta", {}).get("images", {}).get("default", "")
             ch_icon = extract_icon_from_any(default_img)
             if ch_icon:
                 break
@@ -647,7 +637,7 @@ def _extract_dens_epg_items(soup, id_num):
 
 def fetch_single_dens_channel(channel_info):
     _ensure_dens_disk_cache_loaded()
-    wib_tz = timezone(timedelta(hours=7))
+    wib_tz = get_tz_from_offset("+0700")
     ch_key = f"{channel_info['id_num']}_{channel_info['slug']}"
     ch_icon = clean_url_str(channel_info.get("icon", "")) or DENS_CHANNEL_ICON_CACHE.get(ch_key, "")
 
@@ -686,11 +676,11 @@ def fetch_single_dens_channel(channel_info):
             for item in epg_list:
                 if not isinstance(item, dict):
                     continue
-                title = clean_xml_text(clean_text_str(item.get("title", "")))
+                title = clean_xml_text(item.get("title", ""))
                 if not title or title.lower() in DENS_PLACEHOLDER_TITLES:
                     continue
 
-                desc = clean_xml_text(clean_text_str(item.get("description") or ""))
+                desc = clean_xml_text(item.get("description") or "")
                 start_dt = _parse_dens_dt(item.get("start_time"), wib_tz)
                 end_dt = _parse_dens_dt(item.get("end_time"), wib_tz)
 
@@ -744,12 +734,11 @@ def fetch_single_dens_channel(channel_info):
     except Exception as e:
         print(f"[!] Dens.TV Error [{channel_info['name']}]: {e}")
 
-    out_ch = {
+    return {
         "id": channel_info["id"],
         "name": channel_info["name"],
         "icon": ch_icon,
-    }
-    return out_ch, programmes
+    }, programmes
 
 
 def fetch_all_dens_parallel():
@@ -820,7 +809,7 @@ def _load_indonesiana_categories(auth_token):
 
     cat_map = {}
     try:
-        res = requests.get(
+        res = HTTP_SESSION.get(
             "https://api.indonesianatv.app/v1/users/categories",
             params={"skip": 0, "limit": 50},
             headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/"),
@@ -853,7 +842,7 @@ def _discover_indonesiana_live_streams(auth_token):
 
     icon_map = {}
     try:
-        res = requests.get(
+        res = HTTP_SESSION.get(
             "https://api.indonesianatv.app/v1/users/live-streams",
             params={"skip": 0, "limit": 20},
             headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/"),
@@ -899,7 +888,7 @@ def get_or_refresh_indonesiana_token(channel_code):
     gist_id = os.environ.get("GIST_ID")
     gist_filename = "indonesiana_token.json"
 
-    if github_token and gist_id:
+    if github_token and gist_id and channel_code:
         try:
             gist_url = f"https://api.github.com/gists/{gist_id}"
             gist_headers = {"Authorization": f"Bearer {github_token}", "Accept": "application/vnd.github+json"}
@@ -910,17 +899,14 @@ def get_or_refresh_indonesiana_token(channel_code):
                     content = json.loads(files[gist_filename]["content"])
                     saved_token = content.get("token")
                     if saved_token:
-                        try:
-                            test_res = requests.get(
-                                f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs",
-                                params={"limit": 1},
-                                headers=_indonesiana_headers(saved_token, referer="https://indonesiana.tv/"),
-                                timeout=8,
-                            )
-                            if test_res.status_code == 200 and test_res.json().get("success"):
-                                return saved_token
-                        except Exception:
-                            pass
+                        test_res = HTTP_SESSION.get(
+                            f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs",
+                            params={"limit": 1},
+                            headers=_indonesiana_headers(saved_token, referer="https://indonesiana.tv/"),
+                            timeout=8,
+                        )
+                        if test_res.status_code == 200 and test_res.json().get("success"):
+                            return saved_token
         except Exception:
             pass
 
@@ -931,8 +917,7 @@ def get_or_refresh_indonesiana_token(channel_code):
     if not auth_token:
         for attempt in range(3):
             try:
-                session = requests.Session()
-                session.headers.update(_indonesiana_headers(referer="https://indonesiana.tv/"))
+                session = create_robust_session(_indonesiana_headers(referer="https://indonesiana.tv/"))
 
                 anon_url = "https://api.indonesianatv.app/v1/users/anon/sessions"
                 anon_headers = {
@@ -983,7 +968,8 @@ def get_or_refresh_indonesiana_token(channel_code):
 def fetch_epg_indonesiana_with_token(target, auth_token):
     epg_id = target["id"]
     channel_code = str(target.get("code") or "").strip().upper()
-    offset = target.get("utc_offset", "+0700")
+    offset = format_offset_str(target.get("utc_offset", "+0700"))
+    tz_info = get_tz_from_offset(offset)
 
     live_icons = _discover_indonesiana_live_streams(auth_token)
     cat_map = _load_indonesiana_categories(auth_token)
@@ -995,17 +981,15 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
     channels = [ch_entry]
     programmes = []
 
-    wib_tz = timezone(timedelta(hours=7))
-    now_wib = datetime.now(timezone.utc).astimezone(wib_tz)
-
-    start_timestamp = int(now_wib.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
-    end_timestamp = int((now_wib + timedelta(days=2)).replace(hour=23, minute=59, second=59, microsecond=0).timestamp())
+    now_local = get_now_in_channel_tz(offset)
+    start_timestamp = int(now_local.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    end_timestamp = int((now_local + timedelta(days=2)).replace(hour=23, minute=59, second=59, microsecond=0).timestamp())
 
     api_url = f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs"
     params = {"filters[startDate]": start_timestamp, "filters[endDate]": end_timestamp, "skip": 0, "limit": 2000}
 
     try:
-        prog_res = requests.get(
+        prog_res = HTTP_SESSION.get(
             api_url,
             params=params,
             headers=_indonesiana_headers(auth_token, referer="https://indonesiana.tv/live"),
@@ -1024,8 +1008,8 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
                     if not isinstance(item, dict):
                         continue
                     title = clean_xml_text(item.get("name") or item.get("title") or "")
-                    start_dt = _parse_indonesiana_timestamp(item.get("startDate") or item.get("start_time"), wib_tz)
-                    stop_dt = _parse_indonesiana_timestamp(item.get("endDate") or item.get("end_time"), wib_tz)
+                    start_dt = _parse_indonesiana_timestamp(item.get("startDate") or item.get("start_time"), tz_info)
+                    stop_dt = _parse_indonesiana_timestamp(item.get("endDate") or item.get("end_time"), tz_info)
 
                     if not title or not start_dt:
                         continue
@@ -1111,7 +1095,9 @@ def fetch_all_indonesiana(targets):
 
 # --- 4. TP CHANNEL MODULE ---
 def fetch_epg_tpchannel(target):
-    epg_id, offset = target["id"], target.get("utc_offset", "+0700")
+    epg_id = target["id"]
+    offset = format_offset_str(target.get("utc_offset", "+0700"))
+    tz_info = get_tz_from_offset(offset)
     channels = [{"id": epg_id, "name": target["name"]}]
     programmes = []
 
@@ -1121,7 +1107,11 @@ def fetch_epg_tpchannel(target):
 
     api_url = f"https://www.tpchannel.org/tv/schedule/get-by-date?master_type_id=2&date={date_param}"
     try:
-        res = HTTP_SESSION.get(api_url, headers={"X-Requested-With": "XMLHttpRequest", "Referer": target["url"]}, timeout=12)
+        res = HTTP_SESSION.get(
+            api_url,
+            headers={"X-Requested-With": "XMLHttpRequest", "Referer": target["url"]},
+            timeout=12,
+        )
         if res.status_code == 200:
             data = res.json()
 
@@ -1133,6 +1123,8 @@ def fetch_epg_tpchannel(target):
 
             extracted = []
             for item in items:
+                if not isinstance(item, dict):
+                    continue
                 t_raw = item.get("starttime") or item.get("time")
                 title = item.get("title_th") or item.get("title") or item.get("program_name")
 
@@ -1151,9 +1143,9 @@ def fetch_epg_tpchannel(target):
             for i in range(len(extracted)):
                 t_str, title = extracted[i]
                 try:
-                    start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M")
+                    start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
                     if i + 1 < len(extracted):
-                        stop_dt = datetime.strptime(f"{today_str} {extracted[i+1][0]}", "%Y-%m-%d %H:%M")
+                        stop_dt = datetime.strptime(f"{today_str} {extracted[i + 1][0]}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
                         if stop_dt <= start_dt:
                             stop_dt += timedelta(days=1)
                     else:
@@ -1236,9 +1228,11 @@ def _extract_cltv36_poster(sec):
 
 
 def fetch_epg_cltv36(target):
-    epg_id, offset = target["id"], target.get("utc_offset", "+0800")
+    epg_id = target["id"]
+    offset = format_offset_str(target.get("utc_offset", "+0800"))
     channel_logo = ""
     programmes = []
+    seen_entries = set()
 
     today_local = get_now_in_channel_tz(offset)
     base_date = today_local.date()
@@ -1337,18 +1331,22 @@ def fetch_epg_cltv36(target):
                             if stop_dt <= start_dt:
                                 stop_dt += timedelta(days=1)
 
-                            prog_entry = {
+                            start_fmt = format_xmltv_date(start_dt, offset)
+                            stop_fmt = format_xmltv_date(stop_dt, offset)
+                            dedup_key = (start_fmt, stop_fmt, title.lower())
+                            if dedup_key in seen_entries:
+                                continue
+                            seen_entries.add(dedup_key)
+
+                            programmes.append({
                                 "channel": epg_id,
-                                "start": format_xmltv_date(start_dt, offset),
-                                "stop": format_xmltv_date(stop_dt, offset),
+                                "start": start_fmt,
+                                "stop": stop_fmt,
                                 "title": title,
                                 "desc": desc_text,
                                 "icon": poster_url,
                                 "lang": "en",
-                            }
-
-                            if prog_entry not in programmes:
-                                programmes.append(prog_entry)
+                            })
                         except Exception:
                             pass
 
@@ -1399,7 +1397,9 @@ def get_mnc_channel_options():
 
 
 def fetch_single_mnc_epg(ch_info):
-    today_str = get_now_in_channel_tz("+0700").strftime("%Y-%m-%d")
+    offset = "+0700"
+    tz_info = get_tz_from_offset(offset)
+    today_str = get_now_in_channel_tz(offset).strftime("%Y-%m-%d")
     mnc_headers = {
         "User-Agent": HEADERS["User-Agent"],
         "Origin": "https://www.mncvision.id",
@@ -1411,8 +1411,7 @@ def fetch_single_mnc_epg(ch_info):
     ch_id = ch_info["slug_id"]
     ch_name = ch_info["clean_name"]
 
-    local_session = requests.Session()
-    local_session.headers.update(HEADERS)
+    local_session = create_robust_session(HEADERS)
 
     for startno in [0, 50, 100]:
         try:
@@ -1455,7 +1454,7 @@ def fetch_single_mnc_epg(ch_info):
                         if match:
                             t_clean = match.group(1).replace(".", ":").zfill(5)[:5]
                             try:
-                                start_dt = datetime.strptime(f"{today_str} {t_clean}", "%Y-%m-%d %H:%M")
+                                start_dt = datetime.strptime(f"{today_str} {t_clean}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
                                 stop_dt = start_dt + timedelta(hours=1)
                                 dur_match = re.search(r"(\d{2}):(\d{2})", duration_str)
                                 if dur_match:
@@ -1464,15 +1463,15 @@ def fetch_single_mnc_epg(ch_info):
                                     if stop_dt <= start_dt:
                                         stop_dt += timedelta(days=1)
 
-                                start_formatted = format_xmltv_date(start_dt, "+0700")
-                                unique_key = (start_formatted, title_str)
+                                start_formatted = format_xmltv_date(start_dt, offset)
+                                unique_key = (start_formatted, title_str.lower())
 
                                 if unique_key not in seen_prog_keys:
                                     seen_prog_keys.add(unique_key)
                                     programmes.append({
                                         "channel": ch_id,
                                         "start": start_formatted,
-                                        "stop": format_xmltv_date(stop_dt, "+0700"),
+                                        "stop": format_xmltv_date(stop_dt, offset),
                                         "title": title_str,
                                         "desc": "",
                                         "lang": "id",
@@ -1642,7 +1641,9 @@ def _extract_qazaqstan_from_dom(soup):
 
 
 def fetch_epg_qazaqstan(target):
-    epg_id, offset = target["id"], target.get("utc_offset", "+0500")
+    epg_id = target["id"]
+    offset = format_offset_str(target.get("utc_offset", "+0500"))
+    tz_info = get_tz_from_offset(offset)
     channels = [{"id": epg_id, "name": target["name"]}]
     programmes = []
 
@@ -1703,9 +1704,11 @@ def fetch_epg_qazaqstan(target):
                 for i, curr in enumerate(dedup_raw):
                     t_str = curr["start_str"]
                     try:
-                        start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M")
+                        start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
                         if i + 1 < len(dedup_raw):
-                            stop_dt = datetime.strptime(f"{today_str} {dedup_raw[i + 1]['start_str']}", "%Y-%m-%d %H:%M")
+                            stop_dt = datetime.strptime(
+                                f"{today_str} {dedup_raw[i + 1]['start_str']}", "%Y-%m-%d %H:%M"
+                            ).replace(tzinfo=tz_info)
                             if stop_dt <= start_dt:
                                 stop_dt += timedelta(days=1)
                         else:
@@ -1751,7 +1754,8 @@ def _resolve_redbull_media_url(media_resources, keys, size_spec="im:i:w_1280,h_7
 
 def fetch_single_redbull_channel(t):
     rrn = t["rrn"]
-    wib_tz = timezone(timedelta(hours=7))
+    offset = format_offset_str(t.get("utc_offset", "+0700"))
+    local_tz = get_tz_from_offset(offset)
     rb_headers = {
         "Accept": "application/json, text/plain, */*",
         "Accept-Language": "id,en-US;q=0.9,en;q=0.8",
@@ -1806,9 +1810,9 @@ def fetch_single_redbull_channel(t):
                     continue
 
                 try:
-                    start_dt = datetime.fromisoformat(str(start_iso).replace("Z", "+00:00")).astimezone(wib_tz)
+                    start_dt = datetime.fromisoformat(str(start_iso).replace("Z", "+00:00")).astimezone(local_tz)
                     if end_iso:
-                        end_dt = datetime.fromisoformat(str(end_iso).replace("Z", "+00:00")).astimezone(wib_tz)
+                        end_dt = datetime.fromisoformat(str(end_iso).replace("Z", "+00:00")).astimezone(local_tz)
                     elif item.get("duration"):
                         end_dt = start_dt + timedelta(milliseconds=int(item["duration"]))
                     else:
@@ -1819,8 +1823,8 @@ def fetch_single_redbull_channel(t):
                 except Exception:
                     continue
 
-                start_fmt = format_xmltv_date(start_dt, "+0700")
-                stop_fmt = format_xmltv_date(end_dt, "+0700")
+                start_fmt = format_xmltv_date(start_dt, offset)
+                stop_fmt = format_xmltv_date(end_dt, offset)
                 slot_key = (start_fmt, stop_fmt, title.lower())
                 if slot_key in seen_slots:
                     continue
@@ -1880,9 +1884,7 @@ KBSWORLD_TIME_ADD_MAP = {
 
 
 def _kbs_time_add_from_offset(offset_str):
-    norm = str(offset_str or "+0700").strip()
-    if not norm.startswith(("+", "-")):
-        norm = f"+{norm}"
+    norm = format_offset_str(offset_str)
     return KBSWORLD_TIME_ADD_MAP.get(norm, "-2")
 
 
@@ -1938,7 +1940,7 @@ def _parse_kbsworld_list_html(html_text, target_date, tz_info, offset_str, epg_i
         category_str = clean_xml_text(genre_el.get_text(" ", strip=True)) if genre_el else ""
 
         desc_el = li.select_one(".text")
-        desc_str = clean_xml_text(clean_text_str(desc_el.get_text(" ", strip=True))) if desc_el else ""
+        desc_str = clean_xml_text(desc_el.get_text(" ", strip=True)) if desc_el else ""
 
         img_el = li.select_one(".img_wrap img[src]")
         prog_icon = extract_icon_from_any(img_el.get("src") or "") if img_el else ""
@@ -2000,7 +2002,7 @@ def _parse_kbsworld_list_html(html_text, target_date, tz_info, offset_str, epg_i
     return ch_logo, programmes
 
 
-def _fetch_kbsworld_fallback_db(epg_id, offset_str, tz_info, start_date_str, end_date_str, session):
+def _fetch_kbsworld_fallback_db(epg_id, offset_str, tz_info, start_date_str, end_date_str):
     programmes = []
     url = "https://kbsworld.kbs.co.kr/schedule/down_schedule_db.php"
     headers = {
@@ -2014,7 +2016,7 @@ def _fetch_kbsworld_fallback_db(epg_id, offset_str, tz_info, start_date_str, end
         "end_date": end_date_str,
     }
 
-    response = session.get(url, headers=headers, params=params, verify=False, timeout=20)
+    response = HTTP_SESSION.get(url, headers=headers, params=params, timeout=20)
     response.raise_for_status()
 
     dfs = pd.read_html(io.StringIO(response.text))
@@ -2085,37 +2087,30 @@ def _fetch_kbsworld_fallback_db(epg_id, offset_str, tz_info, start_date_str, end
 
 def fetch_epg_kbsworld(target):
     epg_id = target["id"]
-    offset_str = target.get("utc_offset", "+0700")
+    offset_str = format_offset_str(target.get("utc_offset", "+0700"))
     time_add_val = _kbs_time_add_from_offset(offset_str)
+    tz_info = get_tz_from_offset(offset_str)
 
-    sign = -1 if offset_str.startswith("-") else 1
-    hours = int(offset_str[1:3])
-    tz_info = timezone(timedelta(hours=sign * hours))
-
-    now_local = datetime.now(timezone.utc).astimezone(tz_info)
+    now_local = get_now_in_channel_tz(offset_str)
     base_date = now_local.date()
 
     channel_logo = ""
     all_programmes = []
 
-    session = requests.Session()
-    session.headers.update({
-        "User-Agent": HEADERS["User-Agent"],
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "id,en-US;q=0.9,en;q=0.8",
-        "Referer": "https://kbsworld.kbs.co.kr/schedule/list.php",
-    })
-
     try:
-        session.get("https://kbsworld.kbs.co.kr/schedule/list.php", verify=False, timeout=12)
+        HTTP_SESSION.get(
+            "https://kbsworld.kbs.co.kr/schedule/list.php",
+            headers={"Referer": "https://kbsworld.kbs.co.kr/schedule/list.php"},
+            timeout=12,
+        )
         for day_offset in range(0, 4):
             d_curr = base_date + timedelta(days=day_offset)
             sdate_str = d_curr.strftime("%Y-%m-%d")
             try:
-                res = session.get(
+                res = HTTP_SESSION.get(
                     "https://kbsworld.kbs.co.kr/schedule/list.php",
                     params={"lang": "e", "time_add": time_add_val, "sdate": sdate_str},
-                    verify=False,
+                    headers={"Referer": "https://kbsworld.kbs.co.kr/schedule/list.php"},
                     timeout=15,
                 )
                 if res.status_code == 200 and res.text:
@@ -2132,7 +2127,7 @@ def fetch_epg_kbsworld(target):
             start_str = (base_date - timedelta(days=1)).strftime("%Y-%m-%d")
             end_str = (base_date + timedelta(days=7)).strftime("%Y-%m-%d")
             all_programmes = _fetch_kbsworld_fallback_db(
-                epg_id, offset_str, tz_info, start_str, end_str, session
+                epg_id, offset_str, tz_info, start_str, end_str
             )
 
         print(f"[✓] KBS World: Successfully loaded {len(all_programmes)} programs.")
@@ -2186,19 +2181,28 @@ def _write_channels_xml(tv_elem, all_channels):
     return seen_channels
 
 
+def _parse_xmltv_timestamp_utc(ts_str):
+    parts = str(ts_str or "").strip().split()
+    if not parts:
+        return None
+    dt_part = parts[0]
+    tz_part = parts[1] if len(parts) > 1 else "+0000"
+    try:
+        naive_dt = datetime.strptime(dt_part, "%Y%m%d%H%M%S")
+        return naive_dt.replace(tzinfo=get_tz_from_offset(tz_part)).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
 def _write_programmes_xml(tv_elem, all_programmes):
     now_utc = datetime.now(timezone.utc)
     cutoff_utc = now_utc - timedelta(hours=12)
     seen_programmes = set()
 
     for p in all_programmes:
-        try:
-            stop_str_dt = str(p["stop"]).split(" ")[0]
-            stop_dt = datetime.strptime(stop_str_dt, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-            if stop_dt < cutoff_utc:
-                continue
-        except Exception:
-            pass
+        stop_dt_utc = _parse_xmltv_timestamp_utc(p.get("stop"))
+        if stop_dt_utc is not None and stop_dt_utc < cutoff_utc:
+            continue
 
         title_val = str(p["title"]) if not isinstance(p["title"], (set, list, dict)) else " ".join(p["title"])
         cleaned_title = html.unescape(clean_text_str(title_val))
