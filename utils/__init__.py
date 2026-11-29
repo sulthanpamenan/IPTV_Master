@@ -3,6 +3,8 @@ import os
 import re
 import threading
 import time
+from datetime import datetime, timedelta, timezone
+
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -13,7 +15,12 @@ _CACHE_IO_LOCK = threading.Lock()
 def create_robust_session(headers=None):
     session = requests.Session()
     session.verify = False
-    retries = Retry(total=3, backoff_factor=1.0, status_forcelist=[500, 502, 503, 504], raise_on_status=False)
+    retries = Retry(
+        total=3,
+        backoff_factor=1.0,
+        status_forcelist=[500, 502, 503, 504],
+        raise_on_status=False,
+    )
     adapter = HTTPAdapter(max_retries=retries, pool_connections=20, pool_maxsize=20)
     session.mount("https://", adapter)
     session.mount("http://", adapter)
@@ -41,6 +48,10 @@ def clean_xml_text(val):
     return re.sub(r"\s+", " ", cleaned)
 
 
+def clean_text_str(val):
+    return clean_xml_text(val)
+
+
 def clean_url_str(val):
     if not val:
         return ""
@@ -62,12 +73,50 @@ def extract_icon_from_any(val):
                 return found
         return ""
     if isinstance(val, dict):
-        for key in ["url", "contentUrl", "default", "path", "src", "image_url", "thumbnail_url", "poster", "logo", "icon", "image", "thumbnail", "images"]:
+        for key in [
+            "url",
+            "contentUrl",
+            "default",
+            "path",
+            "src",
+            "image_url",
+            "thumbnail_url",
+            "poster",
+            "logo",
+            "icon",
+            "image",
+            "thumbnail",
+            "images",
+        ]:
             if key in val and val.get(key):
                 found = extract_icon_from_any(val.get(key))
                 if found:
                     return found
     return ""
+
+
+def parse_utc_offset_minutes(offset_str):
+    raw = str(offset_str or "+0700").strip()
+    match = re.match(r"^([+-])(\d{2}):?(\d{2})$", raw)
+    if not match:
+        return 7 * 60
+    sign = -1 if match.group(1) == "-" else 1
+    hours = int(match.group(2))
+    minutes = int(match.group(3))
+    return sign * (hours * 60 + minutes)
+
+
+def get_tz_from_offset(offset_str):
+    total_mins = parse_utc_offset_minutes(offset_str)
+    return timezone(timedelta(minutes=total_mins))
+
+
+def format_offset_str(offset_str):
+    raw = str(offset_str or "+0700").strip()
+    match = re.match(r"^([+-])(\d{2}):?(\d{2})$", raw)
+    if not match:
+        return "+0700"
+    return f"{match.group(1)}{match.group(2)}{match.group(3)}"
 
 
 def load_json_cache(cache_path, max_age_seconds=None):
@@ -118,7 +167,10 @@ def authenticate_fls_guest(session=None):
         "ip": "103.150.218.78",
         "pubid": "50183",
         "uid": "7938114",
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+        "user-agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+        ),
     }
     try:
         response = session.get(auth_url, headers=headers, timeout=15)
