@@ -1589,45 +1589,125 @@ def fetch_epg_qazaqstan(target):
 
 
 # --- 8. RED BULL TV MODULE ---
-def fetch_single_redbull_channel(t):
-    api_url = f"https://tv-api.redbull.com/guides/v5.1/rbtv/id_ID/id/{t['rrn']}"
-    programmes = []
-    wib_tz = timezone(timedelta(hours=7))
+def _resolve_redbull_media_url(media_resources, keys, size_spec="im:i:w_1280,h_720,q_80"):
+    if not isinstance(media_resources, dict):
+        return ""
+    for key in keys:
+        entry = media_resources.get(key)
+        raw_url = extract_icon_from_any(entry)
+        if raw_url:
+            if "{im}" in raw_url:
+                return raw_url.replace("{im}", size_spec)
+            return raw_url
+    return ""
 
-    try:
-        res = HTTP_SESSION.get(api_url, timeout=10)
-        if res.status_code == 200:
+
+def fetch_single_redbull_channel(t):
+    rrn = t["rrn"]
+    wib_tz = timezone(timedelta(hours=7))
+    rb_headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "id,en-US;q=0.9,en;q=0.8",
+        "Origin": "https://www.redbull.tv",
+        "Referer": "https://www.redbull.tv/",
+    }
+
+    candidate_urls = [
+        f"https://tv-api.redbull.com/guides/v5.1/rbtv/en/id/{rrn}",
+        f"https://tv-api.redbull.com/products/v5.3/rbtv/en/id/{rrn}",
+    ]
+
+    ch_icon = ""
+    programmes = []
+    seen_slots = set()
+
+    for api_url in candidate_urls:
+        try:
+            res = HTTP_SESSION.get(api_url, headers=rb_headers, timeout=12)
+            if res.status_code != 200 or not res.text:
+                continue
+
             data = res.json()
-            cards = data.get("cards", [])
+            if not isinstance(data, dict):
+                continue
+
+            if not ch_icon:
+                ch_icon = _resolve_redbull_media_url(
+                    data.get("media_resources"),
+                    ["rbtv_display_logo_widescreen", "rbtv_display_art_landscape", "rbtv_background_landscape"],
+                    size_spec="im:i:w_300,h_150,q_85",
+                )
+
+            cards = data.get("cards")
+            if not isinstance(cards, list) and isinstance(data.get("data"), dict):
+                cards = data["data"].get("cards") or data["data"].get("items") or []
+
+            if not isinstance(cards, list):
+                continue
 
             for item in cards:
-                title = item.get("title")
-                desc = item.get("short_description") or item.get("long_description") or ""
+                if not isinstance(item, dict):
+                    continue
+
+                title = clean_text_str(item.get("title") or "")
+                subtitle = clean_text_str(item.get("subheading") or "")
+                desc = clean_text_str(item.get("long_description") or item.get("short_description") or "")
                 start_iso = item.get("start_time")
                 end_iso = item.get("end_time")
 
-                if start_iso and title:
-                    start_dt = datetime.fromisoformat(str(start_iso).replace("Z", "+00:00")).astimezone(wib_tz)
+                if not start_iso or not title:
+                    continue
 
+                try:
+                    start_dt = datetime.fromisoformat(str(start_iso).replace("Z", "+00:00")).astimezone(wib_tz)
                     if end_iso:
                         end_dt = datetime.fromisoformat(str(end_iso).replace("Z", "+00:00")).astimezone(wib_tz)
+                    elif item.get("duration"):
+                        end_dt = start_dt + timedelta(milliseconds=int(item["duration"]))
                     else:
                         end_dt = start_dt + timedelta(hours=1)
 
-                    programmes.append({
-                        "channel": t["id"],
-                        "start": format_xmltv_date(start_dt, "+0700"),
-                        "stop": format_xmltv_date(end_dt, "+0700"),
-                        "title": clean_text_str(title),
-                        "desc": clean_text_str(desc),
-                        "lang": "en",
-                    })
+                    if end_dt <= start_dt:
+                        end_dt = start_dt + timedelta(minutes=30)
+                except Exception:
+                    continue
 
-            print(f"[✓] Red Bull TV [{t['name']}]: Successfully loaded {len(programmes)} programs.")
-    except Exception as e:
-        print(f"[!] Red Bull TV Error [{t['name']}]: {e}")
+                start_fmt = format_xmltv_date(start_dt, "+0700")
+                stop_fmt = format_xmltv_date(end_dt, "+0700")
+                slot_key = (start_fmt, stop_fmt, title.lower())
+                if slot_key in seen_slots:
+                    continue
+                seen_slots.add(slot_key)
 
-    return {"id": t["id"], "name": t["name"]}, programmes
+                prog_icon = _resolve_redbull_media_url(
+                    item.get("media_resources"),
+                    ["rbtv_display_art_landscape", "rbtv_display_art_portrait", "rbtv_display_art_banner"],
+                    size_spec="im:i:w_1280,h_720,q_80",
+                )
+
+                programmes.append({
+                    "channel": t["id"],
+                    "start": start_fmt,
+                    "stop": stop_fmt,
+                    "title": title,
+                    "subtitle": subtitle if subtitle.lower() != title.lower() else "",
+                    "desc": desc,
+                    "icon": prog_icon,
+                    "lang": "en",
+                })
+
+            if programmes:
+                print(f"[✓] Red Bull TV [{t['name']}]: Successfully loaded {len(programmes)} programs.")
+                break
+
+        except Exception as e:
+            print(f"[!] Red Bull TV Error [{t['name']}] ({api_url}): {e}")
+
+    ch_obj = {"id": t["id"], "name": t["name"]}
+    if ch_icon:
+        ch_obj["icon"] = ch_icon
+
+    return ch_obj, programmes
 
 
 def fetch_epg_redbull_all(targets):
