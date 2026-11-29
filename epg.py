@@ -1872,14 +1872,136 @@ def fetch_epg_redbull_all(targets):
 
 
 # --- 9. KBS WORLD MODULE ---
-def fetch_epg_kbsworld(target):
-    epg_id = target["id"]
-    channels = [{"id": epg_id, "name": target["name"]}]
+KBSWORLD_TIME_ADD_MAP = {
+    "-1100": "-20", "-1000": "-19", "-0900": "-18", "-0800": "-17", "-0700": "-16", "-0600": "-15", "-0500": "-14", "-0400": "-13",
+    "-0300": "-12", "-0200": "-11", "-0100": "-10", "+0000": "-9", "+0100": "-8", "+0200": "-7", "+0300": "-6", "+0400": "-5",
+    "+0500": "-4", "+0530": "99", "+0600": "-3", "+0700": "-2", "+0800": "-1", "+0900": "0", "+1000": "1", "+1100": "2", "+1200": "3",
+}
+
+
+def _kbs_time_add_from_offset(offset_str):
+    norm = str(offset_str or "+0700").strip()
+    if not norm.startswith(("+", "-")):
+        norm = f"+{norm}"
+    return KBSWORLD_TIME_ADD_MAP.get(norm, "-2")
+
+
+def _extract_kbsworld_channel_logo(soup):
+    if soup is None:
+        return ""
+    logo_img = soup.select_one("header img[src*='logo_world'], .logo-box img[src]")
+    if logo_img:
+        src_val = extract_icon_from_any(logo_img.get("src") or "")
+        if src_val:
+            return src_val
+    og_img = soup.find("meta", property="og:image")
+    if og_img and og_img.get("content"):
+        return extract_icon_from_any(og_img.get("content"))
+    return ""
+
+
+def _parse_kbsworld_list_html(html_text, target_date, tz_info, offset_str, epg_id):
+    soup = BeautifulSoup(html_text, "html.parser")
+    ch_logo = _extract_kbsworld_channel_logo(soup)
+    raw_items = []
+
+    for li in soup.select("ul.schedule-list > li.twice-tab"):
+        time_el = li.select_one(".time-wrap .time")
+        time_raw = clean_text_str(time_el.get_text(" ", strip=True)) if time_el else ""
+        t_match = TIME_PATTERN_HM.search(time_raw)
+        if not t_match:
+            continue
+        t_str = t_match.group(1).replace(".", ":").zfill(5)[:5]
+
+        title_el = li.select_one(".title")
+        if not title_el:
+            continue
+
+        ep_el = title_el.select_one(".episode")
+        ep_text = clean_text_str(ep_el.get_text(" ", strip=True)) if ep_el else ""
+        if ep_el:
+            ep_el.decompose()
+
+        title_base = clean_text_str(title_el.get_text(" ", strip=True))
+        if not title_base:
+            continue
+
+        if ep_text and ep_text.lower() not in title_base.lower():
+            if ep_text.lower().startswith("ep"):
+                full_title = f"{title_base} {ep_text}"
+            else:
+                full_title = f"{title_base} Ep.{ep_text}"
+        else:
+            full_title = title_base
+
+        genre_el = li.select_one(".genre")
+        category_str = clean_xml_text(genre_el.get_text(" ", strip=True)) if genre_el else ""
+
+        desc_el = li.select_one(".text")
+        desc_str = clean_xml_text(clean_text_str(desc_el.get_text(" ", strip=True))) if desc_el else ""
+
+        img_el = li.select_one(".img_wrap img[src]")
+        prog_icon = extract_icon_from_any(img_el.get("src") or "") if img_el else ""
+
+        try:
+            start_dt = datetime.strptime(f"{target_date.strftime('%Y-%m-%d')} {t_str}", "%Y-%m-%d %H:%M").replace(
+                tzinfo=tz_info
+            )
+        except ValueError:
+            continue
+
+        raw_items.append({
+            "start_dt": start_dt,
+            "title": clean_xml_text(full_title),
+            "subtitle": clean_xml_text(ep_text),
+            "desc": desc_str,
+            "category": category_str,
+            "icon": prog_icon,
+        })
+
     programmes = []
+    if raw_items:
+        raw_items.sort(key=lambda x: x["start_dt"])
+        seen_keys = set()
 
-    start_date = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
-    end_date = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%d")
+        for idx, curr in enumerate(raw_items):
+            start_dt = curr["start_dt"]
+            if idx + 1 < len(raw_items):
+                stop_dt = raw_items[idx + 1]["start_dt"]
+                if stop_dt <= start_dt:
+                    stop_dt += timedelta(days=1)
+            else:
+                stop_dt = start_dt + timedelta(hours=1)
 
+            start_fmt = format_xmltv_date(start_dt, offset_str)
+            stop_fmt = format_xmltv_date(stop_dt, offset_str)
+            dedup_key = (start_fmt, curr["title"].lower())
+            if dedup_key in seen_keys:
+                continue
+            seen_keys.add(dedup_key)
+
+            prog_entry = {
+                "channel": epg_id,
+                "start": start_fmt,
+                "stop": stop_fmt,
+                "title": curr["title"],
+                "desc": curr["desc"],
+                "lang": "en",
+            }
+            if curr["subtitle"]:
+                prog_entry["subtitle"] = curr["subtitle"]
+            if curr["category"]:
+                prog_entry["category"] = curr["category"]
+            if curr["icon"]:
+                prog_entry["icon"] = curr["icon"]
+
+            programmes.append(prog_entry)
+
+    return ch_logo, programmes
+
+
+def _fetch_kbsworld_fallback_db(epg_id, offset_str, tz_info, start_date_str, end_date_str, session):
+    programmes = []
     url = "https://kbsworld.kbs.co.kr/schedule/down_schedule_db.php"
     headers = {
         "User-Agent": HEADERS["User-Agent"],
@@ -1887,87 +2009,141 @@ def fetch_epg_kbsworld(target):
     }
     params = {
         "wlang": "e",
-        "down_time_add": "-2",
-        "start_date": start_date,
-        "end_date": end_date,
+        "down_time_add": _kbs_time_add_from_offset(offset_str),
+        "start_date": start_date_str,
+        "end_date": end_date_str,
     }
 
-    session = requests.Session()
+    response = session.get(url, headers=headers, params=params, verify=False, timeout=20)
+    response.raise_for_status()
 
-    try:
-        session.get("https://kbsworld.kbs.co.kr/", headers=headers, verify=False, timeout=10)
-        response = session.get(url, headers=headers, params=params, verify=False, timeout=20)
-        response.raise_for_status()
+    dfs = pd.read_html(io.StringIO(response.text))
+    if not dfs or len(dfs[0]) == 0:
+        return programmes
 
-        dfs = pd.read_html(io.StringIO(response.text))
-        if not dfs or len(dfs[0]) == 0:
-            print("[!] KBS World: Table data is empty or failed to parse.")
-            return channels, programmes
+    df = dfs[0]
+    for row in df.itertuples(index=False):
+        try:
+            date_str = str(row.Date).strip()
+            time_str = str(getattr(row, "_1")).strip()
 
-        df = dfs[0]
-        for row in df.itertuples(index=False):
-            try:
-                date_str = str(row.Date).strip()
-                time_str = str(getattr(row, "_1")).strip()
+            title_base = str(getattr(row, "Title", "")).strip()
+            if not title_base or title_base.lower() == "nan":
+                continue
 
-                title_base = str(getattr(row, "Title", "")).strip()
-                if not title_base or title_base.lower() == "nan":
+            ep_info = ""
+            for col_name in df.columns:
+                col_str = str(col_name).lower()
+                if col_str in ["title", "synop", "duration", "date", "_1"]:
                     continue
 
-                ep_info = ""
-                for col_name in df.columns:
-                    col_str = str(col_name).lower()
-                    if col_str in ["title", "synop", "duration", "date", "_1"]:
-                        continue
+                if any(k in col_str for k in ["sub", "ep", "episode", "number"]) or col_str == "no":
+                    val = str(getattr(row, str(col_name), "")).strip()
+                    if val and val.lower() not in ["nan", "none", ""]:
+                        if not ep_info:
+                            ep_info = val
+                        elif val not in ep_info:
+                            ep_info += f" {val}"
 
-                    if any(k in col_str for k in ["sub", "ep", "episode", "number"]) or col_str == "no":
-                        val = str(getattr(row, str(col_name), "")).strip()
-                        if val and val.lower() not in ["nan", "none", ""]:
-                            if not ep_info:
-                                ep_info = val
-                            elif val not in ep_info:
-                                ep_info += f" {val}"
+            if ep_info:
+                ep_info = re.sub(r"(\d+)\.0\b", r"\1", ep_info)
 
-                if ep_info:
-                    ep_info = re.sub(r"(\d+)\.0\b", r"\1", ep_info)
-
-                if ep_info and ep_info.lower() not in title_base.lower():
-                    if not ep_info.lower().startswith("ep"):
-                        title = f"{title_base} Ep.{ep_info}"
-                    else:
-                        title = f"{title_base} {ep_info}"
+            if ep_info and ep_info.lower() not in title_base.lower():
+                if not ep_info.lower().startswith("ep"):
+                    title = f"{title_base} Ep.{ep_info}"
                 else:
-                    title = title_base
+                    title = f"{title_base} {ep_info}"
+            else:
+                title = title_base
 
-                synop_val = getattr(row, "Synop", "No description")
-                synop = str(synop_val).strip() if pd.notna(synop_val) else "No description"
+            synop_val = getattr(row, "Synop", "")
+            synop = clean_xml_text(str(synop_val).strip()) if pd.notna(synop_val) else ""
 
-                duration_val = getattr(row, "Duration", 30)
-                duration_min = int(duration_val) if pd.notna(duration_val) else 30
+            duration_val = getattr(row, "Duration", 30)
+            duration_min = int(duration_val) if pd.notna(duration_val) else 30
 
-                dt_start = datetime.strptime(f"{date_str} {time_str}", "%Y%m%d %H:%M")
-                dt_end = dt_start + timedelta(minutes=duration_min)
+            dt_start = datetime.strptime(f"{date_str} {time_str}", "%Y%m%d %H:%M").replace(tzinfo=tz_info)
+            dt_end = dt_start + timedelta(minutes=duration_min)
 
-                target_offset = target.get("utc_offset", "+0700")
-                start_formatted = format_xmltv_date(dt_start, target_offset)
-                stop_formatted = format_xmltv_date(dt_end, target_offset)
+            prog_obj = {
+                "channel": epg_id,
+                "start": format_xmltv_date(dt_start, offset_str),
+                "stop": format_xmltv_date(dt_end, offset_str),
+                "title": clean_xml_text(title),
+                "desc": synop,
+                "lang": "en",
+            }
+            if ep_info:
+                prog_obj["subtitle"] = clean_xml_text(ep_info)
 
-                programmes.append({
-                    "channel": epg_id,
-                    "start": start_formatted,
-                    "stop": stop_formatted,
-                    "title": title,
-                    "desc": synop,
-                    "lang": "en",
-                })
+            programmes.append(prog_obj)
+        except Exception:
+            continue
+
+    return programmes
+
+
+def fetch_epg_kbsworld(target):
+    epg_id = target["id"]
+    offset_str = target.get("utc_offset", "+0700")
+    time_add_val = _kbs_time_add_from_offset(offset_str)
+
+    sign = -1 if offset_str.startswith("-") else 1
+    hours = int(offset_str[1:3])
+    tz_info = timezone(timedelta(hours=sign * hours))
+
+    now_local = datetime.now(timezone.utc).astimezone(tz_info)
+    base_date = now_local.date()
+
+    channel_logo = ""
+    all_programmes = []
+
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "id,en-US;q=0.9,en;q=0.8",
+        "Referer": "https://kbsworld.kbs.co.kr/schedule/list.php",
+    })
+
+    try:
+        session.get("https://kbsworld.kbs.co.kr/schedule/list.php", verify=False, timeout=12)
+        for day_offset in range(0, 4):
+            d_curr = base_date + timedelta(days=day_offset)
+            sdate_str = d_curr.strftime("%Y-%m-%d")
+            try:
+                res = session.get(
+                    "https://kbsworld.kbs.co.kr/schedule/list.php",
+                    params={"lang": "e", "time_add": time_add_val, "sdate": sdate_str},
+                    verify=False,
+                    timeout=15,
+                )
+                if res.status_code == 200 and res.text:
+                    logo_found, day_progs = _parse_kbsworld_list_html(
+                        res.text, d_curr, tz_info, offset_str, epg_id
+                    )
+                    if logo_found and not channel_logo:
+                        channel_logo = logo_found
+                    all_programmes.extend(day_progs)
             except Exception:
                 continue
 
-        print(f"[✓] KBS World: Successfully loaded {len(programmes)} programs.")
+        if not all_programmes:
+            start_str = (base_date - timedelta(days=1)).strftime("%Y-%m-%d")
+            end_str = (base_date + timedelta(days=7)).strftime("%Y-%m-%d")
+            all_programmes = _fetch_kbsworld_fallback_db(
+                epg_id, offset_str, tz_info, start_str, end_str, session
+            )
+
+        print(f"[✓] KBS World: Successfully loaded {len(all_programmes)} programs.")
     except Exception as e:
         print(f"[!] KBS World Error: {e}")
 
-    return channels, programmes
+    ch_obj = {"id": epg_id, "name": target["name"]}
+    if channel_logo:
+        ch_obj["icon"] = channel_logo
+
+    return [ch_obj], all_programmes
 
 
 # --- ROUTER & EXECUTION ---
