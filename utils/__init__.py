@@ -74,19 +74,7 @@ def extract_icon_from_any(val):
         return ""
     if isinstance(val, dict):
         for key in [
-            "url",
-            "contentUrl",
-            "default",
-            "path",
-            "src",
-            "image_url",
-            "thumbnail_url",
-            "poster",
-            "logo",
-            "icon",
-            "image",
-            "thumbnail",
-            "images",
+            "url", "contentUrl", "default", "path", "src", "image_url", "thumbnail_url", "poster", "logo", "icon", "image", "thumbnail", "images",
         ]:
             if key in val and val.get(key):
                 found = extract_icon_from_any(val.get(key))
@@ -167,10 +155,7 @@ def authenticate_fls_guest(session=None):
         "ip": "103.150.218.78",
         "pubid": "50183",
         "uid": "7938114",
-        "user-agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-        ),
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
     }
     try:
         response = session.get(auth_url, headers=headers, timeout=15)
