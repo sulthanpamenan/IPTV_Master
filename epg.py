@@ -99,6 +99,33 @@ def get_now_in_channel_tz(offset_str):
     return datetime.now(timezone.utc).astimezone(tz_info)
 
 
+def parse_iso_to_tz(iso_val, target_tz):
+    if iso_val is None or iso_val == "":
+        return None
+    raw = str(iso_val).strip()
+    if not raw:
+        return None
+    if raw.upper().endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    raw = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", raw)
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        dt = None
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M"):
+            try:
+                dt = datetime.strptime(raw[:19], fmt)
+                break
+            except ValueError:
+                continue
+        if dt is None:
+            return None
+
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=target_tz)
+    return dt.astimezone(target_tz)
+
+
 def decode_base64_json(data_b64):
     if not data_b64:
         return None
@@ -367,6 +394,7 @@ def scrape_single_tivie_channel(ch):
     _ensure_tivie_disk_cache_loaded()
     ch_id, real_id, ch_name = ch["id"], ch["real_id"], ch["name"]
     ch_icon = clean_url_str(ch.get("icon", "")) or TIVIE_CHANNEL_ICON_CACHE.get(real_id, "")
+    wib_tz = get_tz_from_offset("+0700")
     url = f"{CF_WORKER_URL}/channel/{real_id}"
     draft_programmes = []
     urls_to_resolve = []
@@ -426,6 +454,13 @@ def scrape_single_tivie_channel(ch):
                             if not start_iso or not end_iso or not name:
                                 continue
 
+                            start_dt = parse_iso_to_tz(start_iso, wib_tz)
+                            stop_dt = parse_iso_to_tz(end_iso, wib_tz)
+                            if not start_dt or not stop_dt:
+                                continue
+                            if stop_dt <= start_dt:
+                                stop_dt += timedelta(days=1)
+
                             prog_url = _normalize_tivie_program_url(item.get("url") or "")
                             if not prog_url:
                                 prog_url = title_to_prog_url.get(name.lower(), "")
@@ -433,11 +468,9 @@ def scrape_single_tivie_channel(ch):
                             if prog_url and (not prog_icon or not category or not desc):
                                 urls_to_resolve.append(prog_url)
 
-                            start_dt = datetime.fromisoformat(start_iso)
-                            stop_dt = datetime.fromisoformat(end_iso)
-
                             draft_programmes.append({
                                 "channel": ch_id,
+                                "start_dt": start_dt,
                                 "start": format_xmltv_date(start_dt, "+0700"),
                                 "stop": format_xmltv_date(stop_dt, "+0700"),
                                 "title": name,
@@ -454,7 +487,10 @@ def scrape_single_tivie_channel(ch):
         if urls_to_resolve:
             resolve_tivie_details_batch(urls_to_resolve, max_workers=8)
 
+        draft_programmes.sort(key=lambda x: x["start_dt"].astimezone(timezone.utc))
+
         for p in draft_programmes:
+            p.pop("start_dt", None)
             prog_url = p.pop("prog_url", "")
             if prog_url:
                 extra = fetch_tivie_program_detail(prog_url)
@@ -581,15 +617,7 @@ def get_official_dens_channels():
 
 
 def _parse_dens_dt(dt_val, tz):
-    if not dt_val:
-        return None
-    raw = str(dt_val).strip()
-    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S"):
-        try:
-            return datetime.strptime(raw[:19], fmt).replace(tzinfo=tz)
-        except ValueError:
-            continue
-    return None
+    return parse_iso_to_tz(dt_val, tz)
 
 
 def _extract_dens_epg_items(soup, id_num):
@@ -695,7 +723,7 @@ def fetch_single_dens_channel(channel_info):
                     })
 
             if raw_progs:
-                raw_progs.sort(key=lambda x: x["start_dt"])
+                raw_progs.sort(key=lambda x: x["start_dt"].astimezone(timezone.utc))
                 seen_keys = set()
 
                 for i, curr in enumerate(raw_progs):
@@ -877,7 +905,7 @@ def _parse_indonesiana_timestamp(val, tz):
             if ts > 10**11:
                 ts = ts // 1000
             return datetime.fromtimestamp(ts, tz)
-        return datetime.fromisoformat(raw_str.replace("Z", "+00:00")).astimezone(tz)
+        return parse_iso_to_tz(raw_str, tz)
     except Exception:
         return None
 
@@ -1004,6 +1032,7 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
                     print(f"[!] Indonesiana TV [{target['name']}]: No schedule items found for this date range.")
                     return channels, programmes
 
+                parsed_items = []
                 for item in items:
                     if not isinstance(item, dict):
                         continue
@@ -1050,7 +1079,10 @@ def fetch_epg_indonesiana_with_token(target, auth_token):
                     if prog_icon:
                         prog_obj["icon"] = prog_icon
 
-                    programmes.append(prog_obj)
+                    parsed_items.append((start_dt.astimezone(timezone.utc), stop_dt.astimezone(timezone.utc), prog_obj))
+
+                parsed_items.sort(key=lambda x: (x[0], x[1]))
+                programmes = [p for _, _, p in parsed_items]
 
                 print(f"[✓] Indonesiana TV [{target['name']}]: Successfully loaded {len(programmes)} programs.")
     except Exception as e:
@@ -1771,6 +1803,7 @@ def fetch_single_redbull_channel(t):
     ch_icon = ""
     programmes = []
     seen_slots = set()
+    parsed_slots = []
 
     for api_url in candidate_urls:
         try:
@@ -1810,9 +1843,11 @@ def fetch_single_redbull_channel(t):
                     continue
 
                 try:
-                    start_dt = datetime.fromisoformat(str(start_iso).replace("Z", "+00:00")).astimezone(local_tz)
+                    start_dt = parse_iso_to_tz(start_iso, local_tz)
+                    if not start_dt:
+                        continue
                     if end_iso:
-                        end_dt = datetime.fromisoformat(str(end_iso).replace("Z", "+00:00")).astimezone(local_tz)
+                        end_dt = parse_iso_to_tz(end_iso, local_tz) or (start_dt + timedelta(hours=1))
                     elif item.get("duration"):
                         end_dt = start_dt + timedelta(milliseconds=int(item["duration"]))
                     else:
@@ -1836,18 +1871,24 @@ def fetch_single_redbull_channel(t):
                     size_spec="im:i:w_1280,h_720,q_80",
                 )
 
-                programmes.append({
-                    "channel": t["id"],
-                    "start": start_fmt,
-                    "stop": stop_fmt,
-                    "title": title,
-                    "subtitle": subtitle if subtitle.lower() != title.lower() else "",
-                    "desc": desc,
-                    "icon": prog_icon,
-                    "lang": "en",
-                })
+                parsed_slots.append((
+                    start_dt.astimezone(timezone.utc),
+                    end_dt.astimezone(timezone.utc),
+                    {
+                        "channel": t["id"],
+                        "start": start_fmt,
+                        "stop": stop_fmt,
+                        "title": title,
+                        "subtitle": subtitle if subtitle.lower() != title.lower() else "",
+                        "desc": desc,
+                        "icon": prog_icon,
+                        "lang": "en",
+                    },
+                ))
 
-            if programmes:
+            if parsed_slots:
+                parsed_slots.sort(key=lambda x: (x[0], x[1]))
+                programmes = [p for _, _, p in parsed_slots]
                 print(f"[✓] Red Bull TV [{t['name']}]: Successfully loaded {len(programmes)} programs.")
                 break
 
@@ -2198,9 +2239,12 @@ def _write_programmes_xml(tv_elem, all_programmes):
     now_utc = datetime.now(timezone.utc)
     cutoff_utc = now_utc - timedelta(hours=12)
     seen_programmes = set()
+    sortable_programmes = []
 
     for p in all_programmes:
+        start_dt_utc = _parse_xmltv_timestamp_utc(p.get("start"))
         stop_dt_utc = _parse_xmltv_timestamp_utc(p.get("stop"))
+
         if stop_dt_utc is not None and stop_dt_utc < cutoff_utc:
             continue
 
@@ -2214,6 +2258,17 @@ def _write_programmes_xml(tv_elem, all_programmes):
             continue
         seen_programmes.add(dedup_key)
 
+        sortable_programmes.append((
+            start_dt_utc or datetime.max.replace(tzinfo=timezone.utc),
+            stop_dt_utc or datetime.max.replace(tzinfo=timezone.utc),
+            str(p.get("channel", "")),
+            cleaned_title,
+            p,
+        ))
+
+    sortable_programmes.sort(key=lambda item: (item[0], item[1], item[2], item[3].lower()))
+
+    for _, _, _, cleaned_title, p in sortable_programmes:
         lang = p.get("lang", "en")
         p_elem = ET.SubElement(
             tv_elem,
