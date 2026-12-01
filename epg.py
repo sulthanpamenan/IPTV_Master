@@ -1,4 +1,3 @@
-import base64
 import html
 import io
 import json
@@ -21,8 +20,12 @@ from utils import (
     clean_url_str,
     clean_xml_text,
     create_robust_session,
+    decode_base64_json,
+    extract_balanced_json_assignment,
     extract_icon_from_any,
     format_offset_str,
+    format_xmltv_date,
+    get_now_in_channel_tz,
     get_tz_from_offset,
     load_json_cache,
     parse_iso_to_tz,
@@ -88,49 +91,6 @@ EPG_TARGET_SOURCES = [
     # 6. KBS WORLD
     {"id": "KBSWorld.id", "name": "KBS World", "utc_offset": "+0700"},
 ]
-
-
-def format_xmltv_date(dt_obj, utc_offset="+0700"):
-    norm_offset = format_offset_str(utc_offset)
-    return dt_obj.strftime(f"%Y%m%d%H%M%S {norm_offset}")
-
-
-def get_now_in_channel_tz(offset_str):
-    tz_info = get_tz_from_offset(offset_str)
-    return datetime.now(timezone.utc).astimezone(tz_info)
-
-
-def decode_base64_json(data_b64):
-    if not data_b64:
-        return None
-    try:
-        raw = str(data_b64).strip()
-        padding = "=" * (-len(raw) % 4)
-        decoded_bytes = base64.b64decode(raw + padding)
-        return json.loads(decoded_bytes.decode("utf-8"))
-    except Exception:
-        return None
-
-
-def _extract_balanced_json_assignment(text, var_pattern, open_char, close_char):
-    results = []
-    decoder = json.JSONDecoder()
-    for match in re.finditer(var_pattern, text):
-        var_name = match.group(1) if match.lastindex else ""
-        idx = match.end()
-        while idx < len(text) and text[idx].isspace():
-            idx += 1
-        if idx >= len(text) or text[idx] != open_char:
-            continue
-        try:
-            obj, _ = decoder.raw_decode(text[idx:])
-            if open_char == "[" and isinstance(obj, list):
-                results.append((var_name, obj))
-            elif open_char == "{" and isinstance(obj, dict):
-                results.append((var_name, obj))
-        except json.JSONDecodeError:
-            continue
-    return results
 
 
 # --- 1. TIVIE.ID MODULE ---
