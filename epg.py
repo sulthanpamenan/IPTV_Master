@@ -731,6 +731,9 @@ INDONESIANA_CATEGORY_MAP = {}
 INDONESIANA_CHANNEL_ICONS = {}
 INDONESIANA_STATE_LOCK = threading.Lock()
 
+_INDONESIANA_GIST_VALIDATED_TOKEN = None
+_INDONESIANA_GIST_LOCK = threading.Lock()
+
 
 def _indonesiana_headers(auth_token=None, referer="https://indonesiana.tv/live"):
     hdrs = {
@@ -844,13 +847,18 @@ def _parse_indonesiana_timestamp(val, tz):
         return None
 
 
-def get_or_refresh_indonesiana_token(channel_code):
+def get_or_refresh_indonesiana_token(channel_code, skip_gist_probe=False):
+    global _INDONESIANA_GIST_VALIDATED_TOKEN
     auth_token = None
     github_token = os.environ.get("GITHUB_TOKEN")
     gist_id = os.environ.get("GIST_ID")
     gist_filename = "indonesiana_token.json"
 
-    if github_token and gist_id and channel_code:
+    with _INDONESIANA_GIST_LOCK:
+        if _INDONESIANA_GIST_VALIDATED_TOKEN:
+            return _INDONESIANA_GIST_VALIDATED_TOKEN
+
+    if github_token and gist_id:
         try:
             gist_url = f"https://api.github.com/gists/{gist_id}"
             gist_headers = {"Authorization": f"Bearer {github_token}", "Accept": "application/vnd.github+json"}
@@ -861,6 +869,10 @@ def get_or_refresh_indonesiana_token(channel_code):
                     content = json.loads(files[gist_filename]["content"])
                     saved_token = content.get("token")
                     if saved_token:
+                        if skip_gist_probe or not channel_code:
+                            with _INDONESIANA_GIST_LOCK:
+                                _INDONESIANA_GIST_VALIDATED_TOKEN = saved_token
+                            return saved_token
                         test_res = HTTP_SESSION.get(
                             f"https://api.indonesianatv.app/v1/users/live-streams/{channel_code}/programs",
                             params={"limit": 1},
@@ -868,6 +880,8 @@ def get_or_refresh_indonesiana_token(channel_code):
                             timeout=8,
                         )
                         if test_res.status_code == 200 and test_res.json().get("success"):
+                            with _INDONESIANA_GIST_LOCK:
+                                _INDONESIANA_GIST_VALIDATED_TOKEN = saved_token
                             return saved_token
         except Exception:
             pass
@@ -923,6 +937,10 @@ def get_or_refresh_indonesiana_token(channel_code):
                     )
                 except Exception:
                     pass
+
+    if auth_token:
+        with _INDONESIANA_GIST_LOCK:
+            _INDONESIANA_GIST_VALIDATED_TOKEN = auth_token
 
     return auth_token
 
@@ -1038,8 +1056,10 @@ def fetch_all_indonesiana(targets):
         return [], []
 
     shared_auth_token = None
-    for target in targets:
-        shared_auth_token = get_or_refresh_indonesiana_token(target.get("code"))
+    for idx, target in enumerate(targets):
+        shared_auth_token = get_or_refresh_indonesiana_token(
+            target.get("code"), skip_gist_probe=(idx > 0)
+        )
         if shared_auth_token:
             break
 
@@ -1106,27 +1126,32 @@ def fetch_epg_tpchannel(target):
                     if match:
                         extracted.append((match.group(1).replace(".", ":").zfill(5)[:5], clean_text_str(title)))
 
-            for i in range(len(extracted)):
-                t_str, title = extracted[i]
+            day_offset = 0
+            prev_dt = None
+            parsed_starts = []
+            for t_str, title in extracted:
                 try:
-                    start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                    if i + 1 < len(extracted):
-                        stop_dt = datetime.strptime(f"{today_str} {extracted[i + 1][0]}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                        if stop_dt <= start_dt:
-                            stop_dt += timedelta(days=1)
-                    else:
-                        stop_dt = start_dt + timedelta(hours=1)
-
-                    programmes.append({
-                        "channel": epg_id,
-                        "start": format_xmltv_date(start_dt, offset),
-                        "stop": format_xmltv_date(stop_dt, offset),
-                        "title": title,
-                        "desc": "",
-                        "lang": "th",
-                    })
+                    dt_val = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
+                    if prev_dt is not None and dt_val < prev_dt:
+                        day_offset += 1
+                    dt_val += timedelta(days=day_offset)
+                    prev_dt = dt_val
+                    parsed_starts.append((dt_val, title))
                 except Exception:
                     continue
+
+            for i, (start_dt, title) in enumerate(parsed_starts):
+                stop_dt = parsed_starts[i + 1][0] if i + 1 < len(parsed_starts) else (start_dt + timedelta(hours=1))
+                if stop_dt <= start_dt:
+                    stop_dt = start_dt + timedelta(hours=1)
+                programmes.append({
+                    "channel": epg_id,
+                    "start": format_xmltv_date(start_dt, offset),
+                    "stop": format_xmltv_date(stop_dt, offset),
+                    "title": title,
+                    "desc": "",
+                    "lang": "th",
+                })
 
             print(f"[✓] TP Channel: Successfully loaded {len(programmes)} programs!")
     except Exception as e:
@@ -1372,12 +1397,12 @@ def fetch_single_mnc_epg(ch_info):
         "Referer": "https://www.mncvision.id/schedule/table",
     }
 
-    programmes = []
+    raw_rows = []
     seen_prog_keys = set()
     ch_id = ch_info["slug_id"]
     ch_name = ch_info["clean_name"]
 
-    local_session = create_robust_session(HEADERS)
+    ch_session = create_robust_session(HEADERS)
 
     for startno in [0, 50, 100]:
         try:
@@ -1390,10 +1415,10 @@ def fetch_single_mnc_epg(ch_info):
                     "fchannel": ch_info["code"],
                     "submit": "Cari",
                 }
-                res = HTTP_SESSION.post(post_url, data=payload, headers=mnc_headers, timeout=35)
+                res = ch_session.post(post_url, data=payload, headers=mnc_headers, timeout=35)
             else:
                 get_url = f"https://www.mncvision.id/schedule/table/startno/{startno}"
-                res = local_session.get(get_url, headers=mnc_headers, timeout=25)
+                res = ch_session.get(get_url, headers=mnc_headers, timeout=25)
 
             if res.status_code != 200:
                 break
@@ -1419,37 +1444,48 @@ def fetch_single_mnc_epg(ch_info):
                         match = TIME_PATTERN_HM.search(time_str)
                         if match:
                             t_clean = match.group(1).replace(".", ":").zfill(5)[:5]
-                            try:
-                                start_dt = datetime.strptime(f"{today_str} {t_clean}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                                stop_dt = start_dt + timedelta(hours=1)
-                                dur_match = re.search(r"(\d{2}):(\d{2})", duration_str)
-                                if dur_match:
-                                    h_dur, m_dur = int(dur_match.group(1)), int(dur_match.group(2))
-                                    stop_dt = start_dt + timedelta(hours=h_dur, minutes=m_dur)
-                                    if stop_dt <= start_dt:
-                                        stop_dt += timedelta(days=1)
-
-                                start_formatted = format_xmltv_date(start_dt, offset)
-                                unique_key = (start_formatted, title_str.lower())
-
-                                if unique_key not in seen_prog_keys:
-                                    seen_prog_keys.add(unique_key)
-                                    programmes.append({
-                                        "channel": ch_id,
-                                        "start": start_formatted,
-                                        "stop": format_xmltv_date(stop_dt, offset),
-                                        "title": title_str,
-                                        "desc": "",
-                                        "lang": "id",
-                                    })
-                            except Exception:
-                                continue
+                            raw_rows.append((t_clean, title_str, duration_str))
 
             if len(rows) < 50:
                 break
 
         except Exception:
             break
+
+    programmes = []
+    day_offset = 0
+    prev_dt = None
+    for t_clean, title_str, duration_str in raw_rows:
+        try:
+            start_dt = datetime.strptime(f"{today_str} {t_clean}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
+            if prev_dt is not None and start_dt < prev_dt:
+                day_offset += 1
+            start_dt += timedelta(days=day_offset)
+            prev_dt = start_dt
+
+            stop_dt = start_dt + timedelta(hours=1)
+            dur_match = re.search(r"(\d{2}):(\d{2})", duration_str)
+            if dur_match:
+                h_dur, m_dur = int(dur_match.group(1)), int(dur_match.group(2))
+                stop_dt = start_dt + timedelta(hours=h_dur, minutes=m_dur)
+                if stop_dt <= start_dt:
+                    stop_dt += timedelta(days=1)
+
+            start_formatted = format_xmltv_date(start_dt, offset)
+            unique_key = (start_formatted, title_str.lower())
+
+            if unique_key not in seen_prog_keys:
+                seen_prog_keys.add(unique_key)
+                programmes.append({
+                    "channel": ch_id,
+                    "start": start_formatted,
+                    "stop": format_xmltv_date(stop_dt, offset),
+                    "title": title_str,
+                    "desc": "",
+                    "lang": "id",
+                })
+        except Exception:
+            continue
 
     if programmes:
         print(f"[✓] MNC Vision [{ch_name}]: Successfully loaded {len(programmes)} programs.")
@@ -1667,33 +1703,38 @@ def fetch_epg_qazaqstan(target):
                         seen_raw.add(key)
                         dedup_raw.append(r)
 
-                for i, curr in enumerate(dedup_raw):
+                day_offset = 0
+                prev_dt = None
+                q_slots = []
+                for curr in dedup_raw:
                     t_str = curr["start_str"]
                     try:
-                        start_dt = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                        if i + 1 < len(dedup_raw):
-                            stop_dt = datetime.strptime(
-                                f"{today_str} {dedup_raw[i + 1]['start_str']}", "%Y-%m-%d %H:%M"
-                            ).replace(tzinfo=tz_info)
-                            if stop_dt <= start_dt:
-                                stop_dt += timedelta(days=1)
-                        else:
-                            stop_dt = start_dt + timedelta(hours=1)
-
-                        prog_obj = {
-                            "channel": epg_id,
-                            "start": format_xmltv_date(start_dt, offset),
-                            "stop": format_xmltv_date(stop_dt, offset),
-                            "title": curr["title"],
-                            "desc": curr["desc"],
-                            "lang": "kk",
-                        }
-                        if curr.get("icon"):
-                            prog_obj["icon"] = curr["icon"]
-
-                        programmes.append(prog_obj)
+                        dt_val = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
+                        if prev_dt is not None and dt_val < prev_dt:
+                            day_offset += 1
+                        dt_val += timedelta(days=day_offset)
+                        prev_dt = dt_val
+                        q_slots.append((dt_val, curr))
                     except Exception:
                         continue
+
+                for i, (start_dt, curr) in enumerate(q_slots):
+                    stop_dt = q_slots[i + 1][0] if i + 1 < len(q_slots) else (start_dt + timedelta(hours=1))
+                    if stop_dt <= start_dt:
+                        stop_dt = start_dt + timedelta(hours=1)
+
+                    prog_obj = {
+                        "channel": epg_id,
+                        "start": format_xmltv_date(start_dt, offset),
+                        "stop": format_xmltv_date(stop_dt, offset),
+                        "title": curr["title"],
+                        "desc": curr["desc"],
+                        "lang": "kk",
+                    }
+                    if curr.get("icon"):
+                        prog_obj["icon"] = curr["icon"]
+
+                    programmes.append(prog_obj)
 
                 if programmes:
                     print(f"[✓] {target['name']}: Successfully loaded {len(programmes)} programs.")
@@ -1941,13 +1982,20 @@ def _parse_kbsworld_list_html(html_text, target_date, tz_info, offset_str, epg_i
         raw_items.sort(key=lambda x: x["start_dt"])
         seen_keys = set()
 
-        for idx, curr in enumerate(raw_items):
-            start_dt = curr["start_dt"]
-            if idx + 1 < len(raw_items):
-                stop_dt = raw_items[idx + 1]["start_dt"]
-                if stop_dt <= start_dt:
-                    stop_dt += timedelta(days=1)
-            else:
+        day_offset = 0
+        prev_dt = None
+        kbs_slots = []
+        for curr in raw_items:
+            dt_val = curr["start_dt"]
+            if prev_dt is not None and dt_val < prev_dt:
+                day_offset += 1
+            dt_val += timedelta(days=day_offset)
+            prev_dt = dt_val
+            kbs_slots.append((dt_val, curr))
+
+        for idx, (start_dt, curr) in enumerate(kbs_slots):
+            stop_dt = kbs_slots[idx + 1][0] if idx + 1 < len(kbs_slots) else (start_dt + timedelta(hours=1))
+            if stop_dt <= start_dt:
                 stop_dt = start_dt + timedelta(hours=1)
 
             start_fmt = format_xmltv_date(start_dt, offset_str)
