@@ -560,7 +560,7 @@ def _extract_dens_epg_items(soup, id_num):
         script_txt = script.string or script.text or ""
         if "tvEpg" not in script_txt:
             continue
-        for _, parsed_data in _extract_balanced_json_assignment(
+        for _, parsed_data in extract_balanced_json_assignment(
             script_txt, r"\b(tvEpg\w*)\s*=\s*", "[", "]"
         ):
             epg_list.extend(parsed_data)
@@ -579,7 +579,7 @@ def _extract_dens_epg_items(soup, id_num):
         script_txt = script.string or script.text or ""
         if ch_var not in script_txt:
             continue
-        for _, ch_obj in _extract_balanced_json_assignment(
+        for _, ch_obj in extract_balanced_json_assignment(
             script_txt, rf"\b({re.escape(ch_var)})\s*=\s*", "{", "}"
         ):
             default_img = ch_obj.get("meta", {}).get("images", {}).get("default", "")
