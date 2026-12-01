@@ -25,6 +25,7 @@ from utils import (
     format_offset_str,
     get_tz_from_offset,
     load_json_cache,
+    parse_iso_to_tz,
     save_json_cache,
 )
 
@@ -97,33 +98,6 @@ def format_xmltv_date(dt_obj, utc_offset="+0700"):
 def get_now_in_channel_tz(offset_str):
     tz_info = get_tz_from_offset(offset_str)
     return datetime.now(timezone.utc).astimezone(tz_info)
-
-
-def parse_iso_to_tz(iso_val, target_tz):
-    if iso_val is None or iso_val == "":
-        return None
-    raw = str(iso_val).strip()
-    if not raw:
-        return None
-    if raw.upper().endswith("Z"):
-        raw = raw[:-1] + "+00:00"
-    raw = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", raw)
-    try:
-        dt = datetime.fromisoformat(raw)
-    except ValueError:
-        dt = None
-        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M"):
-            try:
-                dt = datetime.strptime(raw[:19], fmt)
-                break
-            except ValueError:
-                continue
-        if dt is None:
-            return None
-
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=target_tz)
-    return dt.astimezone(target_tz)
 
 
 def decode_base64_json(data_b64):
