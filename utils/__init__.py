@@ -145,6 +145,46 @@ def parse_iso_to_tz(iso_val, target_tz):
     return dt.astimezone(target_tz)
 
 
+def build_sequential_slots(items, get_start_dt, get_explicit_end_dt=None, default_duration=timedelta(hours=1)):
+    rollover_entries = []
+    day_offset = 0
+    prev_raw_dt = None
+
+    for item in items:
+        raw_start = get_start_dt(item)
+        if not isinstance(raw_start, datetime):
+            continue
+
+        if prev_raw_dt is not None and raw_start < prev_raw_dt:
+            day_offset += 1
+        prev_raw_dt = raw_start
+
+        adj_start = raw_start + timedelta(days=day_offset) if day_offset else raw_start
+        explicit_end = get_explicit_end_dt(item, adj_start) if callable(get_explicit_end_dt) else None
+        if isinstance(explicit_end, datetime) and explicit_end <= adj_start:
+            explicit_end += timedelta(days=1)
+
+        rollover_entries.append((adj_start, explicit_end, item))
+
+    slots = []
+    count = len(rollover_entries)
+    for idx, (start_dt, explicit_end, item) in enumerate(rollover_entries):
+        if isinstance(explicit_end, datetime):
+            stop_dt = explicit_end
+        elif idx + 1 < count:
+            next_start = rollover_entries[idx + 1][0]
+            stop_dt = next_start + timedelta(days=1) if next_start <= start_dt else next_start
+        else:
+            stop_dt = start_dt + default_duration
+
+        if stop_dt <= start_dt:
+            stop_dt = start_dt + default_duration
+
+        slots.append((start_dt, stop_dt, item))
+
+    return slots
+
+
 def decode_base64_json(data_b64):
     if not data_b64:
         return None
