@@ -107,6 +107,33 @@ def format_offset_str(offset_str):
     return f"{match.group(1)}{match.group(2)}{match.group(3)}"
 
 
+def parse_iso_to_tz(iso_val, target_tz):
+    if iso_val is None or iso_val == "":
+        return None
+    raw = str(iso_val).strip()
+    if not raw:
+        return None
+    if raw.upper().endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    raw = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", raw)
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        dt = None
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M"):
+            try:
+                dt = datetime.strptime(raw[:19], fmt)
+                break
+            except ValueError:
+                continue
+        if dt is None:
+            return None
+
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=target_tz)
+    return dt.astimezone(target_tz)
+
+
 def load_json_cache(cache_path, max_age_seconds=None):
     with _CACHE_IO_LOCK:
         if not os.path.exists(cache_path):
