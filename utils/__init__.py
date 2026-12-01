@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -107,6 +108,16 @@ def format_offset_str(offset_str):
     return f"{match.group(1)}{match.group(2)}{match.group(3)}"
 
 
+def format_xmltv_date(dt_obj, utc_offset="+0700"):
+    norm_offset = format_offset_str(utc_offset)
+    return dt_obj.strftime(f"%Y%m%d%H%M%S {norm_offset}")
+
+
+def get_now_in_channel_tz(offset_str):
+    tz_info = get_tz_from_offset(offset_str)
+    return datetime.now(timezone.utc).astimezone(tz_info)
+
+
 def parse_iso_to_tz(iso_val, target_tz):
     if iso_val is None or iso_val == "":
         return None
@@ -132,6 +143,39 @@ def parse_iso_to_tz(iso_val, target_tz):
     if dt.tzinfo is None:
         return dt.replace(tzinfo=target_tz)
     return dt.astimezone(target_tz)
+
+
+def decode_base64_json(data_b64):
+    if not data_b64:
+        return None
+    try:
+        raw = str(data_b64).strip()
+        padding = "=" * (-len(raw) % 4)
+        decoded_bytes = base64.b64decode(raw + padding)
+        return json.loads(decoded_bytes.decode("utf-8"))
+    except Exception:
+        return None
+
+
+def extract_balanced_json_assignment(text, var_pattern, open_char, close_char):
+    results = []
+    decoder = json.JSONDecoder()
+    for match in re.finditer(var_pattern, text):
+        var_name = match.group(1) if match.lastindex else ""
+        idx = match.end()
+        while idx < len(text) and text[idx].isspace():
+            idx += 1
+        if idx >= len(text) or text[idx] != open_char:
+            continue
+        try:
+            obj, _ = decoder.raw_decode(text[idx:])
+            if open_char == "[" and isinstance(obj, list):
+                results.append((var_name, obj))
+            elif open_char == "{" and isinstance(obj, dict):
+                results.append((var_name, obj))
+        except json.JSONDecodeError:
+            continue
+    return results
 
 
 def load_json_cache(cache_path, max_age_seconds=None):
