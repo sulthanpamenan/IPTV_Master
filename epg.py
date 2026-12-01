@@ -16,6 +16,7 @@ import urllib3
 from bs4 import BeautifulSoup
 
 from utils import (
+    build_sequential_slots,
     clean_text_str,
     clean_url_str,
     clean_xml_text,
@@ -1126,24 +1127,18 @@ def fetch_epg_tpchannel(target):
                     if match:
                         extracted.append((match.group(1).replace(".", ":").zfill(5)[:5], clean_text_str(title)))
 
-            day_offset = 0
-            prev_dt = None
             parsed_starts = []
             for t_str, title in extracted:
                 try:
                     dt_val = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                    if prev_dt is not None and dt_val < prev_dt:
-                        day_offset += 1
-                    dt_val += timedelta(days=day_offset)
-                    prev_dt = dt_val
                     parsed_starts.append((dt_val, title))
                 except Exception:
                     continue
 
-            for i, (start_dt, title) in enumerate(parsed_starts):
-                stop_dt = parsed_starts[i + 1][0] if i + 1 < len(parsed_starts) else (start_dt + timedelta(hours=1))
-                if stop_dt <= start_dt:
-                    stop_dt = start_dt + timedelta(hours=1)
+            for start_dt, stop_dt, (_, title) in build_sequential_slots(
+                parsed_starts,
+                get_start_dt=lambda row: row[0],
+            ):
                 programmes.append({
                     "channel": epg_id,
                     "start": format_xmltv_date(start_dt, offset),
@@ -1453,39 +1448,39 @@ def fetch_single_mnc_epg(ch_info):
             break
 
     programmes = []
-    day_offset = 0
-    prev_dt = None
+    parsed_rows = []
     for t_clean, title_str, duration_str in raw_rows:
         try:
             start_dt = datetime.strptime(f"{today_str} {t_clean}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-            if prev_dt is not None and start_dt < prev_dt:
-                day_offset += 1
-            start_dt += timedelta(days=day_offset)
-            prev_dt = start_dt
-
-            stop_dt = start_dt + timedelta(hours=1)
-            dur_match = re.search(r"(\d{2}):(\d{2})", duration_str)
-            if dur_match:
-                h_dur, m_dur = int(dur_match.group(1)), int(dur_match.group(2))
-                stop_dt = start_dt + timedelta(hours=h_dur, minutes=m_dur)
-                if stop_dt <= start_dt:
-                    stop_dt += timedelta(days=1)
-
-            start_formatted = format_xmltv_date(start_dt, offset)
-            unique_key = (start_formatted, title_str.lower())
-
-            if unique_key not in seen_prog_keys:
-                seen_prog_keys.add(unique_key)
-                programmes.append({
-                    "channel": ch_id,
-                    "start": start_formatted,
-                    "stop": format_xmltv_date(stop_dt, offset),
-                    "title": title_str,
-                    "desc": "",
-                    "lang": "id",
-                })
+            parsed_rows.append((start_dt, title_str, duration_str))
         except Exception:
             continue
+
+    def _mnc_end_dt(row, adj_start):
+        dur_match = re.search(r"(\d{2}):(\d{2})", row[2])
+        if dur_match:
+            h_dur, m_dur = int(dur_match.group(1)), int(dur_match.group(2))
+            return adj_start + timedelta(hours=h_dur, minutes=m_dur)
+        return None
+
+    for start_dt, stop_dt, (_, title_str, _) in build_sequential_slots(
+        parsed_rows,
+        get_start_dt=lambda row: row[0],
+        get_explicit_end_dt=_mnc_end_dt,
+    ):
+        start_formatted = format_xmltv_date(start_dt, offset)
+        unique_key = (start_formatted, title_str.lower())
+
+        if unique_key not in seen_prog_keys:
+            seen_prog_keys.add(unique_key)
+            programmes.append({
+                "channel": ch_id,
+                "start": start_formatted,
+                "stop": format_xmltv_date(stop_dt, offset),
+                "title": title_str,
+                "desc": "",
+                "lang": "id",
+            })
 
     if programmes:
         print(f"[✓] MNC Vision [{ch_name}]: Successfully loaded {len(programmes)} programs.")
@@ -1703,26 +1698,18 @@ def fetch_epg_qazaqstan(target):
                         seen_raw.add(key)
                         dedup_raw.append(r)
 
-                day_offset = 0
-                prev_dt = None
-                q_slots = []
+                q_items = []
                 for curr in dedup_raw:
-                    t_str = curr["start_str"]
                     try:
-                        dt_val = datetime.strptime(f"{today_str} {t_str}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
-                        if prev_dt is not None and dt_val < prev_dt:
-                            day_offset += 1
-                        dt_val += timedelta(days=day_offset)
-                        prev_dt = dt_val
-                        q_slots.append((dt_val, curr))
+                        dt_val = datetime.strptime(f"{today_str} {curr['start_str']}", "%Y-%m-%d %H:%M").replace(tzinfo=tz_info)
+                        q_items.append((dt_val, curr))
                     except Exception:
                         continue
 
-                for i, (start_dt, curr) in enumerate(q_slots):
-                    stop_dt = q_slots[i + 1][0] if i + 1 < len(q_slots) else (start_dt + timedelta(hours=1))
-                    if stop_dt <= start_dt:
-                        stop_dt = start_dt + timedelta(hours=1)
-
+                for start_dt, stop_dt, (_, curr) in build_sequential_slots(
+                    q_items,
+                    get_start_dt=lambda row: row[0],
+                ):
                     prog_obj = {
                         "channel": epg_id,
                         "start": format_xmltv_date(start_dt, offset),
@@ -1982,22 +1969,10 @@ def _parse_kbsworld_list_html(html_text, target_date, tz_info, offset_str, epg_i
         raw_items.sort(key=lambda x: x["start_dt"])
         seen_keys = set()
 
-        day_offset = 0
-        prev_dt = None
-        kbs_slots = []
-        for curr in raw_items:
-            dt_val = curr["start_dt"]
-            if prev_dt is not None and dt_val < prev_dt:
-                day_offset += 1
-            dt_val += timedelta(days=day_offset)
-            prev_dt = dt_val
-            kbs_slots.append((dt_val, curr))
-
-        for idx, (start_dt, curr) in enumerate(kbs_slots):
-            stop_dt = kbs_slots[idx + 1][0] if idx + 1 < len(kbs_slots) else (start_dt + timedelta(hours=1))
-            if stop_dt <= start_dt:
-                stop_dt = start_dt + timedelta(hours=1)
-
+        for start_dt, stop_dt, curr in build_sequential_slots(
+            raw_items,
+            get_start_dt=lambda item: item["start_dt"],
+        ):
             start_fmt = format_xmltv_date(start_dt, offset_str)
             stop_fmt = format_xmltv_date(stop_dt, offset_str)
             dedup_key = (start_fmt, curr["title"].lower())
