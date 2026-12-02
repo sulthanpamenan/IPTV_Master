@@ -10,6 +10,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+FLS_DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+
 _CACHE_IO_LOCK = threading.Lock()
 
 
@@ -251,23 +253,93 @@ def save_json_cache(cache_path, payload):
                 pass
 
 
+def build_fls_headers(token=None):
+    headers = {
+        "accept": "application/json, text/plain, */*",
+        "accept-language": "id,en-US;q=0.9,en;q=0.8",
+        "access-control-allow-origin": "true",
+        "channelid": os.getenv("FLS_CHANNEL_ID", "516"),
+        "country_code": os.getenv("FLS_COUNTRY_CODE", "ID"),
+        "crossorigin": "true",
+        "dev_id": os.getenv("FLS_DEV_ID", "5d01d64ac5b0026957052f0330129fc6"),
+        "device_type": "web",
+        "ip": os.getenv("FLS_IP", "103.150.218.78"),
+        "origin": "https://freelivesports.tv",
+        "pubid": os.getenv("FLS_PUB_ID", "50183"),
+        "referer": "https://freelivesports.tv/",
+        "uid": os.getenv("FLS_UID", "7938114"),
+        "user-agent": os.getenv("FLS_USER_AGENT", FLS_DEFAULT_USER_AGENT),
+    }
+    if token:
+        headers["access-token"] = token
+    return headers
+
+
+def extract_gizmott_list(payload):
+    if isinstance(payload, list):
+        return [item for item in payload if isinstance(item, dict)]
+    if isinstance(payload, dict):
+        data = payload.get("data")
+        if isinstance(data, list):
+            return [item for item in data if isinstance(item, dict)]
+        if isinstance(data, dict):
+            for key in ("channels", "items", "list", "schedules", "shows"):
+                val = data.get(key)
+                if isinstance(val, list):
+                    return [item for item in val if isinstance(item, dict)]
+    return []
+
+
+def fetch_fls_stream_url(session, ch_id, headers=None, timeout=15):
+    if not session or not ch_id:
+        return ""
+    req_headers = headers if headers is not None else build_fls_headers()
+    try:
+        detail_res = session.get(
+            f"https://api.gizmott.com/api/v1/fastchannel/details/{ch_id}",
+            headers=req_headers,
+            timeout=timeout,
+        )
+        if detail_res.status_code == 200:
+            items = extract_gizmott_list(detail_res.json())
+            if items:
+                first = items[0]
+                return clean_url_str(first.get("live_link") or first.get("stream_url") or "")
+    except Exception:
+        pass
+    return ""
+
+
+def extract_genre_from_url(url):
+    if not url:
+        return None
+    try:
+        from urllib.parse import parse_qs, urlparse
+
+        parsed_url = urlparse(str(url).strip())
+        query_params = parse_qs(parsed_url.query)
+        for key in ("content_genre", "ads.content_genre", "genre", "content_cat"):
+            vals = query_params.get(key)
+            if vals and vals[0]:
+                return clean_text_str(vals[0])
+    except Exception:
+        pass
+    return None
+
+
+def format_fls_group_name(raw_group, channel_name=""):
+    text_to_check = f"{raw_group or ''} {channel_name}".strip().lower()
+    if "live sports" in text_to_check:
+        return "Live Sports"
+    return "Sports"
+
+
 def authenticate_fls_guest(session=None):
     if not session:
         session = create_robust_session()
 
     auth_url = "https://api.gizmott.com/api/v1/account/authenticate"
-    headers = {
-        "accept": "application/json, text/plain, */*",
-        "channelid": "516",
-        "country_code": "ID",
-        "crossorigin": "true",
-        "dev_id": "5d01d64ac5b0026957052f0330129fc6",
-        "device_type": "web",
-        "ip": "103.150.218.78",
-        "pubid": "50183",
-        "uid": "7938114",
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
-    }
+    headers = build_fls_headers()
     try:
         response = session.get(auth_url, headers=headers, timeout=15)
         if response.status_code == 200:
