@@ -275,6 +275,35 @@ def build_fls_headers(token=None):
     return headers
 
 
+def ensure_fls_token(session, force_refresh=False):
+    if not force_refresh:
+        env_token = (os.getenv("GIZMOTT_ACCESS_TOKEN") or "").strip()
+        if env_token:
+            return env_token
+    return authenticate_fls_guest(session)
+
+
+def fetch_fls_streams_concurrent(session, channel_ids, headers, max_workers=8, timeout=15):
+    results = {}
+    unique_ids = [cid for cid in dict.fromkeys(channel_ids) if cid]
+    if not unique_ids:
+        return results
+
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_map = {
+            executor.submit(fetch_fls_stream_url, session, cid, headers, timeout): cid
+            for cid in unique_ids
+        }
+        for future in as_completed(future_map):
+            cid = future_map[future]
+            try:
+                results[cid] = future.result() or ""
+            except Exception:
+                results[cid] = ""
+    return results
+
 def extract_gizmott_list(payload):
     if isinstance(payload, list):
         return [item for item in payload if isinstance(item, dict)]
@@ -347,3 +376,25 @@ def authenticate_fls_guest(session=None):
     except Exception:
         pass
     return None
+
+
+def fetch_fls_streams_concurrent(session, channel_ids, headers, max_workers=10, timeout=15):
+    results = {}
+    unique_ids = [cid for cid in dict.fromkeys(channel_ids) if cid]
+    if not unique_ids:
+        return results
+
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_map = {
+            executor.submit(fetch_fls_stream_url, session, cid, headers, timeout): cid
+            for cid in unique_ids
+        }
+        for future in as_completed(future_map):
+            cid = future_map[future]
+            try:
+                results[cid] = future.result() or ""
+            except Exception:
+                results[cid] = ""
+    return results
