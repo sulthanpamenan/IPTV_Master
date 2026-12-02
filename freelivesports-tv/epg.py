@@ -6,8 +6,10 @@ from datetime import datetime
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from utils import (
     authenticate_fls_guest,
+    build_fls_headers,
     clean_xml_text,
     create_robust_session,
+    extract_gizmott_list,
     extract_icon_from_any,
     format_xmltv_date,
     get_tz_from_offset,
@@ -15,41 +17,6 @@ from utils import (
 )
 
 DEFAULT_OFFSET = "+0700"
-DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-
-
-def _build_headers(token: str) -> dict:
-    return {
-        "accept": "application/json, text/plain, */*",
-        "accept-language": "id,en-US;q=0.9,en;q=0.8",
-        "access-control-allow-origin": "true",
-        "access-token": token,
-        "channelid": os.getenv("FLS_CHANNEL_ID", "516"),
-        "country_code": os.getenv("FLS_COUNTRY_CODE", "ID"),
-        "crossorigin": "true",
-        "dev_id": os.getenv("FLS_DEV_ID", "a3ff392a7495d3a3c5d5c2129d2405b9"),
-        "device_type": "web",
-        "ip": os.getenv("FLS_IP", "103.150.218.78"),
-        "origin": "https://freelivesports.tv",
-        "pubid": os.getenv("FLS_PUB_ID", "50183"),
-        "referer": "https://freelivesports.tv/",
-        "uid": os.getenv("FLS_UID", "10705924"),
-        "user-agent": os.getenv("FLS_USER_AGENT", DEFAULT_USER_AGENT),
-    }
-
-
-def _extract_list_payload(payload) -> list:
-    if isinstance(payload, list):
-        return payload
-    if isinstance(payload, dict):
-        data = payload.get("data")
-        if isinstance(data, list):
-            return data
-        if isinstance(data, dict):
-            for key in ("channels", "items", "list", "schedules"):
-                if isinstance(data.get(key), list):
-                    return data[key]
-    return []
 
 
 def generate_epg(output_path: str = "epg.xml"):
@@ -59,7 +26,7 @@ def generate_epg(output_path: str = "epg.xml"):
         print("Error processing FLS EPG: Failed to obtain access token.")
         return
 
-    headers = _build_headers(token)
+    headers = build_fls_headers(token)
     tz_jakarta = get_tz_from_offset(DEFAULT_OFFSET)
 
     try:
@@ -71,9 +38,7 @@ def generate_epg(output_path: str = "epg.xml"):
             timeout=15,
         )
         if list_res.status_code == 200:
-            for ch in _extract_list_payload(list_res.json()):
-                if not isinstance(ch, dict):
-                    continue
+            for ch in extract_gizmott_list(list_res.json()):
                 ch_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
                 raw_name = ch.get("show_name") or ch.get("channel_name") or ch.get("name")
                 ch_name = clean_xml_text(raw_name)
@@ -116,10 +81,9 @@ def generate_epg(output_path: str = "epg.xml"):
             )
 
             sub_items = entry.get("schedules") or entry.get("programs")
-            if isinstance(sub_items, list) and sub_items:
-                items_to_process = sub_items
-            else:
-                items_to_process = [entry]
+            items_to_process = (
+                sub_items if isinstance(sub_items, list) and sub_items else [entry]
+            )
 
             for item in items_to_process:
                 if not isinstance(item, dict):
@@ -189,7 +153,10 @@ def generate_epg(output_path: str = "epg.xml"):
         with open(output_path, "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="FLS-EPG">\n')
 
-            for ch_id in sorted(channels_map.keys(), key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else x)):
+            for ch_id in sorted(
+                channels_map.keys(),
+                key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else x),
+            ):
                 ch_info = channels_map[ch_id]
                 ch_id_esc = html.escape(ch_id)
                 ch_name_esc = html.escape(ch_info["name"])
