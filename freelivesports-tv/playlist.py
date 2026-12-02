@@ -1,44 +1,63 @@
-import sys
 import os
-from urllib.parse import parse_qs, urlparse
+import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from utils import create_robust_session, authenticate_fls_guest
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from utils import (
+    authenticate_fls_guest,
+    build_fls_headers,
+    clean_text_str,
+    create_robust_session,
+    extract_genre_from_url,
+    extract_gizmott_list,
+    extract_icon_from_any,
+    fetch_fls_stream_url,
+    format_fls_group_name,
+)
 
 EXCLUDED_IDS = {"Select"}
 EXCLUDED_NAMES = {"Select"}
 
-def extract_genre_from_url(url):
-    try:
-        parsed_url = urlparse(url)
-        query_params = parse_qs(parsed_url.query)
-        for key in ["content_genre", "ads.content_genre", "genre", "content_cat"]:
-            if key in query_params and query_params[key]:
-                return query_params[key][0]
-    except Exception:
-        pass
-    return None
 
-def format_group_name(raw_group, channel_name=""):
-    text_to_check = f"{raw_group or ''} {channel_name}".strip().lower()
-    if "live sports" in text_to_check:
-        return "Live Sports"
-    return "Sports"
+def _append_channel_entry(ch, headers, session, added_channels, default_group="Sports"):
+    ch_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
+    if not ch_id or ch_id in EXCLUDED_IDS or ch_id in added_channels:
+        return None
 
-def generate_playlist():
+    name = clean_text_str(
+        ch.get("show_name") or ch.get("channel_name") or ch.get("name") or "Unknown"
+    )
+    if not name or name in EXCLUDED_NAMES:
+        return None
+
+    logo = extract_icon_from_any(
+        ch.get("logo_thumb") or ch.get("hero_image") or ch.get("logo") or ch.get("icon")
+    )
+    stream_url = fetch_fls_stream_url(session, ch_id, headers=headers, timeout=15)
+    if not stream_url:
+        return None
+
+    added_channels.add(ch_id)
+    raw_group = (
+        extract_genre_from_url(stream_url)
+        or ch.get("category_name")
+        or ch.get("genre")
+        or default_group
+    )
+    group_name = format_fls_group_name(raw_group, name)
+    return (
+        f'#EXTINF:-1 tvg-id="{ch_id}" tvg-name="{name}" tvg-logo="{logo}" group-title="{group_name}",{name}\n{stream_url}\n'
+    )
+
+
+def generate_playlist(output_path="playlist.m3u"):
     session = create_robust_session()
-    token = authenticate_fls_guest(session)
+    token = os.getenv("GIZMOTT_ACCESS_TOKEN") or authenticate_fls_guest(session)
     if not token:
         print("Cannot proceed with playlist creation because the token could not be obtained.")
         return
 
-    headers = {
-        "accept": "application/json, text/plain, */*", "access-token": token,
-        "pubid": "50183", "channelid": "516", "country_code": "ID", "crossorigin": "true",
-        "dev_id": "5d01d64ac5b0026957052f0330129fc6", "device_type": "web", "uid": "7938114",
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-    }
-    
+    headers = build_fls_headers(token)
+
     m3u_content = """<!--more-->
 <html>
 <head>
@@ -58,70 +77,61 @@ window.location.replace("https://sulthanpamenan.github.io/IPTV_Master/freelivesp
     channel_count = 0
 
     try:
-        res = session.get("https://api.gizmott.com/api/v1/fastchannel/list", headers=headers, timeout=15)
+        res = session.get(
+            "https://api.gizmott.com/api/v1/fastchannel/list",
+            headers=headers,
+            timeout=15,
+        )
         if res.status_code == 200:
-            for ch in res.json().get("data", []):
-                ch_id = str(ch.get("channel_id") or ch.get("id") or "")
-                if not ch_id or ch_id in EXCLUDED_IDS: continue
-                name = ch.get("show_name") or ch.get("channel_name") or ch.get("name") or "Unknown"
-                if name in EXCLUDED_NAMES or ch_id in added_channels: continue
-                
-                logo = ch.get("logo_thumb", "") or ch.get("hero_image", "") or ch.get("logo", "")
-                stream_url = ""
-                try:
-                    detail_res = session.get(f"https://api.gizmott.com/api/v1/fastchannel/details/{ch_id}", headers=headers, timeout=15)
-                    if detail_res.status_code == 200:
-                        d_data = detail_res.json().get("data", [])
-                        if isinstance(d_data, list) and d_data:
-                            stream_url = d_data[0].get("live_link", "") or d_data[0].get("stream_url", "")
-                        elif isinstance(d_data, dict):
-                            stream_url = d_data.get("live_link", "") or d_data.get("stream_url", "")
-                except Exception:
-                    pass
-
-                if stream_url:
-                    added_channels.add(ch_id)
-                    raw_group = extract_genre_from_url(stream_url) or ch.get("category_name") or ch.get("genre") or "Sports"
-                    group_name = format_group_name(raw_group, name)
-                    m3u_content += f'#EXTINF:-1 tvg-id="{ch_id}" tvg-name="{name}" tvg-logo="{logo}" group-title="{group_name}",{name}\n{stream_url}\n'
+            for ch in extract_gizmott_list(res.json()):
+                entry_line = _append_channel_entry(
+                    ch, headers, session, added_channels, default_group="Sports"
+                )
+                if entry_line:
+                    m3u_content += entry_line
                     channel_count += 1
     except Exception as e:
         print(f"Error retrieving master list: {e}")
 
     try:
-        response = session.get("https://api.gizmott.com/api/v2/home", headers=headers, timeout=15)
+        response = session.get(
+            "https://api.gizmott.com/api/v2/home",
+            headers=headers,
+            timeout=15,
+        )
         if response.status_code == 200:
-            for section in response.json().get("data", []):
-                default_group = section.get("category_name", "Sports")
-                for ch in section.get("shows", []):
-                    ch_id = str(ch.get("channel_id") or "")
-                    if not ch_id or ch_id in EXCLUDED_IDS: continue
-                    name = ch.get("show_name", "Unknown")
-                    if name in EXCLUDED_NAMES or ch_id in added_channels: continue
-                    
-                    logo = ch.get("logo_thumb", "") or ch.get("hero_image", "")
-                    stream_url = ""
-                    try:
-                        detail_res = session.get(f"https://api.gizmott.com/api/v1/fastchannel/details/{ch_id}", headers=headers, timeout=15)
-                        if detail_res.status_code == 200:
-                            d_data = detail_res.json().get("data", [])
-                            if isinstance(d_data, list) and d_data:
-                                stream_url = d_data[0].get("live_link", "") or d_data[0].get("stream_url", "")
-                    except Exception:
-                        pass
-
-                    if stream_url:
-                        added_channels.add(ch_id)
-                        raw_group = extract_genre_from_url(stream_url) or default_group
-                        group_name = format_group_name(raw_group, name)
-                        m3u_content += f'#EXTINF:-1 tvg-id="{ch_id}" tvg-name="{name}" tvg-logo="{logo}" group-title="{group_name}",{name}\n{stream_url}\n'
-                        channel_count += 1
+            home_data = response.json().get("data", [])
+            if isinstance(home_data, list):
+                for section in home_data:
+                    if not isinstance(section, dict):
+                        continue
+                    default_group = section.get("category_name") or "Sports"
+                    shows = section.get("shows") or section.get("channels") or []
+                    if isinstance(shows, list):
+                        for ch in shows:
+                            if not isinstance(ch, dict):
+                                continue
+                            entry_line = _append_channel_entry(
+                                ch,
+                                headers,
+                                session,
+                                added_channels,
+                                default_group=default_group,
+                            )
+                            if entry_line:
+                                m3u_content += entry_line
+                                channel_count += 1
     except Exception as e:
         print(f"Error fetching home data: {e}")
 
-    with open("playlist.m3u", "w", encoding="utf-8") as f:
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as f:
         f.write(m3u_content)
     print(f"FLS Playlist successfully generated with {channel_count} channels.")
+
 
 if __name__ == "__main__":
     generate_playlist()
