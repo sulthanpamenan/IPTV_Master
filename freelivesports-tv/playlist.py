@@ -8,9 +8,9 @@ from utils import (
     create_robust_session,
     ensure_fls_token,
     extract_genre_from_url,
-    extract_fls_streams_concurrent,
     extract_gizmott_list,
     extract_icon_from_any,
+    fetch_fls_streams_concurrent,
     format_fls_group_name,
 )
 
