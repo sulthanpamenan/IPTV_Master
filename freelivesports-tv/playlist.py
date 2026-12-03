@@ -115,7 +115,7 @@ def generate_playlist(output_path="playlist.m3u"):
         session,
         [c["id"] for c in candidates],
         headers=headers,
-        max_workers=8,
+        max_workers=20,
         timeout=15,
     )
 
@@ -152,8 +152,7 @@ window.location.replace("https://sulthanpamenan.github.io/IPTV_Master/freelivesp
         title_clean = clean_text_str(ch["name"])
 
         m3u_lines.append(
-            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" '
-            f'tvg-logo="{tvg_logo}" group-title="{grp_attr}",{title_clean}\n{stream_url}'
+            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{tvg_logo}" group-title="{grp_attr}",{title_clean}\n{stream_url}'
         )
         channel_count += 1
 
