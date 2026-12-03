@@ -25,6 +25,7 @@ def _escape_m3u_attr(val):
 def _collect_candidates(session, headers):
     candidates = []
     seen_ids = set()
+    auth_failed_code = None
 
     def _add_item(ch, default_group="Sports"):
         ch_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
@@ -59,8 +60,8 @@ def _collect_candidates(session, headers):
             timeout=15,
         )
         if res.status_code in (401, 403):
-            return None, res.status_code
-        if res.status_code == 200:
+            auth_failed_code = res.status_code
+        elif res.status_code == 200:
             for ch in extract_gizmott_list(res.json()):
                 _add_item(ch, default_group="Sports")
     except Exception as e:
@@ -73,8 +74,8 @@ def _collect_candidates(session, headers):
             timeout=15,
         )
         if response.status_code in (401, 403):
-            return None, response.status_code
-        if response.status_code == 200:
+            auth_failed_code = response.status_code
+        elif response.status_code == 200:
             home_data = response.json().get("data", [])
             if isinstance(home_data, list):
                 for section in home_data:
@@ -89,7 +90,7 @@ def _collect_candidates(session, headers):
     except Exception as e:
         print(f"Error fetching home data: {e}")
 
-    return candidates, 200
+    return candidates, (auth_failed_code or 200)
 
 
 def generate_playlist(output_path="playlist.m3u"):
@@ -101,7 +102,7 @@ def generate_playlist(output_path="playlist.m3u"):
 
     headers = build_fls_headers(token)
     candidates, status_code = _collect_candidates(session, headers)
-    if candidates is None and status_code in (401, 403):
+    if status_code in (401, 403):
         token = ensure_fls_token(session, force_refresh=True)
         if not token:
             print("Cannot proceed with playlist creation after token refresh failed.")
