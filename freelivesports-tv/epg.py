@@ -5,10 +5,10 @@ from datetime import datetime
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from utils import (
-    authenticate_fls_guest,
     build_fls_headers,
     clean_xml_text,
     create_robust_session,
+    ensure_fls_token,
     extract_gizmott_list,
     extract_icon_from_any,
     format_xmltv_date,
@@ -19,22 +19,33 @@ from utils import (
 DEFAULT_OFFSET = "+0700"
 
 
+def _get_with_fls_refresh(session, url, token, timeout=15):
+    headers = build_fls_headers(token)
+    res = session.get(url, headers=headers, timeout=timeout)
+    if res.status_code in (401, 403):
+        refreshed = ensure_fls_token(session, force_refresh=True)
+        if refreshed and refreshed != token:
+            token = refreshed
+            res = session.get(url, headers=build_fls_headers(token), timeout=timeout)
+    return res, token
+
+
 def generate_epg(output_path: str = "epg.xml"):
     session = create_robust_session()
-    token = os.getenv("GIZMOTT_ACCESS_TOKEN") or authenticate_fls_guest(session)
+    token = ensure_fls_token(session, force_refresh=False)
     if not token:
         print("Error processing FLS EPG: Failed to obtain access token.")
         return
 
-    headers = build_fls_headers(token)
     tz_jakarta = get_tz_from_offset(DEFAULT_OFFSET)
 
     try:
         channels_map = {}
 
-        list_res = session.get(
+        list_res, token = _get_with_fls_refresh(
+            session,
             "https://api.gizmott.com/api/v1/fastchannel/list",
-            headers=headers,
+            token,
             timeout=15,
         )
         if list_res.status_code == 200:
@@ -51,9 +62,10 @@ def generate_epg(output_path: str = "epg.xml"):
                         "icon": icon_url,
                     }
 
-        schedule_res = session.get(
+        schedule_res, token = _get_with_fls_refresh(
+            session,
             "https://api.gizmott.com/api/v1/schedule/fastchannelsv2?timezone=Asia%2FJakarta",
-            headers=headers,
+            token,
             timeout=20,
         )
         if schedule_res.status_code != 200:
