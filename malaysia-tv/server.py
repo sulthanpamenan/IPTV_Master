@@ -5,6 +5,7 @@ import sys
 import threading
 import time
 from datetime import datetime, timezone
+from dotenv import load_dotenv
 from functools import wraps
 from pathlib import Path
 from urllib.parse import quote, urljoin
