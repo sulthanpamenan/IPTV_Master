@@ -7,10 +7,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
-from channels import CHANNELS
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from channels import CHANNELS
 
 GIST_TOKEN = os.environ.get("MALAYSIA_TV_TOKEN", "").strip()
 GIST_ID = os.environ.get("GIST_MALAYSIA_TV", "").strip()
