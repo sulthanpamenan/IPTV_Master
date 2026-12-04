@@ -6,7 +6,6 @@ import threading
 import time
 from datetime import datetime, timezone
 from dotenv import load_dotenv
-from functools import wraps
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
@@ -18,7 +17,8 @@ from urllib3.util.retry import Retry
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from channels import CHANNELS
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 
