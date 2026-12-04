@@ -35,7 +35,7 @@ jobs:
 
       - name: Run Malaysia TV fetcher
         env:
-          MALAYSIA_TV_TOKEN: ${{ secrets.MALAYSIA_TV_TOKEN }}
-          GIST_MALAYSIA_TV: ${{ secrets.GIST_MALAYSIA_TV }}
+          GITHUB_TOKEN: ${{ secrets.MALAYSIA_TV_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_MALAYSIA_TV }}
         run: |
           python malaysia-tv/fetcher.py
