@@ -12,8 +12,8 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from channels import CHANNELS
 
-GIST_TOKEN = os.environ.get("MALAYSIA_TV_TOKEN", "").strip()
-GIST_ID = os.environ.get("GIST_MALAYSIA_TV", "").strip()
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GIST_ID = os.environ.get("GIST_ID", "").strip()
 GIST_FILENAME = "malaysia_tv.json"
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
@@ -125,13 +125,13 @@ def fetch_channel(ch: dict) -> tuple[str, dict]:
 
 
 def update_gist(payload: dict) -> None:
-    if not GIST_TOKEN or not GIST_ID:
-        print("[WARN] MALAYSIA_TV_TOKEN or GIST_MALAYSIA_TV is empty; skipping Gist upload.")
+    if not GITHUB_TOKEN or not GIST_ID:
+        print("[WARN] GITHUB_TOKEN or GIST_ID is empty; skipping Gist upload.")
         return
 
     api_url = f"https://api.github.com/gists/{GIST_ID}"
     headers = {
-        "Authorization": f"Bearer {GIST_TOKEN}",
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
     }
     body = {
