@@ -611,7 +611,7 @@
   </channel>
   <channel id="Indonesiana_MMF.id">
     <display-name>Indonesiana TV MMF</display-name>
-    <icon src="https://image.indonesianatv.app/uploads/livestreams/icons/d8dc4ec9-436d-4d2c-81af-f86187a815f6.jpeg?x-signature=165caa4784be2ef13160f044ae9ba26ca202fd624c33941b026396ab3da8ecbd&amp;x-timestamp=1796405661" />
+    <icon src="https://image.indonesianatv.app/uploads/livestreams/icons/d8dc4ec9-436d-4d2c-81af-f86187a815f6.jpeg?x-signature=1eb896364317bb44dcba18fa74147af155d6c826623fd1e7ad2e1964ab32d95c&amp;x-timestamp=1796406150" />
   </channel>
   <channel id="Indonesiana_MKU.id">
     <display-name>Indonesiana TV MKU</display-name>
@@ -624,9 +624,6 @@
   </programme>
   <programme start="20261204093000 +0500" stop="20261204110000 +0500" channel="SemeiTV.kz">
     <title lang="kk">"ЕЛГЕ СӘЛЕМ!" - ақпаратты-танымдық, ойын-сауықтық бағдарлама тікелей эфир</title>
-  </programme>
-  <programme start="20261204095000 +0500" stop="20261204103500 +0500" channel="AqtobeTV.kz">
-    <title lang="kk">"ФЕРИХА"</title>
   </programme>
   <programme start="20261204100000 +0500" stop="20261204104500 +0500" channel="SaryarqaTV.kz">
     <title lang="kk">«Арқа ақпарат»</title>
@@ -644,11 +641,6 @@
     <title lang="kk">«ТАЛАНТ TIME» (тікелей эфир) (музыкалық бағдарлама)</title>
     <desc lang="kk">музыкалық бағдарлама</desc>
   </programme>
-  <programme start="20261204101000 +0500" stop="20261204104000 +0500" channel="AbaiTV.kz">
-    <title lang="kk">«Әндіground». TENGRI квартеті</title>
-    <desc lang="kk">Бағдарлама. TENGRI квартеті</desc>
-    <icon src="https://cdn02.qazaqstan.tv/128x/2020/9/11/1599801470517.png" />
-  </programme>
   <programme start="20261204101000 +0500" stop="20261204121000 +0500" channel="Qazaqstan.kz">
     <title lang="kk">«Мелек»</title>
     <icon src="https://cdn05.qazaqstan.tv/128x/2026/08/26/1787735866_6a8eaf3ac5f2a.jpg" />
@@ -662,13 +654,6 @@
   </programme>
   <programme start="20261204102500 +0500" stop="20261204110000 +0500" channel="QyzylordaTV.kz">
     <title lang="kk">"PARALLEL"</title>
-  </programme>
-  <programme start="20261204103000 +0500" stop="20261204103500 +0500" channel="KoksheTV.kz">
-    <title lang="kk">"ТЕЛЕМАРКЕТ"</title>
-  </programme>
-  <programme start="20261204103000 +0500" stop="20261204104000 +0500" channel="Balapan.kz">
-    <title lang="kk">Ұшақтар</title>
-    <icon src="https://cdn02.balapan.tv/128x/2023/12/21/1703139579791.png" />
   </programme>
   <programme start="20261204103000 +0500" stop="20261204130000 +0500" channel="Qazsport.kz">
     <title lang="kk">Әйелдер күресі. Қазақстан Республикасының чемпионаты</title>
@@ -1649,7 +1634,7 @@
     <title lang="kk">«ARQA AQPARAT» (итоговые новости) (ақпараттық бағдарлама)</title>
     <desc lang="kk">ақпараттық бағдарлама</desc>
   </programme>
-  <programme start="20261204213000 +0500" stop="20261204223500 +0500" channel="JambylTV.kz">
+  <programme start="20261204213000 +0500" stop="20261204221000 +0500" channel="JambylTV.kz">
     <title lang="kk">ЗАМАНДАСТАР</title>
   </programme>
   <programme start="20261204213000 +0500" stop="20261204230000 +0500" channel="AbaiTV.kz">
@@ -2150,6 +2135,9 @@
   <programme start="20261205001000 +0700" stop="20261205010000 +0700" channel="Dens_france-24.id">
     <title lang="id">The World This Week (L)</title>
   </programme>
+  <programme start="20261204221000 +0500" stop="20261204230000 +0500" channel="JambylTV.kz">
+    <title lang="kk">AIQYN AQPARAT</title>
+  </programme>
   <programme start="20261204221000 +0500" stop="20261204230000 +0500" channel="Qazaqstan.kz">
     <title lang="kk">«Әке»</title>
     <desc lang="kk">Телехикая</desc>
@@ -2165,12 +2153,6 @@
   <programme start="20261205001000 +0700" stop="20261205014500 +0700" channel="Tivie_hbosignature.id">
     <title lang="id">Sweethearts</title>
     <desc lang="id">Dua mahasiswa baru melakukan aksi "Turkey Dump" dan putus dengan kekasih SMA mereka saat "Drunksgiving" - satu malam kacau sebelum Thanksgiving.</desc>
-  </programme>
-  <programme start="20261205001131 +0700" stop="20261205003736 +0700" channel="RedBullPadel.global">
-    <title lang="en">Paris Major Premier Padel highlights</title>
-    <sub-title lang="en">Premier Padel 2025</sub-title>
-    <desc lang="en">Watch the highlights from the Paris Major Premier Padel tournament in France at Roland-Garros stadium.</desc>
-    <icon src="https://resources.redbull.tv/rrn:content:videos:f0fa6fec-b31a-4830-8112-51bcdf3bc1a9/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
   </programme>
   <programme start="20261205001220 +0700" stop="20261205004035 +0700" channel="Dens_wedosports.id">
     <title lang="id">Kumho FIA TCR World Tour - S01:E07 - Zhejiang</title>
@@ -2210,12 +2192,6 @@
     <title lang="id">Confession</title>
     <desc lang="id">Seorang pria yang menjadi tersangka kasus pembunuhan mencari bantuan dari seorang pengacara untuk membuktikan bahwa ia tidak bersalah. Saat mereka mulai mengumpulkan bukti-bukti, kebenaran pun perlahan terkuak.</desc>
   </programme>
-  <programme start="20261205001501 +0700" stop="20261205004013 +0700" channel="RedBullAdventure.global">
-    <title lang="en">The Nose speed record part 2</title>
-    <sub-title lang="en">Reel Rock S6E5</sub-title>
-    <desc lang="en">The race up The Nose heats up. While Alex Honnold knows the ropes and is pushing for perfection, Tommy Caldwell is new to speed climbing and the learning curve is as steep as the wall itself.</desc>
-    <icon src="https://resources.redbull.tv/rrn:content:episode-videos:5b92694b-1445-4c2e-b192-d252ee76ab22/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
-  </programme>
   <programme start="20261205002000 +0700" stop="20261205002500 +0700" channel="MNC_zoomoo_39.id">
     <title lang="id">DJ Baby S1, Ep 32</title>
   </programme>
@@ -2231,12 +2207,6 @@
   <programme start="20261205002000 +0700" stop="20261205020000 +0700" channel="Tivie_cinemaworld.id">
     <title lang="id">Pari</title>
     <desc lang="id">Pencarian seorang ibu asal Iran, Pari, terhadap putranya yang hilang di Athena akan membawanya pada perjalanan ke sudut-sudut gelap kota serta ke kedalaman tersembunyi dari dirinya sendiri.</desc>
-  </programme>
-  <programme start="20261205002124 +0700" stop="20261205003849 +0700" channel="RedBullActionReel.global">
-    <title lang="en">Just the Tricks</title>
-    <sub-title lang="en">The Fourth Phase: Just the tricks</sub-title>
-    <desc lang="en">This concentrated blast of all the tricks from the snowboarding film Just the Tricks is like a triple-shot espresso of stoke. It's the perfect way to get amped up to start the day and get shredding.</desc>
-    <icon src="https://resources.redbull.tv/rrn:content:videos:5adf37bc-c5bf-5c50-9c52-22880b016212/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
   </programme>
   <programme start="20261205002200 +0700" stop="20261205003000 +0700" channel="MNC_cbeebies_41.id">
     <title lang="id">Hey Duggee's Squirrel..., Ep 12</title>
@@ -2422,9 +2392,6 @@
     <desc lang="id">In Aspen, Colorado, Ben, Gwen, and Grandpa Max are on a hike to find the Forgeti, but when they realize they've stumbled upon Billy Billions own 'Winter in July' ski resort, Ben must battle Billy-with an assist from the Forgeti itself.</desc>
     <category lang="id">Serial / Animasi</category>
     <icon src="https://i0.wp.com/is3.cloudhost.id/tivie/poster/2024/12/6763971156ce5-1734579985.jpg?resize=480,270" />
-  </programme>
-  <programme start="20261204223500 +0500" stop="20261204230000 +0500" channel="JambylTV.kz">
-    <title lang="kk">AIQYN AQPARAT</title>
   </programme>
   <programme start="20261205003500 +0700" stop="20261205010000 +0700" channel="MNC_dreamworks-hd_473.id">
     <title lang="id">All Hail King Julien</title>
@@ -3432,6 +3399,12 @@
     <sub-title lang="en">Cycling Around the World S1E5</sub-title>
     <desc lang="en">MTB freerider Remy Morton is putting it all on the line for the bike park that gave him so much. Can he build his ultimate run for the community with just seven days and a AUD$7,000 budget?</desc>
     <icon src="https://resources.redbull.tv/rrn:content:episode-videos:22a12b7c-0ba5-465a-b115-bdff61cac6f8/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
+  </programme>
+  <programme start="20261205014948 +0700" stop="20261205015137 +0700" channel="RedBullActionReel.global">
+    <title lang="en">Brandon Semenuk unleashed in an abandoned mine</title>
+    <sub-title lang="en">MTB Raw S2E16</sub-title>
+    <desc lang="en">Brandon Semenuk brings the action to an abandoned mine in Merritt, British Columbia, for his sixth contribution to our Raw 100 series.</desc>
+    <icon src="https://resources.redbull.tv/rrn:content:episode-videos:cf46213c-f851-4710-9821-52e11a74892a/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
   </programme>
   <programme start="20261205015000 +0700" stop="20261205015500 +0700" channel="MNC_zoomoo_39.id">
     <title lang="id">Guess The Animal S1, Ep 42</title>
@@ -5530,7 +5503,7 @@
   <programme start="20261205043000 +0700" stop="20261205073000 +0700" channel="Tivie_spotv2.id">
     <title lang="id">2026/27 Longines FEI Jumping World Cup Western European League | Madrid (ESP)</title>
   </programme>
-  <programme start="20261205043039 +0700" stop="20261205044701 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261205043039 +0700" stop="20261205044700 +0700" channel="RedBullMotorsports.global">
     <title lang="en">A new season begins</title>
     <sub-title lang="en">MX World S2E1</sub-title>
     <desc lang="en">As the 2019 MX campaign begins, there are contrasting fortunes for Jeffrey Herlings, Tom Vialle, Jorge Prado and Toni Cairoli. Find out how the season starts for each rider.</desc>
@@ -5654,7 +5627,7 @@
     <desc lang="en">Valley Uprising is the riveting, unforgettable tale of the bold rock climbing tradition in Yosemite National Park: half a century of struggle against the laws of gravity -- and the laws of the land.</desc>
     <icon src="https://resources.redbull.tv/rrn:content:films:2494bf0c-39eb-4975-8391-a4d7ec10823c/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
   </programme>
-  <programme start="20261205044701 +0700" stop="20261205045849 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261205044700 +0700" stop="20261205045848 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Making a comeback</title>
     <sub-title lang="en">MX World S3E3</sub-title>
     <desc lang="en">Jeffrey Herlings is one of the greatest riders in the world, but injuries have robbed him of victories and even titles. Can he push through the pain and turn his talent into titles?</desc>
@@ -5734,7 +5707,7 @@
   <programme start="20261205045700 +0700" stop="20261205062200 +0700" channel="MNC_uniques_6.id">
     <title lang="id">Sinister Tales: The Haunting</title>
   </programme>
-  <programme start="20261205045849 +0700" stop="20261205050941 +0700" channel="RedBullMotorsports.global">
+  <programme start="20261205045848 +0700" stop="20261205050941 +0700" channel="RedBullMotorsports.global">
     <title lang="en">Tony's driving force</title>
     <sub-title lang="en">MX World S1E5</sub-title>
     <desc lang="en">Tony Cairoli talks about the bond between Tony and his late father Benedetto, the driving force behind Tony's career. Tony passes on his wisdom to young rider Jorge Prado who recently joined the team.</desc>
@@ -6297,7 +6270,7 @@
     <title lang="id">Pilot</title>
     <desc lang="id">Han Jung-woo merupakan seorang pilot yang populer. Ia tak dapat bekerja di perusahaan mana pun karena kesalahan kecil yang dilakukannya. Namun kemudian, ia mendapatkan pekerjaan dengan menggunakan identitas adiknya.</desc>
   </programme>
-  <programme start="20261205053622 +0700" stop="20261205060132 +0700" channel="RedBullWinter.global">
+  <programme start="20261205053622 +0700" stop="20261205060131 +0700" channel="RedBullWinter.global">
     <title lang="en">Dynamic Medium</title>
     <sub-title lang="en">The search for the ultimate line</sub-title>
     <desc lang="en">Watch American freeskier Bobby Brown chase the dynamic medium that is snow around the globe with his friends in search of the ultimate line on skis.</desc>
@@ -6707,7 +6680,7 @@
     <title lang="id">Mega Bollywood: One 2 Ka 4</title>
     <desc lang="id">Ketika rekan polisi terbunuh saat menjalankan tugas, dia mengambil alih perwalian atas anak-anak yatim piatunya saat menyelidiki pembunuhan tersebut.</desc>
   </programme>
-  <programme start="20261205060132 +0700" stop="20261205060831 +0700" channel="RedBullWinter.global">
+  <programme start="20261205060131 +0700" stop="20261205060831 +0700" channel="RedBullWinter.global">
     <title lang="en">Making X Games history</title>
     <sub-title lang="en">Everyday Eileen S1E2</sub-title>
     <desc lang="en">Freeskier Eileen Gu went into the 2021 Winter X Games as an Aspen rookie, but she became the talk of Buttermilk Ski Resort as she stormed to three medals in Colorado, USA, to make competition history.</desc>
@@ -7091,7 +7064,7 @@
   <programme start="20261205063200 +0700" stop="20261205064100 +0700" channel="MNC_originals_7.id">
     <title lang="id">73 Questions With Emily Blunt</title>
   </programme>
-  <programme start="20261205063354 +0700" stop="20261205064555 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261205063354 +0700" stop="20261205064554 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">Torey Pudwill</title>
     <sub-title lang="en">Field Day S1E2</sub-title>
     <desc lang="en">Roll along with us as we chill with Grizzly Griptape and Thank You Skateboards' very own Torey Pudwill for a day in Woodland Hills, California.</desc>
@@ -7202,7 +7175,7 @@
     <title lang="id">Caddo Lake</title>
     <desc lang="id">Ketika seorang gadis berusia 8 tahun menghilang di Danau Caddo, serangkaian kematian dan penghilangan di masa lalu mulai saling terkait, mengubah sejarah keluarga yang hancur.</desc>
   </programme>
-  <programme start="20261205064555 +0700" stop="20261205065853 +0700" channel="RedBullSkateboarding.global">
+  <programme start="20261205064554 +0700" stop="20261205065853 +0700" channel="RedBullSkateboarding.global">
     <title lang="en">TJ Rogers</title>
     <sub-title lang="en">Field Day S1E1</sub-title>
     <desc lang="en">Get to know the daily life of pro skateboarder TJ Rogers, from what he eats, to how he lives, who he hangs out with and – of course – where he does his shredding.</desc>
@@ -8673,6 +8646,18 @@
   </programme>
   <programme start="20261205084900 +0700" stop="20261205090000 +0700" channel="Dens_tv5monde-asie.id">
     <title lang="id">WOOLLY WOOLLY</title>
+  </programme>
+  <programme start="20261205084924 +0700" stop="20261205091550 +0700" channel="RedBullPadel.global">
+    <title lang="en">Meet padel stars Fernández, Triay, Lebrón and Yanguas</title>
+    <sub-title lang="en">Conoce a Claudia Fernández, Gemma Triay, Juan Lebrón y Mike Yanguas</sub-title>
+    <desc lang="en">Claudia Fernández, Gemma Triay, Juan Lebrón and Mike Yanguas give an inside look into their lives, training, competition and the vibrant community behind the world’s fastest-growing game.</desc>
+    <icon src="https://resources.redbull.tv/rrn:content:videos:c3f4af46-eed1-44e5-a156-d089226e0002/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
+  </programme>
+  <programme start="20261205084954 +0700" stop="20261205093454 +0700" channel="RedBullAdventure.global">
+    <title lang="en">The Last Ascent</title>
+    <sub-title lang="en">Will Gadd’s return to Kilimanjaro</sub-title>
+    <desc lang="en">As Kilimanjaro’s iconic ice cap disappears rapidly, Will Gadd returns to make one last ascent. Get up close and personal to Will Gadd’s ascent with augmented reality – available for Android users.</desc>
+    <icon src="https://resources.redbull.tv/rrn:content:films:82f73121-f02d-4da9-85f7-519949462762/rbtv_display_art_landscape/im:i:w_1280,h_720,q_80?namespace=rbtv&amp;refresh=true" />
   </programme>
   <programme start="20261205085000 +0700" stop="20261205085200 +0700" channel="MNC_cbeebies_41.id">
     <title lang="id">Supertato Songs S1, Ep 5</title>
