@@ -1,173 +1,391 @@
+import json
 import os
-import time
-import requests
+import re
+import sys
 import threading
-from urllib.parse import urljoin, unquote
-from flask import Flask, Response, request
-from dotenv import load_dotenv
+import time
+from datetime import datetime, timezone
+from functools import wraps
+from pathlib import Path
+from urllib.parse import quote, urljoin
 
-load_dotenv()
+import requests
+from channels import CHANNELS
+from flask import Flask, Response, jsonify, request
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 app = Flask(__name__)
 
-CHANNELS = [
-    # --- TV Category ---
-    {"name": "TV3", "slug": "tv3-live", "group": "General", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/TV3.png", "type": "tv"},
-    {"name": "Drama Sangat", "slug": "drama-sangat", "group": "Drama", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Drama/Drama_Sangat.png", "type": "tv"},
-    {"name": "DidikTV KPM", "slug": "didik-tv-live", "group": "Education", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Education/DidikTVKPM.png", "type": "tv"},
-    {"name": "FIFA+", "slug": "fifa-plus", "group": "Sports", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Sports/FIFA+.png", "type": "tv"},
-    {"name": "TV9", "slug": "tv9-malaysia", "group": "General", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/TV9_(Malaysia).png", "type": "tv"},
-    {"name": "TV2", "slug": "tv2-live", "group": "General", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/RTM_TV2.png", "type": "tv"},
-    {"name": "TV AlHijrah", "slug": "al-hijrah", "group": "Religious", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Religious/TV_AlHijrah.png", "type": "tv"},
-    {"name": "Sukan+", "slug": "sukan-rtm", "group": "Sports", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Sports/Sukan%2B_RTM.png", "type": "tv"},
-    {"name": "Bernama TV", "slug": "bernama", "group": "News + Opinion", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_+_Opinion/Bernama_TV.png", "type": "tv"},
-    {"name": "Okey", "slug": "okey", "group": "General", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/Okey_RTM.png", "type": "tv"},
-    {"name": "TV IKIM", "slug": "ikim-live", "group": "Religious", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Religious/TV_IKIM.png", "type": "tv"},
-    {"name": "8TV", "slug": "8-tv", "group": "General", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/8TV.png", "type": "tv"},
-    {"name": "TV Sarawak", "slug": "tv-sarawak-live", "group": "Local", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Local/TV_Sarawak.png", "type": "tv"},
-    {"name": "MPL Malaysia", "slug": "mpl-malaysia", "group": "Live Events", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Live_Events/MPL_Malaysia.png", "type": "tv"},
-    {"name": "Free Movies", "slug": "free-movies", "group": "Movies", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Movies/Free_Movies.png", "type": "tv"},
-    {"name": "PPA Asia Tier Badges KL Cup", "slug": "ppa-kl-cup", "group": "Live Sports", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Live_Sports/PPA_Asia_Tier_Badges_KL_Cup.png", "type": "tv"},
-    {"name": "Siara TV", "slug": "siara-tv", "group": "Testing", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Testing/Siara_TV.png", "type": "tv"},
-    {"name": "MySports", "slug": "mysport", "group": "Sports", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Sports/MySports.png", "type": "tv"},
-    {"name": "USIMTV", "slug": "usim-tv", "group": "Education", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Education/USIMTV.png", "type": "tv"},
-    {"name": "Borneo TV", "slug": "borneo-tv", "group": "Local", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Local/Borneo_TV.png", "type": "tv"},
-    {"name": "ION", "slug": "ion-ncis", "group": "True Crime", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/True_Crime/ION.png", "type": "tv"},
-    {"name": "BeIN Sports 1", "slug": "being-sports-1", "group": "Sports", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Sports/beIN_Sports_1.png", "type": "tv"},
+HOST = os.environ.get("PROXY_HOST", "0.0.0.0")
+PORT = int(os.environ.get("PROXY_PORT", "5001"))
 
-    # --- Radio Category ---
-    {"name": "Manis FM", "slug": "manis-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Manis_FM.png", "type": "radio"},
-    {"name": "Suria FM", "slug": "suria-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Suria_FM.png", "type": "radio"},
-    {"name": "Fly FM", "slug": "fly-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Fly_FM.png", "type": "radio"},
-    {"name": "Hot FM", "slug": "hot-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Hot_FM.png", "type": "radio"},
-    {"name": "IKIM FM", "slug": "ikim-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/IKIM_FM.png", "type": "radio"},
-    {"name": "Molek FM", "slug": "molek-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Molek_FM.png", "type": "radio"},
-    {"name": "Eight无限", "slug": "eight-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Eight无限.png", "type": "radio"},
-    {"name": "Kool FM", "slug": "kool-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Kool_FM.png", "type": "radio"},
-    {"name": "Bernama Radio", "slug": "bernama-radio", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Bernama_Radio.png", "type": "radio"},
-    {"name": "Best FM", "slug": "best-fm", "group": "Radio - Malaysia", "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/Radio/Best_FM.png", "type": "radio"}
-]
+GIST_RAW_URL = os.environ.get(
+    "MALAYSIA_TV_GIST_RAW",
+    "https://gist.githubusercontent.com/sulthanpamenan/"
+    "REPLACE_WITH_YOUR_GIST_ID/raw/malaysia_tv.json",
+)
+CACHE_TTL_SEC = int(os.environ.get("CACHE_TTL_SEC", "90"))
+CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
+READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
+CHUNK_SIZE = int(os.environ.get("STREAM_CHUNK_SIZE", "65536"))
 
-GIST_ID = os.environ.get("GIST_ID")
-GIST_RAW_URL = f"https://gist.githubusercontent.com/sulthanpamenan/{GIST_ID}/raw/malaysia_tv.json"
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
-ORIGIN_VAL = "https://malaysia-tv.net"
-REFERER_VAL = "https://malaysia-tv.net/"
+CACHE_FILE = Path(__file__).resolve().parent / ".cache_malaysia_tv.json"
 
-_cache_store = {"data": {}, "expires_at": 0}
-_is_updating = False
+_lock = threading.Lock()
+_refresh_inflight = False
+_cache_data: dict = {}
+_last_fetch_ts: float = 0.0
 
-def background_update_tokens():
-    global _cache_store, _is_updating
+DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+
+
+def _build_session() -> requests.Session:
+    session = requests.Session()
+    retry = Retry(
+        total=2,
+        connect=2,
+        read=2,
+        backoff_factor=0.25,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=("GET", "HEAD"),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(
+        pool_connections=20,
+        pool_maxsize=30,
+        max_retries=retry,
+    )
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
+
+HTTP = _build_session()
+
+
+def _load_disk_cache() -> dict:
     try:
-        res = requests.get(GIST_RAW_URL, timeout=6)
-        if res.status_code == 200:
-            new_data = res.json()
-            if new_data:
-                _cache_store["data"] = new_data
-                _cache_store["expires_at"] = time.time() + 120
+        if CACHE_FILE.exists():
+            raw = json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                return raw
     except Exception:
         pass
+    return {}
+
+
+def _save_disk_cache(data: dict) -> None:
+    try:
+        CACHE_FILE.write_text(
+            json.dumps(data, ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+def _fetch_remote_tokens() -> dict:
+    resp = HTTP.get(
+        GIST_RAW_URL,
+        params={"t": int(time.time())},
+        timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    if not isinstance(data, dict) or not data:
+        raise ValueError("Gist data is empty or invalid")
+    _save_disk_cache(data)
+    return data
+
+
+def _background_refresh() -> None:
+    global _cache_data, _last_fetch_ts, _refresh_inflight
+    try:
+        fresh = _fetch_remote_tokens()
+        with _lock:
+            _cache_data = fresh
+            _last_fetch_ts = time.time()
+    except Exception as exc:
+        print(f"[CACHE] Background refresh failed: {exc}")
     finally:
-        _is_updating = False
+        with _lock:
+            _refresh_inflight = False
 
-def get_latest_tokens():
-    global _cache_store, _is_updating
-    current_time = time.time()
-    
-    if not _cache_store["data"]:
-        try:
-            res = requests.get(GIST_RAW_URL, timeout=6)
-            if res.status_code == 200:
-                _cache_store["data"] = res.json()
-                _cache_store["expires_at"] = current_time + 120
-        except Exception:
-            pass
-        return _cache_store["data"]
 
-    if current_time >= _cache_store["expires_at"] and not _is_updating:
-        _is_updating = True
-        update_thread = threading.Thread(target=background_update_tokens)
-        update_thread.daemon = True
-        update_thread.start()
+def get_tokens(force_refresh: bool = False) -> dict:
+    global _cache_data, _last_fetch_ts, _refresh_inflight
 
-    return _cache_store["data"]
+    now = time.time()
+    with _lock:
+        if not _cache_data:
+            disk = _load_disk_cache()
+            if disk:
+                _cache_data = disk
 
-@app.route("/")
-def index():
-    return "Termux Local Proxy Malaysia TV Active!"
+        age = now - _last_fetch_ts
+        has_data = bool(_cache_data)
+        is_stale = (age >= CACHE_TTL_SEC) or force_refresh
+
+        if has_data and is_stale and not _refresh_inflight:
+            _refresh_inflight = True
+            threading.Thread(target=_background_refresh, daemon=True).start()
+            return dict(_cache_data)
+
+        if has_data and not force_refresh:
+            return dict(_cache_data)
+
+    try:
+        fresh = _fetch_remote_tokens()
+        with _lock:
+            _cache_data = fresh
+            _last_fetch_ts = time.time()
+        return dict(fresh)
+    except Exception as exc:
+        print(f"[CACHE] Synchronous fetch failed: {exc}")
+        with _lock:
+            if _cache_data:
+                return dict(_cache_data)
+        return {}
+
+
+def _channel_headers(entry: dict) -> dict:
+    hdrs = dict(entry.get("headers") or {})
+    return {
+        "User-Agent": hdrs.get("User-Agent", DEFAULT_UA),
+        "Origin": hdrs.get("Origin", "https://malaysia-tv.net"),
+        "Referer": hdrs.get("Referer", "https://malaysia-tv.net/"),
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+    }
+
+
+def _rewrite_m3u8(content: str, base_url: str, ch_name: str) -> str:
+    host_prefix = request.host_url.rstrip("/")
+    encoded_ch = quote(ch_name, safe="")
+    out_lines = []
+
+    for line in content.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            out_lines.append(line)
+            continue
+
+        if stripped.startswith("#") and 'URI="' in stripped:
+            def _repl_uri(match):
+                raw_uri = match.group(1)
+                abs_uri = urljoin(base_url, raw_uri)
+                proxied = f"{host_prefix}/seg?ch={encoded_ch}&url={quote(abs_uri, safe='')}"
+                return f'URI="{proxied}"'
+
+            line = re.sub(r'URI="([^"]+)"', _repl_uri, line)
+            out_lines.append(line)
+            continue
+
+        if stripped.startswith("#"):
+            out_lines.append(line)
+            continue
+
+        abs_url = urljoin(base_url, stripped)
+        if ".m3u8" in abs_url.split("?")[0]:
+            proxied = f"{host_prefix}/sub?ch={encoded_ch}&url={quote(abs_url, safe='')}"
+        else:
+            proxied = f"{host_prefix}/seg?ch={encoded_ch}&url={quote(abs_url, safe='')}"
+        out_lines.append(proxied)
+
+    return "\n".join(out_lines) + "\n"
+
+
+def _serve_m3u8(target_url: str, ch_name: str, headers: dict):
+    try:
+        resp = HTTP.get(
+            target_url,
+            headers=headers,
+            timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+        )
+        if resp.status_code in (401, 403):
+            tokens = get_tokens(force_refresh=True)
+            refreshed_url = tokens.get(ch_name, {}).get("m3u8")
+            if refreshed_url and refreshed_url != target_url:
+                resp = HTTP.get(
+                    refreshed_url,
+                    headers=headers,
+                    timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+                )
+                target_url = refreshed_url
+
+        if resp.status_code != 200:
+            return Response(
+                f"Upstream error {resp.status_code}",
+                status=502,
+                mimetype="text/plain",
+            )
+
+        rewritten = _rewrite_m3u8(resp.text, target_url, ch_name)
+        return Response(
+            rewritten,
+            status=200,
+            mimetype="application/vnd.apple.mpegurl",
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Access-Control-Allow-Origin": "*",
+            },
+        )
+    except requests.RequestException as exc:
+        return Response(
+            f"Playlist proxy error: {exc}",
+            status=502,
+            mimetype="text/plain",
+        )
+
+
+@app.route("/health")
+def health():
+    tokens = get_tokens()
+    return jsonify({
+        "status": "ok",
+        "channels_with_token": len(tokens),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    })
+
 
 @app.route("/playlist.m3u")
-def get_master_playlist():
-    host_url = request.host
+def playlist():
+    host_prefix = request.host_url.rstrip("/")
     lines = ["#EXTM3U"]
     for ch in CHANNELS:
-        lines.append(f'#EXTINF:-1 tvg-id="" tvg-name="" tvg-logo="{ch["logo"]}" group-title="{ch["group"]}",{ch["name"]}')
-        lines.append(f"http://{host_url}/live/{ch['slug']}")
-    return Response("\n".join(lines) + "\n", mimetype="audio/x-mpegurl")
+        ch_name = ch["name"]
+        encoded_name = quote(ch_name, safe="")
+        stream_url = f"{host_prefix}/live?ch={encoded_name}"
 
-@app.route("/live/<slug>")
-def stream_proxy(slug):
-    raw_url = get_latest_tokens().get(slug, {}).get("url", "")
-    m3u8_url = raw_url.split("|")[0] if "|" in raw_url else raw_url
-    if not m3u8_url:
-        return "Stream URL not found", 503
+        attrs = [
+            f'tvg-id="{ch["tvg_id"]}"',
+            f'tvg-name="{ch_name}"',
+            f'tvg-logo="{ch["logo"]}"',
+            f'group-title="{ch["group"]}"',
+        ]
+        if ch.get("type") == "radio":
+            attrs.append('radio="true"')
 
-    headers = {"User-Agent": USER_AGENT, "Origin": ORIGIN_VAL, "Referer": REFERER_VAL}
+        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{ch_name}')
+        if ch.get("type") != "radio":
+            lines.append('#KODIPROP:inputstream=inputstream.ffmpegdirect')
+            lines.append('#KODIPROP:inputstream.ffmpegdirect.is_realtime_stream=true')
+        lines.append(stream_url)
+
+    return Response(
+        "\n".join(lines) + "\n",
+        mimetype="application/x-mpegurl",
+        headers={"Content-Disposition": 'inline; filename="malaysia_tv.m3u"'},
+    )
+
+
+@app.route("/live")
+def live():
+    ch_name = request.args.get("ch", "").strip()
+    if not ch_name:
+        return Response("Parameter 'ch' is required", status=400, mimetype="text/plain")
+
+    tokens = get_tokens()
+    entry = tokens.get(ch_name)
+    if not entry or not entry.get("m3u8"):
+        tokens = get_tokens(force_refresh=True)
+        entry = tokens.get(ch_name)
+
+    if not entry or not entry.get("m3u8"):
+        return Response(
+            f"Stream not yet available for '{ch_name}'",
+            status=404,
+            mimetype="text/plain",
+        )
+
+    now_ts = int(time.time())
+    expires_ts = int(entry.get("expires") or 0)
+    if expires_ts and (expires_ts - now_ts) < 120:
+        refreshed = get_tokens(force_refresh=True)
+        if refreshed.get(ch_name, {}).get("m3u8"):
+            entry = refreshed[ch_name]
+
+    return _serve_m3u8(entry["m3u8"], ch_name, _channel_headers(entry))
+
+
+@app.route("/sub")
+def sub_manifest():
+    ch_name = request.args.get("ch", "").strip()
+    target_url = request.args.get("url", "").strip()
+    if not ch_name or not target_url:
+        return Response("The parameters 'ch' and 'url' are required", status=400, mimetype="text/plain")
+
+    tokens = get_tokens()
+    entry = tokens.get(ch_name, {})
+    return _serve_m3u8(target_url, ch_name, _channel_headers(entry))
+
+
+@app.route("/seg")
+def seg_proxy():
+    ch_name = request.args.get("ch", "").strip()
+    target_url = request.args.get("url", "").strip()
+    if not ch_name or not target_url:
+        return Response("The parameters 'ch' and 'url' are required", status=400, mimetype="text/plain")
+
+    tokens = get_tokens()
+    entry = tokens.get(ch_name, {})
+    headers = _channel_headers(entry)
+
+    range_hdr = request.headers.get("Range")
+    if range_hdr:
+        headers["Range"] = range_hdr
+
     try:
-        res = requests.get(m3u8_url, headers=headers, timeout=10)
-        if res.status_code != 200:
-            return f"Upstream error: {res.status_code}", res.status_code
+        upstream = HTTP.get(
+            target_url,
+            headers=headers,
+            stream=True,
+            timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
+        )
+        if upstream.status_code not in (200, 206):
+            code = upstream.status_code
+            upstream.close()
+            return Response(
+                f"Segment upstream error {code}",
+                status=502,
+                mimetype="text/plain",
+            )
 
-        base_url = m3u8_url.rsplit("/", 1)[0] + "/"
-        host_url = request.host
-        new_lines = []
-        for line in res.text.splitlines():
-            if line.startswith("#") or not line.strip():
-                new_lines.append(line)
-            else:
-                full_url = line if line.startswith("http") else urljoin(base_url, line)
-                encoded_url = requests.utils.quote(full_url)
-                new_lines.append(f"http://{host_url}/ts_proxy?slug={slug}&url={encoded_url}")
-        return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
-    except Exception as e:
-        return f"Proxy Error: {e}", 500
+        content_type = upstream.headers.get("Content-Type", "video/mp2t")
+        resp_headers = {
+            "Content-Type": content_type,
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "*",
+        }
+        if "Content-Length" in upstream.headers:
+            resp_headers["Content-Length"] = upstream.headers["Content-Length"]
+        if "Accept-Ranges" in upstream.headers:
+            resp_headers["Accept-Ranges"] = upstream.headers["Accept-Ranges"]
 
-@app.route("/ts_proxy")
-def ts_proxy():
-    target_url = unquote(request.args.get("url", ""))
-    slug = request.args.get("slug", "")
-    if not target_url:
-        return "Invalid URL", 400
+        def generate():
+            try:
+                for chunk in upstream.iter_content(chunk_size=CHUNK_SIZE):
+                    if chunk:
+                        yield chunk
+            finally:
+                upstream.close()
 
-    headers = {"User-Agent": USER_AGENT, "Origin": ORIGIN_VAL, "Referer": REFERER_VAL}
-    host_url = request.host
+        status_out = 206 if upstream.status_code == 206 else 200
+        return Response(
+            generate(),
+            status=status_out,
+            headers=resp_headers,
+        )
+    except requests.RequestException as exc:
+        return Response(
+            f"Segment proxy error: {exc}",
+            status=502,
+            mimetype="text/plain",
+        )
 
-    if ".m3u8" in target_url:
-        try:
-            res = requests.get(target_url, headers=headers, timeout=10)
-            if res.status_code != 200:
-                return f"Manifest Error: {res.status_code}", res.status_code
-
-            base_url = target_url.rsplit("/", 1)[0] + "/"
-            new_lines = []
-            for line in res.text.splitlines():
-                if line.startswith("#") or not line.strip():
-                    new_lines.append(line)
-                else:
-                    full_url = line if line.startswith("http") else urljoin(base_url, line)
-                    encoded_url = requests.utils.quote(full_url)
-                    new_lines.append(f"http://{host_url}/ts_proxy?slug={slug}&url={encoded_url}")
-
-            return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
-        except Exception as e:
-            return f"Sub-manifest Error: {e}", 500
-
-    try:
-        res = requests.get(target_url, headers=headers, stream=True, timeout=15)
-        return Response(res.iter_content(chunk_size=32768), content_type="video/MP2T")
-    except Exception as e:
-        return f"Segment Error: {e}", 500
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, threaded=True)
+    app.run(host=HOST, port=PORT, threaded=True)
