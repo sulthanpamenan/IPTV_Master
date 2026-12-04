@@ -1,5 +1,5 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 from urllib.parse import quote
 
 BASE_DIR = Path(__file__).resolve().parent
