@@ -300,7 +300,7 @@ def fetch_tivie_program_detail(program_url):
     return detail
 
 
-def resolve_tivie_details_batch(prog_urls, max_workers=10):
+def resolve_tivie_details_batch(prog_urls, max_workers=20):
     _ensure_tivie_disk_cache_loaded()
     pending_urls = []
     seen_keys = set()
@@ -420,7 +420,7 @@ def scrape_single_tivie_channel(ch):
                     continue
 
         if urls_to_resolve:
-            resolve_tivie_details_batch(urls_to_resolve, max_workers=8)
+            resolve_tivie_details_batch(urls_to_resolve, max_workers=20)
 
         draft_programmes.sort(key=lambda x: x["start_dt"].astimezone(timezone.utc))
 
@@ -453,7 +453,7 @@ def fetch_all_tivie_parallel():
     print(f"[*] Starting parallel EPG extraction for {len(channels)} Tivie.id channels...")
     all_channels, all_programmes = [], []
 
-    with ThreadPoolExecutor(max_workers=8) as executor:
+    with ThreadPoolExecutor(max_workers=20) as executor:
         results = executor.map(scrape_single_tivie_channel, channels)
         for ch_info, progs in results:
             if progs:
@@ -710,7 +710,7 @@ def fetch_all_dens_parallel():
     print(f"[*] Starting parallel EPG extraction for {len(channels_list)} Dens.TV channels...")
     all_channels, all_programmes = [], []
 
-    with ThreadPoolExecutor(max_workers=9) as executor:
+    with ThreadPoolExecutor(max_workers=20) as executor:
         results = executor.map(fetch_single_dens_channel, channels_list)
         for ch_info, progs in results:
             if progs:
