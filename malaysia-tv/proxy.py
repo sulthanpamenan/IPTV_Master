@@ -40,7 +40,7 @@ GIST_RAW_URL = (
 ).strip()
 
 CACHE_TTL_SEC = int(os.environ.get("CACHE_TTL_SEC", "90"))
-CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
+CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "3.5"))
 READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
 CHUNK_SIZE = int(os.environ.get("STREAM_CHUNK_SIZE", "65536"))
 
@@ -60,14 +60,14 @@ def _build_session() -> requests.Session:
         total=2,
         connect=2,
         read=2,
-        backoff_factor=0.25,
+        backoff_factor=0.2,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=("GET", "HEAD"),
         raise_on_status=False,
     )
     adapter = HTTPAdapter(
-        pool_connections=20,
-        pool_maxsize=30,
+        pool_connections=24,
+        pool_maxsize=36,
         max_retries=retry,
     )
     session.mount("http://", adapter)
@@ -102,13 +102,13 @@ def _save_disk_cache(data: dict) -> None:
 def _fetch_remote_tokens() -> dict:
     if not GIST_RAW_URL:
         raise ValueError("GIST_ID / MALAYSIA_TV_GIST_RAW has not been configured")
-    resp = HTTP.get(
+    with HTTP.get(
         GIST_RAW_URL,
         params={"t": int(time.time())},
         timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-    )
-    resp.raise_for_status()
-    data = resp.json()
+    ) as resp:
+        resp.raise_for_status()
+        data = resp.json()
     if not isinstance(data, dict) or not data:
         raise ValueError("Gist data is empty or invalid")
     _save_disk_cache(data)
@@ -214,30 +214,35 @@ def _rewrite_m3u8(content: str, base_url: str, ch_name: str) -> str:
 
 def _serve_m3u8(target_url: str, ch_name: str, headers: dict):
     try:
-        resp = HTTP.get(
+        with HTTP.get(
             target_url,
             headers=headers,
             timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-        )
-        if resp.status_code in (401, 403):
+        ) as resp:
+            status_code = resp.status_code
+            text_body = resp.text if status_code == 200 else ""
+
+        if status_code in (401, 403):
             tokens = get_tokens(force_refresh=True)
             refreshed_url = tokens.get(ch_name, {}).get("m3u8")
             if refreshed_url and refreshed_url != target_url:
-                resp = HTTP.get(
+                with HTTP.get(
                     refreshed_url,
                     headers=headers,
                     timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-                )
-                target_url = refreshed_url
+                ) as resp2:
+                    status_code = resp2.status_code
+                    text_body = resp2.text if status_code == 200 else ""
+                    target_url = refreshed_url
 
-        if resp.status_code != 200:
+        if status_code != 200:
             return Response(
-                f"Upstream error {resp.status_code}",
+                f"Upstream error {status_code}",
                 status=502,
                 mimetype="text/plain",
             )
 
-        rewritten = _rewrite_m3u8(resp.text, target_url, ch_name)
+        rewritten = _rewrite_m3u8(text_body, target_url, ch_name)
         return Response(
             rewritten,
             status=200,
@@ -345,50 +350,12 @@ def seg_proxy():
     entry = tokens.get(ch_name, {})
     headers = _channel_headers(entry)
 
-    range_hdr = request.headers.get("Range")
-    if range_hdr:
-        headers["Range"] = range_hdr
-
     try:
         upstream = HTTP.get(
             target_url,
             headers=headers,
             stream=True,
             timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-        )
-        if upstream.status_code not in (200, 206):
-            code = upstream.status_code
-            upstream.close()
-            return Response(
-                f"Segment upstream error {code}",
-                status=502,
-                mimetype="text/plain",
-            )
-
-        content_type = upstream.headers.get("Content-Type", "video/mp2t")
-        resp_headers = {
-            "Content-Type": content_type,
-            "Cache-Control": "no-store",
-            "Access-Control-Allow-Origin": "*",
-        }
-        if "Content-Length" in upstream.headers:
-            resp_headers["Content-Length"] = upstream.headers["Content-Length"]
-        if "Accept-Ranges" in upstream.headers:
-            resp_headers["Accept-Ranges"] = upstream.headers["Accept-Ranges"]
-
-        def generate():
-            try:
-                for chunk in upstream.iter_content(chunk_size=CHUNK_SIZE):
-                    if chunk:
-                        yield chunk
-            finally:
-                upstream.close()
-
-        status_out = 206 if upstream.status_code == 206 else 200
-        return Response(
-            generate(),
-            status=status_out,
-            headers=resp_headers,
         )
     except requests.RequestException as exc:
         return Response(
@@ -397,6 +364,43 @@ def seg_proxy():
             mimetype="text/plain",
         )
 
+    if upstream.status_code not in (200, 206):
+        code = upstream.status_code
+        upstream.close()
+        return Response(
+            f"Segment upstream error {code}",
+            status=502,
+            mimetype="text/plain",
+        )
+
+    content_type = upstream.headers.get("Content-Type", "video/mp2t")
+    resp_headers = {
+        "Content-Type": content_type,
+        "Cache-Control": "public, max-age=10",
+        "Access-Control-Allow-Origin": "*",
+    }
+    if "Content-Length" in upstream.headers:
+        resp_headers["Content-Length"] = upstream.headers["Content-Length"]
+
+    def generate():
+        try:
+            with upstream:
+                for chunk in upstream.iter_content(chunk_size=CHUNK_SIZE):
+                    if chunk:
+                        yield chunk
+        except requests.RequestException:
+            return
+
+    return Response(
+        generate(),
+        status=200,
+        headers=resp_headers,
+    )
+
 
 if __name__ == "__main__":
-    app.run(host=HOST, port=PORT, threaded=True)
+    try:
+        from waitress import serve
+        serve(app, host=HOST, port=PORT, threads=16)
+    except ImportError:
+        app.run(host=HOST, port=PORT, threaded=True)
