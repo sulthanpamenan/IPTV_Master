@@ -11,11 +11,51 @@ CHANNELS = [
 		"type": "tv"
 	},
     {
+		"name": "RTM Okey",
+		"url": "https://malaysia-tv.net/okey",
+        "tvg_id": "RTM.Okey.my",
+		"logo": f"{BASE_LOGO_URL}/General/RTM_Okey.png",
+		"group": "General",
+		"type": "tv"
+	},
+    {
+		"name": "Sukan+ RTM",
+		"url": "https://malaysia-tv.net/sukan-rtm",
+        "tvg_id": "Sukan+.RTM.my",
+		"logo": f"{BASE_LOGO_URL}/Sports/Sukan%2B_RTM.png",
+		"group": "Sports",
+		"type": "tv"
+	},
+    {
 		"name": "TV3",
 		"url": "https://malaysia-tv.net/tv3-live",
         "tvg_id": "TV3.my",
 		"logo": f"{BASE_LOGO_URL}/General/TV3.png",
 		"group": "General",
+		"type": "tv"
+	},
+    {
+		"name": "8TV",
+		"url": "https://malaysia-tv.net/8-tv",
+        "tvg_id": "8TV.my",
+		"logo": f"{BASE_LOGO_URL}/General/8TV.png",
+		"group": "General",
+		"type": "tv"
+	},
+    {
+		"name": "TV9",
+		"url": "https://malaysia-tv.net/tv9-malaysia",
+        "tvg_id": "TV9.my",
+		"logo": f"{BASE_LOGO_URL}/General/TV9_(Malaysia).png",
+		"group": "General",
+		"type": "tv"
+	},
+    {
+		"name": "Free Movies",
+		"url": "https://malaysia-tv.net/free-movies",
+        "tvg_id": "Free.Movies.my",
+		"logo": f"{BASE_LOGO_URL}/Movies/Free_Movies.png",
+		"group": "Movies",
 		"type": "tv"
 	},
     {
@@ -35,35 +75,11 @@ CHANNELS = [
 		"type": "tv"
 	},
     {
-		"name": "FIFA+",
-		"url": "https://malaysia-tv.net/fifa-plus",
-        "tvg_id": "FIFA+.my",
-		"logo": f"{BASE_LOGO_URL}/Sports/FIFA+.png",
-		"group": "Sports",
-		"type": "tv"
-	},
-    {
-		"name": "TV9",
-		"url": "https://malaysia-tv.net/tv9-malaysia",
-        "tvg_id": "TV9.my",
-		"logo": f"{BASE_LOGO_URL}/General/TV9_(Malaysia).png",
-		"group": "General",
-		"type": "tv"
-	},
-    {
-		"name": "TV AlHijrah",
-		"url": "https://malaysia-tv.net/al-hijrah",
-        "tvg_id": "TV.AlHijrah.my",
-		"logo": f"{BASE_LOGO_URL}/Religious/TV_AlHijrah.png",
-		"group": "Religious",
-		"type": "tv"
-	},
-    {
-		"name": "Sukan+ RTM",
-		"url": "https://malaysia-tv.net/sukan-rtm",
-        "tvg_id": "Sukan+.RTM.my",
-		"logo": f"{BASE_LOGO_URL}/Sports/Sukan%2B_RTM.png",
-		"group": "Sports",
+		"name": "USIMTV",
+		"url": "https://malaysia-tv.net/usim-tv",
+        "tvg_id": "USIMTV.my",
+		"logo": f"{BASE_LOGO_URL}/Education/USIMTV.png",
+		"group": "Education",
 		"type": "tv"
 	},
     {
@@ -75,11 +91,11 @@ CHANNELS = [
 		"type": "tv"
 	},
     {
-		"name": "RTM Okey",
-		"url": "https://malaysia-tv.net/okey",
-        "tvg_id": "RTM.Okey.my",
-		"logo": f"{BASE_LOGO_URL}/General/RTM_Okey.png",
-		"group": "General",
+		"name": "TV AlHijrah",
+		"url": "https://malaysia-tv.net/al-hijrah",
+        "tvg_id": "TV.AlHijrah.my",
+		"logo": f"{BASE_LOGO_URL}/Religious/TV_AlHijrah.png",
+		"group": "Religious",
 		"type": "tv"
 	},
     {
@@ -91,51 +107,11 @@ CHANNELS = [
 		"type": "tv"
 	},
     {
-		"name": "8TV",
-		"url": "https://malaysia-tv.net/8-tv",
-        "tvg_id": "8TV.my",
-		"logo": f"{BASE_LOGO_URL}/General/8TV.png",
-		"group": "General",
-		"type": "tv"
-	},
-    {
 		"name": "TV Sarawak",
 		"url": "https://malaysia-tv.net/tv-sarawak-live",
         "tvg_id": "TV.Sarawak.my",
 		"logo": f"{BASE_LOGO_URL}/Local/TV_Sarawak.png",
 		"group": "Local",
-		"type": "tv"
-	},
-    {
-		"name": "Free Movies",
-		"url": "https://malaysia-tv.net/free-movies",
-        "tvg_id": "Free.Movies.my",
-		"logo": f"{BASE_LOGO_URL}/Movies/Free_Movies.png",
-		"group": "Movies",
-		"type": "tv"
-	},
-    {
-		"name": "Siara TV",
-		"url": "https://malaysia-tv.net/siara-tv",
-        "tvg_id": "Siara.TV.my",
-		"logo": f"{BASE_LOGO_URL}/Testing/Siara_TV.png",
-		"group": "Testing",
-		"type": "tv"
-	},
-    {
-		"name": "MySports",
-		"url": "https://malaysia-tv.net/mysport",
-        "tvg_id": "MySports.my",
-		"logo": f"{BASE_LOGO_URL}/Sports/MySports.png",
-		"group": "Sports",
-		"type": "tv"
-	},
-    {
-		"name": "USIMTV",
-		"url": "https://malaysia-tv.net/usim-tv",
-        "tvg_id": "USIMTV.my",
-		"logo": f"{BASE_LOGO_URL}/Education/USIMTV.png",
-		"group": "Education",
 		"type": "tv"
 	},
     {
@@ -147,11 +123,19 @@ CHANNELS = [
 		"type": "tv"
 	},
     {
-		"name": "ION",
-		"url": "https://malaysia-tv.net/ion-ncis",
-        "tvg_id": "ION.my",
-		"logo": f"{BASE_LOGO_URL}/True_Crime/ION.png",
-		"group": "True Crime",
+		"name": "MySports",
+		"url": "https://malaysia-tv.net/mysport",
+        "tvg_id": "MySports.my",
+		"logo": f"{BASE_LOGO_URL}/Sports/MySports.png",
+		"group": "Sports",
+		"type": "tv"
+	},
+    {
+		"name": "FIFA+",
+		"url": "https://malaysia-tv.net/fifa-plus",
+        "tvg_id": "FIFA+.my",
+		"logo": f"{BASE_LOGO_URL}/Sports/FIFA+.png",
+		"group": "Sports",
 		"type": "tv"
 	},
     {
@@ -160,6 +144,22 @@ CHANNELS = [
         "tvg_id": "BeIN.Sports.1.my",
 		"logo": f"{BASE_LOGO_URL}/Sports/beIN_Sports_1.png",
 		"group": "Sports",
+		"type": "tv"
+	},
+    {
+		"name": "ION",
+		"url": "https://malaysia-tv.net/ion-ncis",
+        "tvg_id": "ION.my",
+		"logo": f"{BASE_LOGO_URL}/True_Crime/ION.png",
+		"group": "True Crime",
+		"type": "tv"
+	},
+    {
+		"name": "Siara TV",
+		"url": "https://malaysia-tv.net/siara-tv",
+        "tvg_id": "Siara.TV.my",
+		"logo": f"{BASE_LOGO_URL}/Testing/Siara_TV.png",
+		"group": "Testing",
 		"type": "tv"
 	},
     # --- LIVE SPORTS ---
