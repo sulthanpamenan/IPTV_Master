@@ -1,38 +1,50 @@
+from datetime import datetime, timezone
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import threading
 import time
-from datetime import datetime, timezone
-from dotenv import load_dotenv
-from pathlib import Path
 from urllib.parse import quote, urljoin
 
-import requests
+from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, request
+import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from channels import CHANNELS
-
 BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
 load_dotenv(BASE_DIR / ".env")
+
+from channels import CHANNELS
 
 app = Flask(__name__)
 
 HOST = os.environ.get("PROXY_HOST", "0.0.0.0")
 PORT = int(os.environ.get("PROXY_PORT", "5001"))
 
-GIST_ID = os.environ.get("GIST_ID")
-GIST_RAW_URL = f"https://gist.githubusercontent.com/sulthanpamenan/{GIST_ID}/raw/malaysia_tv.json"
+GIST_ID = (
+    os.environ.get("GIST_ID") or os.environ.get("GIST_MALAYSIA_TV") or ""
+).strip()
+GIST_RAW_URL = (
+    os.environ.get("MALAYSIA_TV_GIST_RAW")
+    or (
+        f"https://gist.githubusercontent.com/sulthanpamenan/{GIST_ID}/raw/malaysia_tv.json"
+        if GIST_ID
+        else ""
+    )
+).strip()
+
 CACHE_TTL_SEC = int(os.environ.get("CACHE_TTL_SEC", "90"))
 CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
 READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
 CHUNK_SIZE = int(os.environ.get("STREAM_CHUNK_SIZE", "65536"))
 
-CACHE_FILE = Path(__file__).resolve().parent / ".cache_malaysia_tv.json"
+CACHE_FILE = BASE_DIR / ".cache_malaysia_tv.json"
 
 _lock = threading.Lock()
 _refresh_inflight = False
@@ -88,6 +100,8 @@ def _save_disk_cache(data: dict) -> None:
 
 
 def _fetch_remote_tokens() -> dict:
+    if not GIST_RAW_URL:
+        raise ValueError("GIST_ID / MALAYSIA_TV_GIST_RAW has not been configured")
     resp = HTTP.get(
         GIST_RAW_URL,
         params={"t": int(time.time())},
@@ -261,18 +275,15 @@ def playlist():
         stream_url = f"{host_prefix}/live?ch={encoded_name}"
 
         attrs = [
-            f'tvg-id="{ch["tvg_id"]}"',
-            f'tvg-name="{ch_name}"',
-            f'tvg-logo="{ch["logo"]}"',
-            f'group-title="{ch["group"]}"',
+            f'tvg-id="{ch["tvg_id"]}" tvg-name="{ch_name}" tvg-logo="{ch["logo"]}" group-title="{ch["group"]}"',
         ]
         if ch.get("type") == "radio":
             attrs.append('radio="true"')
 
         lines.append(f'#EXTINF:-1 {" ".join(attrs)},{ch_name}')
         if ch.get("type") != "radio":
-            lines.append('#KODIPROP:inputstream=inputstream.ffmpegdirect')
-            lines.append('#KODIPROP:inputstream.ffmpegdirect.is_realtime_stream=true')
+            lines.append("#KODIPROP:inputstream=inputstream.ffmpegdirect")
+            lines.append("#KODIPROP:inputstream.ffmpegdirect.is_realtime_stream=true")
         lines.append(stream_url)
 
     return Response(
