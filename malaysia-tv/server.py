@@ -17,6 +17,8 @@ from urllib3.util.retry import Retry
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from channels import CHANNELS
 
+load_dotenv()
+
 app = Flask(__name__)
 
 HOST = os.environ.get("PROXY_HOST", "0.0.0.0")
