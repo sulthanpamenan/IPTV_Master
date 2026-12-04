@@ -10,12 +10,12 @@ from pathlib import Path
 from urllib.parse import quote, urljoin
 
 import requests
-from channels import CHANNELS
 from flask import Flask, Response, jsonify, request
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from channels import CHANNELS
 
 app = Flask(__name__)
 
