@@ -22,11 +22,8 @@ app = Flask(__name__)
 HOST = os.environ.get("PROXY_HOST", "0.0.0.0")
 PORT = int(os.environ.get("PROXY_PORT", "5001"))
 
-GIST_RAW_URL = os.environ.get(
-    "MALAYSIA_TV_GIST_RAW",
-    "https://gist.githubusercontent.com/sulthanpamenan/"
-    "REPLACE_WITH_YOUR_GIST_ID/raw/malaysia_tv.json",
-)
+GIST_ID = os.environ.get("GIST_ID")
+GIST_RAW_URL = f"https://gist.githubusercontent.com/sulthanpamenan/{GIST_ID}/raw/malaysia_tv.json"
 CACHE_TTL_SEC = int(os.environ.get("CACHE_TTL_SEC", "90"))
 CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
 READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
