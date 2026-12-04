@@ -19,7 +19,7 @@ _CACHE_IO_LOCK = threading.Lock()
 
 def create_robust_session(headers=None):
     session = requests.Session()
-    session.verify = False
+    session.verify = True
     retries = Retry(
         total=3,
         backoff_factor=1.0,
