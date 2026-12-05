@@ -8,7 +8,7 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
-  
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: |
           pip install requests beautifulsoup4 cloudscraper
-          python transmedia/epg.py
+          PYTHONPATH=. python transmedia/epg.py
       - name: Commit and Push
         run: |
           git config --global user.name "github-actions[bot]"
