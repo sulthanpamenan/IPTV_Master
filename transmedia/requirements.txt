@@ -1,5 +1,5 @@
+beautifulsoup4
+cloudscraper
 flask
 requests
 waitress
-beautifulsoup4
-cloudscraper
