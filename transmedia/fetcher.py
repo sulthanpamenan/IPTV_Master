@@ -1,11 +1,26 @@
+import json
 import os
 import time
 import requests
 from playwright.sync_api import sync_playwright
 
 CHANNELS = {
-    "trans7": "https://20.detik.com/live/trans-7",
-    "transtv": "https://20.detik.com/live/trans-tv",
+    "trans7": {
+        "url": "https://20.detik.com/live/trans-7",
+        "referer": "https://20.detik.com/",
+    },
+    "transtv": {
+        "url": "https://20.detik.com/live/trans-tv",
+        "referer": "https://20.detik.com/",
+    },
+    "cnntv": {
+        "url": "https://20.detik.com/live/cnn-tv",
+        "referer": "https://www.cnnindonesia.com/",
+    },
+    "cnbctv": {
+        "url": "https://20.detik.com/live/cnbc-tv",
+        "referer": "https://www.cnbcindonesia.com/",
+    },
 }
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
@@ -14,7 +29,10 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GIST_FILENAME = os.environ.get("GIST_FILENAME", "transmedia.json")
 GIST_API_URL = f"https://api.github.com/gists/{GIST_ID}"
 
-def fetch_single_channel(channel_key, page_url):
+
+def fetch_single_channel(channel_key, cfg):
+    page_url = cfg["url"]
+    referer = cfg.get("referer", "https://20.detik.com/")
     m3u8_url = None
     cookies_dict = {}
 
@@ -31,16 +49,19 @@ def fetch_single_channel(channel_key, page_url):
             context = browser.new_context(
                 user_agent=USER_AGENT,
                 viewport={"width": 1280, "height": 720},
-                extra_http_headers={"Referer": "https://20.detik.com/"},
+                extra_http_headers={"Referer": referer},
             )
             page = context.new_page()
 
             def handle_request(req):
                 nonlocal m3u8_url
                 url = req.url
-                if ".m3u8" in url and "wowzatoken" in url:
+                if ".m3u8" in url:
                     if "ads" not in url.lower() and "advert" not in url.lower():
-                        m3u8_url = url
+                        if "wowzatoken" in url or any(
+                            host in url for host in ("video.detik.com", "live.cnnindonesia.com", "live.cnbcindonesia.com")
+                        ):
+                            m3u8_url = url
 
             page.on("request", handle_request)
             page.goto(page_url, timeout=45000, wait_until="domcontentloaded")
@@ -52,6 +73,15 @@ def fetch_single_channel(channel_key, page_url):
                         page.click(target, timeout=1500)
                 except Exception:
                     pass
+
+            for frame in page.frames:
+                for target in ["video", ".vjs-big-play-button", "#player", ".video-js", "button"]:
+                    try:
+                        loc = frame.locator(target).first
+                        if loc.is_visible(timeout=1000):
+                            loc.click(timeout=1500)
+                    except Exception:
+                        pass
 
             page.mouse.click(640, 360)
 
@@ -69,13 +99,15 @@ def fetch_single_channel(channel_key, page_url):
 
     return m3u8_url, cookies_dict
 
-def get_token_with_retry(channel_key, page_url, max_retries=3):
+
+def get_token_with_retry(channel_key, cfg, max_retries=3):
     for attempt in range(1, max_retries + 1):
-        token, cookies = fetch_single_channel(channel_key, page_url)
+        token, cookies = fetch_single_channel(channel_key, cfg)
         if token:
             return token, cookies
         time.sleep(3)
     return None, {}
+
 
 def load_gist_tokens():
     try:
@@ -88,14 +120,13 @@ def load_gist_tokens():
             files = res.json().get("files", {})
             file_data = files.get(GIST_FILENAME, {})
             content = file_data.get("content", "{}")
-            import json
             return json.loads(content)
     except Exception:
         pass
     return {}
 
+
 def save_gist_tokens(tokens):
-    import json
     headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github.v3+json",
@@ -111,12 +142,13 @@ def save_gist_tokens(tokens):
     res = requests.patch(GIST_API_URL, headers=headers, json=payload, timeout=10)
     res.raise_for_status()
 
+
 if __name__ == "__main__":
     current_tokens = load_gist_tokens()
     updated = False
 
-    for channel, url in CHANNELS.items():
-        token, cookies = get_token_with_retry(channel, url)
+    for channel, cfg in CHANNELS.items():
+        token, cookies = get_token_with_retry(channel, cfg)
         if token:
             current_tokens[channel] = {
                 "url": token,
@@ -129,7 +161,6 @@ if __name__ == "__main__":
         try:
             save_gist_tokens(current_tokens)
             with open("transmedia.json", "w", encoding="utf-8") as f:
-                import json
                 json.dump(current_tokens, f, indent=4)
         except Exception as e:
             print(f"[!] Failed to save tokens to Gist: {e}")
