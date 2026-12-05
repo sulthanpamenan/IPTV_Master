@@ -3,7 +3,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from urllib.parse import unquote, urljoin
+from urllib.parse import quote, unquote, urljoin
 
 import requests
 from dotenv import load_dotenv
@@ -172,7 +172,7 @@ def get_epg():
 
 @app.route("/playlist.m3u")
 def get_master_playlist():
-    scheme = request.headers.get("X-Forwarded-Proto", "https")
+    scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
     host_url = request.host
     epg_url = "https://sulthanpamenan.github.io/IPTV_Master/transmedia/epg.xml"
 
@@ -232,7 +232,7 @@ def stream_proxy(channel):
                 new_lines.append(line)
             else:
                 full_url = line if line.startswith("http") else urljoin(base_url, line)
-                encoded_url = requests.utils.quote(full_url)
+                encoded_url = quote(full_url, safe="")
                 new_lines.append(f"{scheme}://{request.host}/ts_proxy?channel={channel}&url={encoded_url}")
 
         return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
@@ -270,7 +270,7 @@ def ts_proxy():
                     new_lines.append(line)
                 else:
                     full_url = line if line.startswith("http") else urljoin(base_url, line)
-                    encoded_url = requests.utils.quote(full_url)
+                    encoded_url = quote(full_url, safe="")
                     new_lines.append(f"{scheme}://{request.host}/ts_proxy?channel={channel}&url={encoded_url}")
 
             return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
