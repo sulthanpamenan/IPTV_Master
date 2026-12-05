@@ -223,7 +223,7 @@ def stream_proxy(channel):
 
         content = res.text
         base_url = m3u8_url.rsplit("/", 1)[0] + "/"
-        scheme = request.headers.get("X-Forwarded-Proto", "https")
+        scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
 
         lines = content.splitlines()
         new_lines = []
@@ -254,7 +254,7 @@ def ts_proxy():
     cached_data = stream_cache.get(channel, {})
     cookies = cached_data.get("cookies", {})
     headers = get_channel_headers(channel)
-    scheme = request.headers.get("X-Forwarded-Proto", "https")
+    scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
 
     if ".m3u8" in target_url:
         try:
