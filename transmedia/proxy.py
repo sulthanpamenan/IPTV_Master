@@ -1,9 +1,9 @@
+import json
 import os
-from urllib.parse import unquote, urljoin
-from flask import Flask, Response, jsonify, request
 import requests
 import time
-import json
+from flask import Flask, Response, jsonify, request
+from urllib.parse import unquote, urljoin
 
 app = Flask(__name__)
 
@@ -11,10 +11,26 @@ CHANNELS = {
     "trans7": {
         "name": "Trans 7",
         "logo": "https://www.trans7.co.id/assets/front/images/logo/logo-trans7.png",
+        "referer": "https://20.detik.com/",
+        "origin": "https://20.detik.com",
     },
     "transtv": {
         "name": "Trans TV",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/Trans_TV.png",
+        "referer": "https://20.detik.com/",
+        "origin": "https://20.detik.com",
+    },
+    "cnntv": {
+        "name": "CNN Indonesia",
+        "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNN_Indonesia.png",
+        "referer": "https://www.cnnindonesia.com/",
+        "origin": "https://www.cnnindonesia.com",
+    },
+    "cnbctv": {
+        "name": "CNBC Indonesia",
+        "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNBC_Indonesia.png",
+        "referer": "https://www.cnbcindonesia.com/",
+        "origin": "https://www.cnbcindonesia.com",
     },
 }
 
@@ -29,17 +45,27 @@ _token_cache = {
     "expires_at": 0
 }
 
+
+def get_channel_headers(channel):
+    info = CHANNELS.get(channel, {})
+    return {
+        "User-Agent": USER_AGENT,
+        "Referer": info.get("referer", "https://20.detik.com/"),
+        "Origin": info.get("origin", "https://20.detik.com"),
+    }
+
+
 def load_tokens():
     global _token_cache
     current_time = time.time()
-    
+
     if _token_cache["data"] and current_time < _token_cache["expires_at"]:
         return _token_cache["data"]
 
     if not GIST_ID or not GITHUB_TOKEN:
         print("[!] GIST_ID or GITHUB_TOKEN is missing in environment variables!")
         return {}
-        
+
     try:
         headers = {
             "Authorization": f"Bearer {GITHUB_TOKEN}",
@@ -51,23 +77,24 @@ def load_tokens():
             file_data = files.get(GIST_FILENAME, {})
             content = file_data.get("content", "{}")
             data = json.loads(content)
-            
+
             _token_cache["data"] = data if isinstance(data, dict) else {}
             _token_cache["expires_at"] = time.time() + 900
-            
+
             return _token_cache["data"]
         else:
             print(f"[!] Failed to load Gist. Status Code: {res.status_code}, Response: {res.text}")
     except Exception as e:
         print(f"[!] Error loading tokens from GitHub Gist: {e}")
-        
+
     return _token_cache["data"]
+
 
 def save_tokens(tokens):
     if not GIST_ID or not GITHUB_TOKEN:
         print("[!] GIST_ID or GITHUB_TOKEN is missing when trying to save!")
         return
-    
+
     headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github.v3+json",
@@ -83,13 +110,15 @@ def save_tokens(tokens):
     res = requests.patch(GIST_API_URL, headers=headers, json=payload, timeout=10)
     print(f"[DEBUG] GitHub Gist Response Code: {res.status_code}, Body: {res.text}")
     res.raise_for_status()
-    
+
     global _token_cache
     _token_cache["expires_at"] = 0
+
 
 @app.route("/")
 def index():
     return "Proxy Transmedia Active (GitHub Gist Mode)! Access playlist via /playlist.m3u"
+
 
 @app.route("/update_token", methods=["POST"])
 def update_token():
@@ -110,6 +139,7 @@ def update_token():
         print(f"[!] Critical Error in update_token: {e}")
         return jsonify({"status": "error", "message": str(e)}), 500
 
+
 @app.route("/update_epg", methods=["POST"])
 def update_epg():
     if "file" not in request.files:
@@ -120,12 +150,14 @@ def update_epg():
     print("[✓] epg.xml was successfully received and updated on Render!")
     return jsonify({"status": "success"})
 
+
 @app.route("/epg.xml")
 def get_epg():
     if os.path.exists("epg.xml"):
         with open("epg.xml", "r", encoding="utf-8") as f:
             return Response(f.read(), content_type="text/xml")
     return "EPG is not yet available", 404
+
 
 @app.route("/playlist.m3u")
 def get_master_playlist():
@@ -154,6 +186,7 @@ def get_master_playlist():
 
     return Response(m3u_text, content_type="audio/x-mpegurl")
 
+
 @app.route("/live/<channel>")
 def stream_proxy(channel):
     if channel not in CHANNELS:
@@ -161,25 +194,21 @@ def stream_proxy(channel):
 
     stream_cache = load_tokens()
     cached_data = stream_cache.get(channel)
-    
+
     if not cached_data or not cached_data.get("url"):
         return "Waiting for token. Please try again...", 503
 
     m3u8_url = cached_data["url"]
-    cookies = cached_data["cookies"]
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Referer": "https://20.detik.com/",
-        "Origin": "https://20.detik.com",
-    }
+    cookies = cached_data.get("cookies", {})
+    headers = get_channel_headers(channel)
 
     try:
         res = requests.get(m3u8_url, headers=headers, cookies=cookies, timeout=10)
         if res.status_code in [401, 403]:
             return "Token flow is freezing or blocking the CDN. Waiting for the next automatic update...", 503
-        
+
         if res.status_code != 200:
-            return f"Error CDN Detik: {res.status_code}", res.status_code
+            return f"Error CDN Transmedia: {res.status_code}", res.status_code
 
         content = res.text
         base_url = m3u8_url.rsplit("/", 1)[0] + "/"
@@ -199,6 +228,7 @@ def stream_proxy(channel):
     except Exception as e:
         return f"Stream Proxy Error: {e}", 500
 
+
 @app.route("/ts_proxy")
 def ts_proxy():
     segment_url = request.args.get("url")
@@ -208,16 +238,11 @@ def ts_proxy():
         return "Invalid segment URL", 400
 
     target_url = unquote(segment_url)
-    
+
     stream_cache = load_tokens()
     cached_data = stream_cache.get(channel, {})
     cookies = cached_data.get("cookies", {})
-    
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Referer": "https://20.detik.com/",
-        "Origin": "https://20.detik.com",
-    }
+    headers = get_channel_headers(channel)
     scheme = request.headers.get("X-Forwarded-Proto", "https")
 
     if ".m3u8" in target_url:
