@@ -1,9 +1,10 @@
 import json
 import os
-import requests
 import time
-from flask import Flask, Response, jsonify, request
 from urllib.parse import unquote, urljoin
+
+import requests
+from flask import Flask, Response, jsonify, request
 
 app = Flask(__name__)
 
@@ -38,11 +39,11 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 GIST_ID = os.environ.get("GIST_ID")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 GIST_FILENAME = os.environ.get("GIST_FILENAME", "transmedia.json")
-GIST_API_URL = f"https://api.github.com/gists/{GIST_ID}"
+GIST_API_URL = f"https://api.github.com/gists/{GIST_ID}" if GIST_ID else ""
 
 _token_cache = {
     "data": {},
-    "expires_at": 0
+    "expires_at": 0,
 }
 
 
@@ -69,7 +70,7 @@ def load_tokens():
     try:
         headers = {
             "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Accept": "application/vnd.github.v3+json"
+            "Accept": "application/vnd.github.v3+json",
         }
         res = requests.get(GIST_API_URL, headers=headers, timeout=10)
         if res.status_code == 200:
@@ -98,12 +99,12 @@ def save_tokens(tokens):
     headers = {
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github.v3+json",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
     }
     payload = {
         "files": {
             GIST_FILENAME: {
-                "content": json.dumps(tokens, indent=4)
+                "content": json.dumps(tokens, indent=4),
             }
         }
     }
@@ -147,7 +148,7 @@ def update_epg():
 
     file = request.files["file"]
     file.save("epg.xml")
-    print("[✓] epg.xml was successfully received and updated on Render!")
+    print("[✓] epg.xml was successfully received and updated!")
     return jsonify({"status": "success"})
 
 
@@ -274,5 +275,6 @@ def ts_proxy():
 
 
 if __name__ == "__main__":
+    from waitress import serve
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, threaded=True)
+    serve(app, host="0.0.0.0", port=port, threads=8)
