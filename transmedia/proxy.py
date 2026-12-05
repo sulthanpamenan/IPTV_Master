@@ -1,10 +1,19 @@
 import json
 import os
+import sys
 import time
+from pathlib import Path
 from urllib.parse import unquote, urljoin
 
 import requests
+from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, request
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 
@@ -147,15 +156,16 @@ def update_epg():
         return jsonify({"error": "no file uploaded"}), 400
 
     file = request.files["file"]
-    file.save("epg.xml")
+    file.save(BASE_DIR / "epg.xml")
     print("[✓] epg.xml was successfully received and updated!")
     return jsonify({"status": "success"})
 
 
 @app.route("/epg.xml")
 def get_epg():
-    if os.path.exists("epg.xml"):
-        with open("epg.xml", "r", encoding="utf-8") as f:
+    epg_path = BASE_DIR / "epg.xml"
+    if epg_path.exists():
+        with open(epg_path, "r", encoding="utf-8") as f:
             return Response(f.read(), content_type="text/xml")
     return "EPG is not yet available", 404
 
