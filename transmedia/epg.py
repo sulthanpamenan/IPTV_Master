@@ -1,4 +1,3 @@
-import cloudscraper
 import html
 import json
 import logging
@@ -6,169 +5,227 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
-from bs4 import BeautifulSoup
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from pathlib import Path
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from utils import create_robust_session, clean_xml_text
+import cloudscraper
+from bs4 import BeautifulSoup
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from utils import (
+    build_sequential_slots,
+    clean_xml_text,
+    create_robust_session,
+    format_xmltv_date,
+    get_now_in_channel_tz,
+)
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[logging.StreamHandler()]
+    handlers=[logging.StreamHandler()],
 )
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+UTC_OFFSET = "+0700"
+OUTPUT_PATH = Path("transmedia/epg.xml")
 
 
-def get_transtv_schedule(date_str=None, session=None):
-    if not date_str:
-        date_str = datetime.now().strftime("%Y-%m-%d")
+def _parse_hhmm(time_str):
+    if not time_str:
+        return None
+    match = re.match(r"^(\d{1,2}):(\d{2})$", str(time_str).strip())
+    if not match:
+        return None
+    hour, minute = int(match.group(1)), int(match.group(2))
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return None
+    return hour, minute
+
+
+def _build_start_dt(date_str, time_str, tz_info):
+    parsed = _parse_hhmm(time_str)
+    if not parsed:
+        return None
+    try:
+        p_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    hour, minute = parsed
+    return datetime(p_date.year, p_date.month, p_date.day, hour, minute, tzinfo=tz_info)
+
+
+def _build_end_dt(date_str, time_str, start_dt, tz_info):
+    parsed = _parse_hhmm(time_str)
+    if not parsed or not start_dt:
+        return None
+    hour, minute = parsed
+    end_dt = datetime(
+        start_dt.year, start_dt.month, start_dt.day, hour, minute, tzinfo=tz_info
+    )
+    if end_dt <= start_dt:
+        end_dt += timedelta(days=1)
+    return end_dt
+
+
+def _target_dates(days_ahead=2, utc_offset=UTC_OFFSET):
+    now_local = get_now_in_channel_tz(utc_offset)
+    count = max(1, int(days_ahead))
+    return [
+        (now_local + timedelta(days=offset)).strftime("%Y-%m-%d")
+        for offset in range(count)
+    ]
+
+
+def get_transtv_multi_day_schedule(days_ahead=2, session=None):
+    target_dates = set(_target_dates(days_ahead))
+    programs = []
+    active_session = session or create_robust_session()
 
     url = "https://www.transtv.co.id/schedule"
     headers = {
         "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+        "Accept": (
+            "text/html,application/xhtml+xml,application/xml;q=0.9,"
+            "image/avif,image/webp,image/apng,*/*;q=0.8"
+        ),
         "Referer": "https://www.transtv.co.id/",
     }
-
-    programs = []
-    active_session = session if session else create_robust_session()
 
     try:
         response = active_session.get(url, headers=headers, timeout=15)
         if response.status_code != 200:
-            logging.warning(f"Failed to access the Trans TV website ({date_str}), status code: {response.status_code}")
+            logging.warning(
+                f"Failed to access Trans TV schedule ({response.status_code})"
+            )
             return programs
 
         soup = BeautifulSoup(response.text, "html.parser")
-        date_section = soup.find("section", id=date_str)
-        if not date_section:
-            logging.warning(f"The Trans TV schedule for {date_str} was not found on the page.")
-            return programs
-
-        prog_elements = date_section.find_all("div", class_="sche__programsList")
-
-        for prog in prog_elements:
-            time_elem = prog.find("h6")
-            title_elem = prog.find("a")
-
-            time_text = time_elem.get_text(strip=True) if time_elem else ""
-            raw_title = title_elem.get_text(strip=True) if title_elem else ""
-            link = title_elem.get("href") if title_elem else ""
-
-            if not re.match(r"^\d{2}:\d{2}$", time_text):
+        for date_str in sorted(target_dates):
+            date_section = soup.find("section", id=date_str)
+            if not date_section:
+                logging.warning(f"Trans TV schedule section not found for {date_str}")
                 continue
 
-            clean_title = clean_xml_text(html.unescape(raw_title)).upper()
-            if time_text and clean_title:
-                programs.append({
-                    "date": date_str,
-                    "start": time_text,
-                    "end": "",
-                    "title": clean_title,
-                    "link": link,
-                    "desc": "",
-                    "category": "General",
-                })
+            for prog in date_section.find_all("div", class_="sche__programsList"):
+                time_elem = prog.find("h6")
+                title_elem = prog.find("a")
+
+                time_text = time_elem.get_text(strip=True) if time_elem else ""
+                raw_title = title_elem.get_text(strip=True) if title_elem else ""
+                link = title_elem.get("href", "").strip() if title_elem else ""
+
+                if not _parse_hhmm(time_text):
+                    continue
+
+                clean_title = clean_xml_text(html.unescape(raw_title)).upper()
+                if clean_title:
+                    programs.append(
+                        {
+                            "date": date_str,
+                            "start": time_text,
+                            "end": "",
+                            "title": clean_title,
+                            "link": link,
+                            "desc": "",
+                            "category": "General",
+                        }
+                    )
     except Exception as e:
-        logging.error(f"Error while parsing Trans TV for {date_str}: {e}")
+        logging.error(f"Error while parsing Trans TV schedule: {e}")
 
     return programs
 
 
-def get_transtv_multi_day_schedule(days_ahead=2):
-    all_programs = []
-    session = create_robust_session()
-    today = datetime.now()
-    target_dates = [(today + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days_ahead)]
+def _extract_sevenhub_build_id(scraper, base_url="https://sevenhub.id/live"):
+    res_main = scraper.get(base_url, timeout=15)
+    if res_main.status_code != 200:
+        return None, None
 
-    def fetch_day(date_str):
-        return get_transtv_schedule(date_str, session=session)
+    soup = BeautifulSoup(res_main.text, "html.parser")
+    script_tag = soup.find("script", id="__NEXT_DATA__")
+    if script_tag and script_tag.string:
+        try:
+            next_data = json.loads(script_tag.string)
+            return next_data.get("buildId"), next_data
+        except Exception:
+            pass
 
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        results = executor.map(fetch_day, target_dates)
-        for daily_progs in results:
-            all_programs.extend(daily_progs)
-
-    return all_programs
+    match = re.search(r'"buildId"\s*:\s*"([^"]+)"', res_main.text)
+    return (match.group(1) if match else None), None
 
 
 def get_trans7_multi_day_schedule(days_ahead=2):
     all_programs = []
-    scraper = cloudscraper.create_scraper()
-    base_url = "https://sevenhub.id/live"
-    build_id = None
+    target_dates = set(_target_dates(days_ahead))
+    scraper = cloudscraper.create_scraper(
+        browser={"browser": "chrome", "platform": "windows", "mobile": False}
+    )
+    scraper.headers.update({"User-Agent": USER_AGENT, "Referer": "https://sevenhub.id/"})
 
     try:
-        logging.info("Fetching Trans 7 main page to extract buildId...")
-        res_main = scraper.get(base_url, timeout=15)
+        logging.info("Fetching Trans 7 schedule data from sevenhub.id...")
+        build_id, embedded_next_data = _extract_sevenhub_build_id(scraper)
 
-        if res_main.status_code == 200:
-            soup = BeautifulSoup(res_main.text, "html.parser")
-            script_tag = soup.find("script", id="__NEXT_DATA__")
+        schedules_data = {}
+        if build_id:
+            data_url = f"https://sevenhub.id/_next/data/{build_id}/live.json"
+            res = scraper.get(data_url, timeout=15)
+            if res.status_code == 200:
+                schedules_data = (
+                    res.json().get("pageProps", {}).get("schedules", {}) or {}
+                )
 
-            if script_tag and script_tag.string:
-                try:
-                    next_data = json.loads(script_tag.string)
-                    build_id = next_data.get("buildId")
-                except Exception:
-                    pass
+        if not schedules_data and isinstance(embedded_next_data, dict):
+            schedules_data = (
+                embedded_next_data.get("props", {})
+                .get("pageProps", {})
+                .get("schedules", {})
+                or {}
+            )
 
-            if not build_id:
-                match = re.search(r'"buildId"\s*:\s*"([^"]+)"', res_main.text)
-                if match:
-                    build_id = match.group(1)
+        day_blocks = []
+        week_schedules = schedules_data.get("weekSchedules", {}).get("data", [])
+        if isinstance(week_schedules, list):
+            for entry in week_schedules:
+                if isinstance(entry, dict):
+                    d_str = entry.get("date_schedule_tv") or entry.get("date_schedule")
+                    items = entry.get("data_schedule_tv") or entry.get("data_schedule")
+                    if d_str and isinstance(items, list):
+                        day_blocks.append((d_str, items))
 
-        if not build_id:
-            build_id = "CIO-V18echGfrT93WPcqd"
+        main_sched = schedules_data.get("data", {})
+        if isinstance(main_sched, dict):
+            d_str = main_sched.get("date_schedule") or main_sched.get("date_schedule_tv")
+            items = main_sched.get("data_schedule") or main_sched.get("data_schedule_tv")
+            if d_str and isinstance(items, list) and not any(b[0] == d_str for b in day_blocks):
+                day_blocks.append((d_str, items))
 
-        url = f"https://sevenhub.id/_next/data/{build_id}/live.json"
-        res = scraper.get(url, timeout=15)
-
-        if res.status_code == 200:
-            data = res.json()
-            schedules_data = data.get("pageProps", {}).get("schedules", {})
-            week_schedules = schedules_data.get("weekSchedules", {}).get("data", [])
-
-            if not week_schedules:
-                main_sched = schedules_data.get("data", {})
-                if main_sched:
-                    week_schedules = [main_sched]
-
-            today = datetime.now()
-            target_dates = [(today + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days_ahead)]
-
-            for day_sched in week_schedules:
-                if not isinstance(day_sched, dict):
+        for date_str, schedule_list in day_blocks:
+            if date_str not in target_dates:
+                continue
+            for item in schedule_list:
+                if not isinstance(item, dict):
                     continue
-                date_str = day_sched.get("date_schedule_tv") or day_sched.get("date_schedule")
-                if date_str in target_dates:
-                    schedule_list = day_sched.get("data_schedule_tv") or day_sched.get("data_schedule", [])
-                    if not isinstance(schedule_list, list):
-                        continue
+                raw_title = item.get("program", "")
+                start_time = str(item.get("time_start", "")).strip()
+                end_time = str(item.get("time_end", "")).strip()
 
-                    for item in schedule_list:
-                        if not isinstance(item, dict):
-                            continue
-                        raw_title = item.get("program", "")
-                        start_time = item.get("time_start", "")
-                        end_time = item.get("time_end", "")
+                if not _parse_hhmm(start_time):
+                    continue
 
-                        if not start_time:
-                            continue
-
-                        clean_title = clean_xml_text(html.unescape(raw_title)).upper()
-                        if start_time and clean_title:
-                            all_programs.append({
-                                "date": date_str,
-                                "start": start_time,
-                                "end": end_time,
-                                "title": clean_title,
-                                "desc": "",
-                                "category": "General",
-                            })
+                clean_title = clean_xml_text(html.unescape(raw_title)).upper()
+                if clean_title:
+                    all_programs.append(
+                        {
+                            "date": date_str,
+                            "start": start_time,
+                            "end": end_time if _parse_hhmm(end_time) else "",
+                            "title": clean_title,
+                            "desc": "",
+                            "category": "General",
+                        }
+                    )
     except Exception as e:
         logging.error(f"Error in Trans 7 Multi-Day EPG: {e}")
 
@@ -177,7 +234,8 @@ def get_trans7_multi_day_schedule(days_ahead=2):
 
 def get_20detik_channel_schedule(page_url, days_ahead=2, session=None):
     all_programs = []
-    active_session = session if session else create_robust_session()
+    dates = _target_dates(days_ahead)
+    active_session = session or create_robust_session()
     headers = {
         "User-Agent": USER_AGENT,
         "Referer": "https://20.detik.com/",
@@ -190,17 +248,12 @@ def get_20detik_channel_schedule(page_url, days_ahead=2, session=None):
             return all_programs
 
         soup = BeautifulSoup(res.text, "html.parser")
-        today = datetime.now()
-
-        for day_idx in range(1, days_ahead + 1):
+        for day_idx, date_str in enumerate(dates, start=1):
             tab_div = soup.find("div", id=f"j{day_idx}-ttv")
             if not tab_div:
                 continue
 
-            date_str = (today + timedelta(days=day_idx - 1)).strftime("%Y-%m-%d")
-            items = tab_div.find_all("div", class_="jadwal-tv-timeline__item")
-
-            for item in items:
+            for item in tab_div.find_all("div", class_="jadwal-tv-timeline__item"):
                 cols = item.find_all("div", recursive=False)
                 if len(cols) < 2:
                     continue
@@ -213,34 +266,64 @@ def get_20detik_channel_schedule(page_url, days_ahead=2, session=None):
 
                 start_time = ""
                 end_time = ""
-                match = re.search(r"(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})", time_range)
+                match = re.search(r"(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})", time_range)
                 if match:
                     start_time, end_time = match.group(1), match.group(2)
                 else:
-                    m_start = re.search(r"(\d{2}:\d{2})", time_range)
+                    m_start = re.search(r"(\d{1,2}:\d{2})", time_range)
                     if m_start:
                         start_time = m_start.group(1)
 
-                if start_time and raw_title:
-                    all_programs.append({
-                        "date": date_str,
-                        "start": start_time,
-                        "end": end_time,
-                        "title": raw_title.upper(),
-                        "desc": "",
-                        "category": "News & Business",
-                    })
+                if _parse_hhmm(start_time):
+                    all_programs.append(
+                        {
+                            "date": date_str,
+                            "start": start_time,
+                            "end": end_time if _parse_hhmm(end_time) else "",
+                            "title": raw_title.upper(),
+                            "desc": "",
+                            "category": "News & Opinion",
+                        }
+                    )
     except Exception as e:
         logging.error(f"Error parsing 20Detik schedule from {page_url}: {e}")
 
     return all_programs
 
 
-def format_xmltv_date(dt):
-    return dt.strftime("%Y%m%d%H%M%S +0700")
+def _programs_to_slots(progs, tz_info):
+    grouped_by_date = {}
+    for p in progs:
+        d_str = p.get("date")
+        if not d_str:
+            continue
+        grouped_by_date.setdefault(d_str, []).append(p)
+
+    all_slots = []
+    for d_str in sorted(grouped_by_date.keys()):
+        day_progs = grouped_by_date[d_str]
+
+        def get_start(item):
+            return _build_start_dt(d_str, item.get("start"), tz_info)
+
+        def get_explicit_end(item, adj_start):
+            end_str = item.get("end")
+            if not end_str:
+                return None
+            return _build_end_dt(d_str, end_str, adj_start, tz_info)
+
+        day_slots = build_sequential_slots(
+            day_progs,
+            get_start_dt=get_start,
+            get_explicit_end_dt=get_explicit_end,
+            default_duration=timedelta(hours=1),
+        )
+        all_slots.extend(day_slots)
+
+    return all_slots
 
 
-def build_xmltv(schedules_by_channel):
+def build_xmltv(schedules_by_channel, output_path=OUTPUT_PATH):
     tv = ET.Element("tv", {"generator-info-name": "Transmedia EPG Generator"})
     channels_data = [
         {"id": "transtv", "name": "Trans TV"},
@@ -253,54 +336,56 @@ def build_xmltv(schedules_by_channel):
         channel_elem = ET.SubElement(tv, "channel", {"id": ch["id"]})
         ET.SubElement(channel_elem, "display-name").text = ch["name"]
 
-    for ch_id, progs in schedules_by_channel.items():
-        for i, p in enumerate(progs):
-            prog_date_str = p.get("date", datetime.now().strftime("%Y-%m-%d"))
-            try:
-                p_date = datetime.strptime(prog_date_str, "%Y-%m-%d").date()
-                sh, sm = map(int, p["start"].split(":"))
-                start_dt = datetime(p_date.year, p_date.month, p_date.day, sh, sm)
+    tz_info = get_now_in_channel_tz(UTC_OFFSET).tzinfo
+    total_programmes = 0
 
-                if p.get("end") and re.match(r"^\d{2}:\d{2}$", p["end"]):
-                    eh, em = map(int, p["end"].split(":"))
-                    end_dt = datetime(p_date.year, p_date.month, p_date.day, eh, em)
-                    if end_dt <= start_dt:
-                        end_dt += timedelta(days=1)
-                else:
-                    if i < len(progs) - 1 and progs[i + 1].get("date") == prog_date_str:
-                        nh, nm = map(int, progs[i + 1]["start"].split(":"))
-                        end_dt = datetime(p_date.year, p_date.month, p_date.day, nh, nm)
-                        if end_dt <= start_dt:
-                            end_dt += timedelta(days=1)
-                    else:
-                        end_dt = start_dt + timedelta(hours=1, minutes=30)
+    for ch in channels_data:
+        ch_id = ch["id"]
+        progs = schedules_by_channel.get(ch_id, [])
+        slots = _programs_to_slots(progs, tz_info)
+        total_programmes += len(slots)
+        logging.info(f"Channel '{ch_id}': {len(slots)} programme slots generated")
 
-                prog_elem = ET.SubElement(tv, "programme", {
-                    "start": format_xmltv_date(start_dt),
-                    "stop": format_xmltv_date(end_dt),
+        for start_dt, stop_dt, p in slots:
+            prog_elem = ET.SubElement(
+                tv,
+                "programme",
+                {
+                    "start": format_xmltv_date(start_dt, UTC_OFFSET),
+                    "stop": format_xmltv_date(stop_dt, UTC_OFFSET),
                     "channel": ch_id,
-                })
-                ET.SubElement(prog_elem, "title", {"lang": "id"}).text = p["title"]
-                ET.SubElement(prog_elem, "desc", {"lang": "id"}).text = p.get("desc", "")
-                ET.SubElement(prog_elem, "category", {"lang": "id"}).text = p.get("category", "General")
-            except Exception:
-                continue
+                },
+            )
+            ET.SubElement(prog_elem, "title", {"lang": "id"}).text = p["title"]
+            if p.get("desc"):
+                ET.SubElement(prog_elem, "desc", {"lang": "id"}).text = p["desc"]
+            ET.SubElement(prog_elem, "category", {"lang": "id"}).text = p.get(
+                "category", "General"
+            )
+
+    out_file = Path(output_path)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
 
     tree = ET.ElementTree(tv)
     try:
         ET.indent(tree, space="  ")
     except AttributeError:
         pass
-    tree.write("transmedia/epg.xml", encoding="utf-8", xml_declaration=True)
-    logging.info("transmedia/epg.xml successfully created!")
+
+    tree.write(out_file, encoding="utf-8", xml_declaration=True)
+    logging.info(f"{out_file} successfully created ({total_programmes} programmes total).")
 
 
 if __name__ == "__main__":
-    session = create_robust_session()
+    shared_session = create_robust_session()
     schedules = {
-        "transtv": get_transtv_multi_day_schedule(days_ahead=2),
+        "transtv": get_transtv_multi_day_schedule(days_ahead=2, session=shared_session),
         "trans7": get_trans7_multi_day_schedule(days_ahead=2),
-        "cnntv": get_20detik_channel_schedule("https://20.detik.com/live/cnn-tv", days_ahead=2, session=session),
-        "cnbctv": get_20detik_channel_schedule("https://20.detik.com/live/cnbc-tv", days_ahead=2, session=session),
+        "cnntv": get_20detik_channel_schedule(
+            "https://20.detik.com/live/cnn-tv", days_ahead=2, session=shared_session
+        ),
+        "cnbctv": get_20detik_channel_schedule(
+            "https://20.detik.com/live/cnbc-tv", days_ahead=2, session=shared_session
+        ),
     }
-    build_xmltv(schedules)
+    build_xmltv(schedules, OUTPUT_PATH)
