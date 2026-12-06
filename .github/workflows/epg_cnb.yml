@@ -1,4 +1,4 @@
-name: CNBC EPG k
+name: CNBC EPG
 
 on:
   repository_dispatch:
