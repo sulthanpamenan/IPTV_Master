@@ -2,14 +2,19 @@ import html
 import json
 import logging
 import os
+import random
 import re
 import sys
+import tempfile
+import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import cloudscraper
 from bs4 import BeautifulSoup
+from requests.exceptions import RequestException
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from utils import (
@@ -29,6 +34,9 @@ logging.basicConfig(
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
 UTC_OFFSET = "+0700"
 OUTPUT_PATH = Path("transmedia/epg.xml")
+DEFAULT_TIMEOUT = 15
+DEFAULT_MAX_RETRIES = 3
+RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
 
 
 def _parse_hhmm(time_str):
@@ -52,7 +60,9 @@ def _build_start_dt(date_str, time_str, tz_info):
     except ValueError:
         return None
     hour, minute = parsed
-    return datetime(p_date.year, p_date.month, p_date.day, hour, minute, tzinfo=tz_info)
+    return datetime(
+        p_date.year, p_date.month, p_date.day, hour, minute, tzinfo=tz_info
+    )
 
 
 def _build_end_dt(date_str, time_str, start_dt, tz_info):
@@ -77,6 +87,69 @@ def _target_dates(days_ahead=2, utc_offset=UTC_OFFSET):
     ]
 
 
+def _is_challenge_page(text):
+    if not text:
+        return True
+    sample = text[:2000].lower()
+    markers = (
+        "just a moment...",
+        "cf-browser-verification",
+        "enable javascript and cookies to continue",
+        "attention required! | cloudflare",
+    )
+    return any(m in sample for m in markers)
+
+
+def _fetch_with_retry(
+    fetcher,
+    url,
+    *,
+    headers=None,
+    timeout=DEFAULT_TIMEOUT,
+    max_retries=DEFAULT_MAX_RETRIES,
+    backoff_base=1.5,
+    reject_challenge=False,
+):
+    last_exc = None
+    attempts = max(1, int(max_retries))
+
+    for attempt in range(1, attempts + 1):
+        try:
+            kwargs = {"timeout": timeout}
+            if headers is not None:
+                kwargs["headers"] = headers
+
+            res = fetcher.get(url, **kwargs)
+            status = getattr(res, "status_code", None)
+
+            if status == 200:
+                body = getattr(res, "text", "") or ""
+                if reject_challenge and _is_challenge_page(body):
+                    raise RuntimeError(f"Challenge/blocked response received from {url}")
+                return res
+
+            if status in RETRYABLE_STATUS_CODES:
+                raise RuntimeError(f"Retryable HTTP {status} for {url}")
+
+            logging.warning(f"Non-retryable HTTP {status} for {url}")
+            return res
+
+        except (RequestException, RuntimeError, OSError) as exc:
+            last_exc = exc
+            if attempt >= attempts:
+                break
+            sleep_for = (backoff_base ** (attempt - 1)) + random.uniform(0.2, 0.8)
+            logging.warning(
+                f"Attempt {attempt}/{attempts} failed for {url}: {exc}. "
+                f"Retrying in {sleep_for:.1f}s..."
+            )
+            time.sleep(sleep_for)
+
+    if last_exc:
+        logging.error(f"All {attempts} attempts failed for {url}: {last_exc}")
+    return None
+
+
 def get_transtv_multi_day_schedule(days_ahead=2, session=None):
     target_dates = set(_target_dates(days_ahead))
     programs = []
@@ -93,11 +166,15 @@ def get_transtv_multi_day_schedule(days_ahead=2, session=None):
     }
 
     try:
-        response = active_session.get(url, headers=headers, timeout=15)
-        if response.status_code != 200:
-            logging.warning(
-                f"Failed to access Trans TV schedule ({response.status_code})"
-            )
+        response = _fetch_with_retry(
+            active_session,
+            url,
+            headers=headers,
+            timeout=DEFAULT_TIMEOUT,
+            max_retries=DEFAULT_MAX_RETRIES,
+        )
+        if not response or response.status_code != 200:
+            logging.warning("Failed to access Trans TV schedule after retries")
             return programs
 
         soup = BeautifulSoup(response.text, "html.parser")
@@ -138,8 +215,14 @@ def get_transtv_multi_day_schedule(days_ahead=2, session=None):
 
 
 def _extract_sevenhub_build_id(scraper, base_url="https://sevenhub.id/live"):
-    res_main = scraper.get(base_url, timeout=15)
-    if res_main.status_code != 200:
+    res_main = _fetch_with_retry(
+        scraper,
+        base_url,
+        timeout=DEFAULT_TIMEOUT,
+        max_retries=DEFAULT_MAX_RETRIES,
+        reject_challenge=True,
+    )
+    if not res_main or res_main.status_code != 200:
         return None, None
 
     soup = BeautifulSoup(res_main.text, "html.parser")
@@ -153,6 +236,34 @@ def _extract_sevenhub_build_id(scraper, base_url="https://sevenhub.id/live"):
 
     match = re.search(r'"buildId"\s*:\s*"([^"]+)"', res_main.text)
     return (match.group(1) if match else None), None
+
+
+def _extract_sevenhub_day_blocks(schedules_data):
+    day_blocks = []
+    if not isinstance(schedules_data, dict):
+        return day_blocks
+
+    week_schedules = schedules_data.get("weekSchedules", {}).get("data", [])
+    if isinstance(week_schedules, list):
+        for entry in week_schedules:
+            if isinstance(entry, dict):
+                d_str = entry.get("date_schedule_tv") or entry.get("date_schedule")
+                items = entry.get("data_schedule_tv") or entry.get("data_schedule")
+                if d_str and isinstance(items, list):
+                    day_blocks.append((str(d_str).strip(), items))
+
+    main_sched = schedules_data.get("data", {})
+    if isinstance(main_sched, dict):
+        d_str = main_sched.get("date_schedule") or main_sched.get("date_schedule_tv")
+        items = main_sched.get("data_schedule") or main_sched.get("data_schedule_tv")
+        if (
+            d_str
+            and isinstance(items, list)
+            and not any(b[0] == str(d_str).strip() for b in day_blocks)
+        ):
+            day_blocks.append((str(d_str).strip(), items))
+
+    return day_blocks
 
 
 def get_trans7_multi_day_schedule(days_ahead=2):
@@ -170,11 +281,20 @@ def get_trans7_multi_day_schedule(days_ahead=2):
         schedules_data = {}
         if build_id:
             data_url = f"https://sevenhub.id/_next/data/{build_id}/live.json"
-            res = scraper.get(data_url, timeout=15)
-            if res.status_code == 200:
-                schedules_data = (
-                    res.json().get("pageProps", {}).get("schedules", {}) or {}
-                )
+            res = _fetch_with_retry(
+                scraper,
+                data_url,
+                timeout=DEFAULT_TIMEOUT,
+                max_retries=DEFAULT_MAX_RETRIES,
+                reject_challenge=True,
+            )
+            if res and res.status_code == 200:
+                try:
+                    schedules_data = (
+                        res.json().get("pageProps", {}).get("schedules", {}) or {}
+                    )
+                except ValueError as exc:
+                    logging.warning(f"Invalid JSON from sevenhub live.json: {exc}")
 
         if not schedules_data and isinstance(embedded_next_data, dict):
             schedules_data = (
@@ -184,24 +304,7 @@ def get_trans7_multi_day_schedule(days_ahead=2):
                 or {}
             )
 
-        day_blocks = []
-        week_schedules = schedules_data.get("weekSchedules", {}).get("data", [])
-        if isinstance(week_schedules, list):
-            for entry in week_schedules:
-                if isinstance(entry, dict):
-                    d_str = entry.get("date_schedule_tv") or entry.get("date_schedule")
-                    items = entry.get("data_schedule_tv") or entry.get("data_schedule")
-                    if d_str and isinstance(items, list):
-                        day_blocks.append((d_str, items))
-
-        main_sched = schedules_data.get("data", {})
-        if isinstance(main_sched, dict):
-            d_str = main_sched.get("date_schedule") or main_sched.get("date_schedule_tv")
-            items = main_sched.get("data_schedule") or main_sched.get("data_schedule_tv")
-            if d_str and isinstance(items, list) and not any(b[0] == d_str for b in day_blocks):
-                day_blocks.append((d_str, items))
-
-        for date_str, schedule_list in day_blocks:
+        for date_str, schedule_list in _extract_sevenhub_day_blocks(schedules_data):
             if date_str not in target_dates:
                 continue
             for item in schedule_list:
@@ -242,9 +345,15 @@ def get_20detik_channel_schedule(page_url, days_ahead=2, session=None):
     }
 
     try:
-        res = active_session.get(page_url, headers=headers, timeout=15)
-        if res.status_code != 200:
-            logging.warning(f"Failed to fetch {page_url}, status code: {res.status_code}")
+        res = _fetch_with_retry(
+            active_session,
+            page_url,
+            headers=headers,
+            timeout=DEFAULT_TIMEOUT,
+            max_retries=DEFAULT_MAX_RETRIES,
+        )
+        if not res or res.status_code != 200:
+            logging.warning(f"Failed to fetch {page_url} after retries")
             return all_programs
 
         soup = BeautifulSoup(res.text, "html.parser")
@@ -289,6 +398,47 @@ def get_20detik_channel_schedule(page_url, days_ahead=2, session=None):
         logging.error(f"Error parsing 20Detik schedule from {page_url}: {e}")
 
     return all_programs
+
+
+def fetch_all_schedules(days_ahead=2, session=None, max_workers=4):
+    shared_session = session or create_robust_session()
+    tasks = {
+        "transtv": lambda: get_transtv_multi_day_schedule(
+            days_ahead=days_ahead, session=shared_session
+        ),
+        "trans7": lambda: get_trans7_multi_day_schedule(days_ahead=days_ahead),
+        "cnntv": lambda: get_20detik_channel_schedule(
+            "https://20.detik.com/live/cnn-tv",
+            days_ahead=days_ahead,
+            session=shared_session,
+        ),
+        "cnbctv": lambda: get_20detik_channel_schedule(
+            "https://20.detik.com/live/cnbc-tv",
+            days_ahead=days_ahead,
+            session=shared_session,
+        ),
+    }
+
+    results = {ch_id: [] for ch_id in tasks}
+    workers = max(1, min(int(max_workers), len(tasks)))
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        future_to_ch = {
+            executor.submit(fn): ch_id for ch_id, fn in tasks.items()
+        }
+        for future in as_completed(future_to_ch):
+            ch_id = future_to_ch[future]
+            try:
+                progs = future.result()
+                results[ch_id] = progs if isinstance(progs, list) else []
+                logging.info(
+                    f"Fetched {len(results[ch_id])} raw entries for '{ch_id}'"
+                )
+            except Exception as exc:
+                logging.error(f"Worker failed for '{ch_id}': {exc}")
+                results[ch_id] = []
+
+    return results
 
 
 def _programs_to_slots(progs, tz_info):
@@ -366,26 +516,44 @@ def build_xmltv(schedules_by_channel, output_path=OUTPUT_PATH):
     out_file = Path(output_path)
     out_file.parent.mkdir(parents=True, exist_ok=True)
 
+    if total_programmes == 0:
+        logging.warning(
+            f"Generated 0 programmes total; keeping existing {out_file} if present."
+        )
+        return
+
     tree = ET.ElementTree(tv)
     try:
         ET.indent(tree, space="  ")
     except AttributeError:
         pass
 
-    tree.write(out_file, encoding="utf-8", xml_declaration=True)
-    logging.info(f"{out_file} successfully created ({total_programmes} programmes total).")
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="wb",
+            dir=str(out_file.parent),
+            prefix=f".{out_file.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp_file:
+            tmp_path = Path(tmp_file.name)
+            tree.write(tmp_file, encoding="utf-8", xml_declaration=True)
+
+        os.replace(tmp_path, out_file)
+        logging.info(
+            f"{out_file} successfully created ({total_programmes} programmes total)."
+        )
+    except Exception as exc:
+        logging.error(f"Failed writing XMLTV to {out_file}: {exc}")
+        if tmp_path and tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+        raise
 
 
 if __name__ == "__main__":
-    shared_session = create_robust_session()
-    schedules = {
-        "transtv": get_transtv_multi_day_schedule(days_ahead=2, session=shared_session),
-        "trans7": get_trans7_multi_day_schedule(days_ahead=2),
-        "cnntv": get_20detik_channel_schedule(
-            "https://20.detik.com/live/cnn-tv", days_ahead=2, session=shared_session
-        ),
-        "cnbctv": get_20detik_channel_schedule(
-            "https://20.detik.com/live/cnbc-tv", days_ahead=2, session=shared_session
-        ),
-    }
+    schedules = fetch_all_schedules(days_ahead=2, max_workers=4)
     build_xmltv(schedules, OUTPUT_PATH)
