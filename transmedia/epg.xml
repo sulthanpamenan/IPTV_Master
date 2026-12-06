@@ -307,26 +307,6 @@
     <desc lang="id" />
     <category lang="id">General</category>
   </programme>
-  <programme start="20261206110000 +0700" stop="20261206124500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWS HOUR</title>
-    <desc lang="id" />
-    <category lang="id">News &amp; Business</category>
-  </programme>
-  <programme start="20261206124500 +0700" stop="20261206134500 +0700" channel="cnntv">
-    <title lang="id">TALK IS FUN</title>
-    <desc lang="id" />
-    <category lang="id">News &amp; Business</category>
-  </programme>
-  <programme start="20261206134500 +0700" stop="20261206141500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA SPORTS</title>
-    <desc lang="id" />
-    <category lang="id">News &amp; Business</category>
-  </programme>
-  <programme start="20261206141500 +0700" stop="20261206150000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <desc lang="id" />
-    <category lang="id">News &amp; Business</category>
-  </programme>
   <programme start="20261206150000 +0700" stop="20261206160000 +0700" channel="cnntv">
     <title lang="id">LACAK KRIMINAL</title>
     <desc lang="id" />
