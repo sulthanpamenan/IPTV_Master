@@ -39,7 +39,7 @@ jobs:
           git pull --rebase origin main --autostash
           git add "transmedia/epg#2.xml"
           git diff --quiet && git diff --staged --quiet || (
-            git commit -m "Auto-update transmedia/epg#2.xml [skip ci]"
+            git commit -m "Auto-update transmedia/epg_cnbc.xml [skip ci]"
             for i in {1..5}; do
               git pull --rebase origin main --autostash && git push origin main && break
               echo "Push rejected, retrying in 3 seconds ($i/5)..."
