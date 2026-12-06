@@ -1,0 +1,48 @@
+name: CNBC EPG
+
+on:
+  repository_dispatch:
+    types: [run-epg-cnbc]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Generate transmedia/epg_cnbc.xml
+        run: python transmedia/epg_cnbc.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main --autostash
+          git add "transmedia/epg#2.xml"
+          git diff --quiet && git diff --staged --quiet || (
+            git commit -m "Auto-update transmedia/epg#2.xml [skip ci]"
+            for i in {1..5}; do
+              git pull --rebase origin main --autostash && git push origin main && break
+              echo "Push rejected, retrying in 3 seconds ($i/5)..."
+              sleep 3
+            done
+          )
