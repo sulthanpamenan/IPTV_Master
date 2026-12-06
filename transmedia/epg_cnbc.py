@@ -10,10 +10,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-BASE_DIR = Path(__file__).resolve().parent
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
-
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from utils import (
     build_sequential_slots,
     clean_text_str,
