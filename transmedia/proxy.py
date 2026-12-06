@@ -20,24 +20,28 @@ app = Flask(__name__)
 CHANNELS = {
     "trans7": {
         "name": "Trans 7",
+        "group": "General",
         "logo": "https://www.trans7.co.id/assets/front/images/logo/logo-trans7.png",
         "referer": "https://20.detik.com/",
         "origin": "https://20.detik.com",
     },
     "transtv": {
         "name": "Trans TV",
+        "group": "General",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/Trans_TV.png",
         "referer": "https://20.detik.com/",
         "origin": "https://20.detik.com",
     },
     "cnntv": {
         "name": "CNN Indonesia",
+        "group": "News + Opinion",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNN_Indonesia.png",
         "referer": "https://www.cnnindonesia.com/",
         "origin": "https://www.cnnindonesia.com",
     },
     "cnbctv": {
         "name": "CNBC Indonesia",
+        "group": "News + Opinion",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNBC_Indonesia.png",
         "referer": "https://www.cnbcindonesia.com/",
         "origin": "https://www.cnbcindonesia.com",
@@ -192,7 +196,8 @@ def get_master_playlist():
     )
 
     for key, info in CHANNELS.items():
-        m3u_text += f'#EXTINF:-1 tvg-id="{key}" tvg-name="{info["name"]}" tvg-logo="{info["logo"]}" group-title="General", {info["name"]}\n'
+        group_title = info.get("group", "General")
+        m3u_text += f'#EXTINF:-1 tvg-id="{key}" tvg-name="{info["name"]}" tvg-logo="{info["logo"]}" group-title="{group_title}", {info["name"]}\n'
         m3u_text += f"{scheme}://{host_url}/live/{key}\n"
 
     return Response(m3u_text, content_type="audio/x-mpegurl")
