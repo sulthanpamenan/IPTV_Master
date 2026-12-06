@@ -31,7 +31,7 @@ CNBC_TARGET = {
     "utc_offset": "+0700",
 }
 
-OUTPUT_PATH = Path("transmedia/epg.xml")
+OUTPUT_PATH = Path("transmedia/epg_cnbc.xml")
 
 CNBC_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
