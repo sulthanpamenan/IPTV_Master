@@ -20,6 +20,8 @@ app = Flask(__name__)
 CHANNELS = {
     "trans7": {
         "name": "Trans 7",
+        "tvg_id": "Tivie_trans7.id",
+        "tvg_name": "Trans 7",
         "group": "General",
         "logo": "https://www.trans7.co.id/assets/front/images/logo/logo-trans7.png",
         "referer": "https://20.detik.com/",
@@ -27,6 +29,8 @@ CHANNELS = {
     },
     "transtv": {
         "name": "Trans TV",
+        "tvg_id": "Tivie_transtv.id",
+        "tvg_name": "Trans TV",
         "group": "General",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/General/Trans_TV.png",
         "referer": "https://20.detik.com/",
@@ -34,6 +38,8 @@ CHANNELS = {
     },
     "cnntv": {
         "name": "CNN Indonesia",
+        "tvg_id": "Tivie_cnnindonesia.id",
+        "tvg_name": "CNN Indonesia",
         "group": "News + Opinion",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNN_Indonesia.png",
         "referer": "https://www.cnnindonesia.com/",
@@ -41,6 +47,8 @@ CHANNELS = {
     },
     "cnbctv": {
         "name": "CNBC Indonesia",
+        "tvg_id": "CNBCIndonesia.id",
+        "tvg_name": "CNBC Indonesia",
         "group": "News + Opinion",
         "logo": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/Logos/News_%2B_Opinion/CNBC_Indonesia.png",
         "referer": "https://www.cnbcindonesia.com/",
@@ -178,7 +186,10 @@ def get_epg():
 def get_master_playlist():
     scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
     host_url = request.host
-    epg_url = "https://sulthanpamenan.github.io/IPTV_Master/transmedia/epg.xml"
+    epg_url = (
+        "https://sulthanpamenan.github.io/IPTV_Master/epg.xml,"
+        "https://sulthanpamenan.github.io/IPTV_Master/transmedia/epg_cnbc.xml"
+    )
 
     m3u_text = (
         "<!--more-->\n"
@@ -197,7 +208,9 @@ def get_master_playlist():
 
     for key, info in CHANNELS.items():
         group_title = info.get("group", "General")
-        m3u_text += f'#EXTINF:-1 tvg-id="{key}" tvg-name="{info["name"]}" tvg-logo="{info["logo"]}" group-title="{group_title}", {info["name"]}\n'
+        tvg_id = info.get("tvg_id", key)
+        tvg_name = info.get("tvg_name", info["name"])
+        m3u_text += f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{info["logo"]}" group-title="{group_title}", {info["name"]}\n'
         m3u_text += f"{scheme}://{host_url}/live/{key}\n"
 
     return Response(m3u_text, content_type="audio/x-mpegurl")
