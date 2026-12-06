@@ -37,7 +37,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main --autostash
-          git add "transmedia/epg#2.xml"
+          git add "transmedia/epg_cnbc.xml"
           git diff --quiet && git diff --staged --quiet || (
             git commit -m "Auto-update transmedia/epg_cnbc.xml [skip ci]"
             for i in {1..5}; do
