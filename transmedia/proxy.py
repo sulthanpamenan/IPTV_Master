@@ -216,6 +216,21 @@ def get_master_playlist():
     return Response(m3u_text, content_type="audio/x-mpegurl")
 
 
+def rewrite_m3u8_playlist(content, playlist_url, channel, scheme, host):
+    base_url = playlist_url.rsplit("/", 1)[0] + "/"
+    new_lines = []
+    for line in content.splitlines():
+        if line.startswith("#") or not line.strip():
+            new_lines.append(line)
+        else:
+            full_url = line if line.startswith("http") else urljoin(base_url, line)
+            encoded_url = quote(full_url, safe="")
+            new_lines.append(
+                f"{scheme}://{host}/ts_proxy?channel={channel}&url={encoded_url}"
+            )
+    return "\n".join(new_lines)
+
+
 @app.route("/live/<channel>")
 def stream_proxy(channel):
     if channel not in CHANNELS:
@@ -234,26 +249,18 @@ def stream_proxy(channel):
     try:
         res = requests.get(m3u8_url, headers=headers, cookies=cookies, timeout=10)
         if res.status_code in [401, 403]:
-            return "Token flow is freezing or blocking the CDN. Waiting for the next automatic update...", 503
+            return (
+                "Token flow is freezing or blocking the CDN. Waiting for the next automatic update...", 503,
+            )
 
         if res.status_code != 200:
             return f"Error CDN Transmedia: {res.status_code}", res.status_code
 
-        content = res.text
-        base_url = m3u8_url.rsplit("/", 1)[0] + "/"
         scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
-
-        lines = content.splitlines()
-        new_lines = []
-        for line in lines:
-            if line.startswith("#") or not line.strip():
-                new_lines.append(line)
-            else:
-                full_url = line if line.startswith("http") else urljoin(base_url, line)
-                encoded_url = quote(full_url, safe="")
-                new_lines.append(f"{scheme}://{request.host}/ts_proxy?channel={channel}&url={encoded_url}")
-
-        return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
+        rewritten = rewrite_m3u8_playlist(
+            res.text, m3u8_url, channel, scheme, request.host
+        )
+        return Response(rewritten, content_type="application/vnd.apple.mpegurl")
     except Exception as e:
         return f"Stream Proxy Error: {e}", 500
 
@@ -280,24 +287,23 @@ def ts_proxy():
             if res.status_code != 200:
                 return f"Error CDN: {res.status_code}", res.status_code
 
-            base_url = target_url.rsplit("/", 1)[0] + "/"
-            lines = res.text.splitlines()
-            new_lines = []
-            for line in lines:
-                if line.startswith("#") or not line.strip():
-                    new_lines.append(line)
-                else:
-                    full_url = line if line.startswith("http") else urljoin(base_url, line)
-                    encoded_url = quote(full_url, safe="")
-                    new_lines.append(f"{scheme}://{request.host}/ts_proxy?channel={channel}&url={encoded_url}")
-
-            return Response("\n".join(new_lines), content_type="application/vnd.apple.mpegurl")
+            rewritten = rewrite_m3u8_playlist(
+                res.text, target_url, channel, scheme, request.host
+            )
+            return Response(rewritten, content_type="application/vnd.apple.mpegurl")
         except Exception as e:
             return f"Manifest Error: {e}", 500
 
     try:
-        res = requests.get(target_url, headers=headers, cookies=cookies, stream=True, timeout=15)
-        return Response(res.iter_content(chunk_size=32768), content_type="video/MP2T")
+        res = requests.get(
+            target_url, headers=headers, cookies=cookies, stream=True, timeout=15
+        )
+        if res.status_code != 200:
+            return f"Error CDN Segment: {res.status_code}", res.status_code
+        content_type = res.headers.get("Content-Type") or "video/MP2T"
+        return Response(
+            res.iter_content(chunk_size=32768), content_type=content_type
+        )
     except Exception as e:
         return f"Segment Error: {e}", 500
 
