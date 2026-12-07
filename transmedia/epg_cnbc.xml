@@ -4,22 +4,22 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.1" />
   </channel>
-  <programme start="20261207100000 +0700" stop="20261207120000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BRI Wealth Dialogues 2026 ()</title>
+  <programme start="20261207164500 +0700" stop="20261207183000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Road To CNBC Indonesia Awards 2026 ()</title>
   </programme>
-  <programme start="20261207120000 +0700" stop="20261207133000 +0700" channel="CNBCIndonesia.id">
+  <programme start="20261207183000 +0700" stop="20261207190000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Cuap Cuap Cuan</title>
+  </programme>
+  <programme start="20261207190000 +0700" stop="20261207210000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Squawk Box</title>
+  </programme>
+  <programme start="20261207210000 +0700" stop="20261208013000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">BRI Wealth Dialogues 2026 (Rerun)</title>
+  </programme>
+  <programme start="20261208013000 +0700" stop="20261208020000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">BIG Stories Of The Week</title>
   </programme>
-  <programme start="20261207133000 +0700" stop="20261207143000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BRI Wealth Dialogues 2026 ()</title>
-  </programme>
-  <programme start="20261207143000 +0700" stop="20261207150000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BIG Stories Of The Week</title>
-  </programme>
-  <programme start="20261207150000 +0700" stop="20261207160000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BRI Wealth Dialogues 2026 ()</title>
-  </programme>
-  <programme start="20261207160000 +0700" stop="20261207164500 +0700" channel="CNBCIndonesia.id">
+  <programme start="20261208020000 +0700" stop="20261208030000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">BIG Stories Of The Week</title>
   </programme>
 </tv>
