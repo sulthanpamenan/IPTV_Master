@@ -295,15 +295,23 @@ def ts_proxy():
             return f"Manifest Error: {e}", 500
 
     try:
-        res = requests.get(
-            target_url, headers=headers, cookies=cookies, stream=True, timeout=15
-        )
+        res = requests.get(target_url, headers=headers, cookies=cookies, stream=True, timeout=15)
         if res.status_code != 200:
-            return f"Error CDN Segment: {res.status_code}", res.status_code
+            status = res.status_code
+            res.close()
+            return f"Error CDN Segment: {status}", status
+
         content_type = res.headers.get("Content-Type") or "video/MP2T"
-        return Response(
-            res.iter_content(chunk_size=32768), content_type=content_type
-        )
+
+        def generate():
+            try:
+                for chunk in res.iter_content(chunk_size=32768):
+                    if chunk:
+                        yield chunk
+            finally:
+                res.close()
+
+        return Response(generate(), content_type=content_type)
     except Exception as e:
         return f"Segment Error: {e}", 500
 
