@@ -47,6 +47,7 @@ CHUNK_SIZE = int(os.environ.get("STREAM_CHUNK_SIZE", "65536"))
 CACHE_FILE = BASE_DIR / ".cache_malaysia_tv.json"
 
 _lock = threading.Lock()
+_refresh_lock = threading.Lock()
 _refresh_inflight = False
 _cache_data: dict = {}
 _last_fetch_ts: float = 0.0
@@ -57,11 +58,11 @@ DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 def _build_session() -> requests.Session:
     session = requests.Session()
     retry = Retry(
-        total=2,
-        connect=2,
-        read=2,
-        backoff_factor=0.2,
-        status_forcelist=(429, 500, 502, 503, 504),
+        total=1,
+        connect=1,
+        read=1,
+        backoff_factor=0.15,
+        status_forcelist=(429, 502, 503, 504),
         allowed_methods=("GET", "HEAD"),
         raise_on_status=False,
     )
@@ -151,18 +152,22 @@ def get_tokens(force_refresh: bool = False) -> dict:
         if has_data and not force_refresh:
             return dict(_cache_data)
 
-    try:
-        fresh = _fetch_remote_tokens()
+    with _refresh_lock:
         with _lock:
-            _cache_data = fresh
-            _last_fetch_ts = time.time()
-        return dict(fresh)
-    except Exception as exc:
-        print(f"[CACHE] Synchronous fetch failed: {exc}")
-        with _lock:
-            if _cache_data:
+            if not force_refresh and _cache_data and (time.time() - _last_fetch_ts) < CACHE_TTL_SEC:
                 return dict(_cache_data)
-        return {}
+        try:
+            fresh = _fetch_remote_tokens()
+            with _lock:
+                _cache_data = fresh
+                _last_fetch_ts = time.time()
+            return dict(fresh)
+        except Exception as exc:
+            print(f"[CACHE] Synchronous fetch failed: {exc}")
+            with _lock:
+                if _cache_data:
+                    return dict(_cache_data)
+            return {}
 
 
 def _channel_headers(entry: dict) -> dict:
