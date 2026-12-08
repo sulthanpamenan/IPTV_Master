@@ -4,12 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.1" />
   </channel>
-  <programme start="20261208103000 +0700" stop="20261208121500 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BIG Stories Of The Week</title>
-  </programme>
-  <programme start="20261208121500 +0700" stop="20261208131000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Power Lunch</title>
-  </programme>
   <programme start="20261208131000 +0700" stop="20261208170000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Road To CNBC Indonesia Awards 2026 (Rerun)</title>
   </programme>
@@ -21,5 +15,11 @@
   </programme>
   <programme start="20261208190000 +0700" stop="20261208220000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">CNBC Indonesia Awards 2026 ()</title>
+  </programme>
+  <programme start="20261208220000 +0700" stop="20261208233000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Foodagri Insight</title>
+  </programme>
+  <programme start="20261208233000 +0700" stop="20261209000000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Legal Money</title>
   </programme>
 </tv>
