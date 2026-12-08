@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import re
@@ -29,9 +30,93 @@ BLOCKED_URL_PATTERNS = (
 )
 
 
-def extract_expires(m3u8_url: str) -> int:
+def extract_expires(m3u8_url: str, fallback: int = 0) -> int:
     match = re.search(r"[?&]expires=(\d+)", m3u8_url)
-    return int(match.group(1)) if match else 0
+    return int(match.group(1)) if match else fallback
+
+
+def extract_tv3p_config(html: str) -> dict | None:
+    match = re.search(r"data-tv3p-config=['\"](.*?)['\"]", html, re.DOTALL)
+    if not match:
+        return None
+    raw = (
+        match.group(1)
+        .replace("&quot;", '"')
+        .replace("&#039;", "'")
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+    )
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+
+
+def decode_bootstrap_payload(raw_text: str) -> dict | None:
+    cur = raw_text.strip().strip('"').strip("'")
+    for _ in range(6):
+        padded = cur + ("=" * ((4 - len(cur) % 4) % 4))
+        decoded = None
+        for dec in (base64.b64decode, base64.urlsafe_b64decode):
+            try:
+                decoded = dec(padded).decode("utf-8").strip()
+                break
+            except Exception:
+                continue
+        if not decoded or decoded == cur:
+            break
+        cur = decoded
+        try:
+            parsed = json.loads(cur)
+            if isinstance(parsed, dict) and parsed.get("url"):
+                return parsed
+        except ValueError:
+            continue
+    return None
+
+
+def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
+    origin = "https://malaysia-tv.net"
+    headers = {
+        "User-Agent": DEFAULT_UA,
+        "Referer": origin + "/",
+        "Origin": origin,
+    }
+    with requests.Session() as s:
+        r_page = s.get(page_url, headers=headers, timeout=timeout_sec)
+        r_page.raise_for_status()
+        cfg = extract_tv3p_config(r_page.text)
+        if not cfg or not cfg.get("signedEndpoint"):
+            return None
+
+        params = {
+            "provider": cfg.get("signedProvider", ""),
+            "channel": cfg.get("signedChannel", ""),
+            "quality": cfg.get("signedQuality", ""),
+        }
+        r_boot = s.get(
+            cfg["signedEndpoint"],
+            params=params,
+            headers={**headers, "Referer": page_url, "Accept": "application/json, text/plain, */*"},
+            timeout=timeout_sec,
+        )
+        r_boot.raise_for_status()
+        payload = decode_bootstrap_payload(r_boot.text)
+        if not payload or not payload.get("url"):
+            return None
+
+        m3u8_url = payload["url"]
+        exp_fallback = int(payload.get("expires_at") or 0)
+        return {
+            "m3u8": m3u8_url,
+            "expires": extract_expires(m3u8_url, fallback=exp_fallback),
+            "headers": {
+                "User-Agent": DEFAULT_UA,
+                "Origin": origin,
+                "Referer": page_url,
+            },
+        }
 
 
 def _route_handler(route):
@@ -45,7 +130,7 @@ def _route_handler(route):
     route.continue_()
 
 
-def capture_m3u8(page_url: str, timeout_sec: int = 25) -> dict:
+def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
     captured_urls = []
     origin = "https://malaysia-tv.net"
 
@@ -113,11 +198,18 @@ def capture_m3u8(page_url: str, timeout_sec: int = 25) -> dict:
 
 def fetch_channel(ch: dict) -> tuple[str, dict]:
     name = ch["name"]
+    page_url = ch["url"]
     try:
-        data = capture_m3u8(ch["url"])
-        if data.get("m3u8"):
-            print(f"[OK] {name} -> {data['m3u8'][:85]}...")
+        data = fetch_via_bootstrap(page_url)
+        if data and data.get("m3u8"):
+            print(f"[OK:BOOT] {name} -> {data['m3u8'][:85]}...")
             return name, data
+
+        fb = capture_m3u8_playwright(page_url)
+        if fb.get("m3u8"):
+            print(f"[OK:PW] {name} -> {fb['m3u8'][:85]}...")
+            return name, fb
+
         print(f"[MISS] {name}: .m3u8 not found")
     except Exception as exc:
         print(f"[ERR] {name}: {exc}")
@@ -150,7 +242,7 @@ def main():
     start = time.time()
     results = {}
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         futures = {pool.submit(fetch_channel, ch): ch for ch in CHANNELS}
         for fut in as_completed(futures):
             name, data = fut.result()
