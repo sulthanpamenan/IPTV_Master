@@ -4,15 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.1" />
   </channel>
-  <programme start="20261209050000 +0700" stop="20261209060000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Road To CNBC Indonesia Awards 2026 (Rerun)</title>
-  </programme>
-  <programme start="20261209060000 +0700" stop="20261209073000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Jateng Fest 2026 - Tabligh Akbar</title>
-  </programme>
-  <programme start="20261209073000 +0700" stop="20261209080000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BIG Stories Of The Week</title>
-  </programme>
   <programme start="20261209080000 +0700" stop="20261209100000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Squawk Box</title>
   </programme>
@@ -21,5 +12,14 @@
   </programme>
   <programme start="20261209114500 +0700" stop="20261209123000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Legal Money</title>
+  </programme>
+  <programme start="20261209123000 +0700" stop="20261209130500 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Energy Corner</title>
+  </programme>
+  <programme start="20261209130500 +0700" stop="20261209140000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Power Lunch</title>
+  </programme>
+  <programme start="20261209140000 +0700" stop="20261209143000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">BIG Stories Of The Week</title>
   </programme>
 </tv>
