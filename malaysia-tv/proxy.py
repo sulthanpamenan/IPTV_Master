@@ -41,11 +41,9 @@ CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
 READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
 CACHE_FILE = BASE_DIR / ".cache_malaysia_tv.json"
 
-DEFAULT_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/155.0.0.0 Safari/537.36"
-)
+DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+DEFAULT_ORIGIN = "https://malaysia-tv.net"
+DEFAULT_REFERER = "https://malaysia-tv.net/"
 
 _lock = threading.Lock()
 _refresh_inflight = False
@@ -73,7 +71,7 @@ def _save_disk_cache(data: dict) -> None:
 
 def _fetch_remote_tokens() -> dict:
     if not GIST_RAW_URL:
-        raise ValueError("GIST_ID / MALAYSIA_TV_GIST_RAW belum diatur")
+        raise ValueError("GIST_ID / MALAYSIA_TV_GIST_RAW has not been set")
     resp = requests.get(
         GIST_RAW_URL,
         params={"t": int(time.time())},
@@ -83,7 +81,7 @@ def _fetch_remote_tokens() -> dict:
     resp.raise_for_status()
     data = resp.json()
     if not isinstance(data, dict) or not data:
-        raise ValueError("Data Gist kosong atau tidak valid")
+        raise ValueError("Gist data is empty or invalid")
     _save_disk_cache(data)
     return data
 
@@ -96,7 +94,7 @@ def _background_refresh() -> None:
             _cache_data = fresh
             _last_fetch_ts = time.time()
     except Exception as exc:
-        print(f"[CACHE] Background refresh gagal: {exc}")
+        print(f"[CACHE] Background refresh failed: {exc}")
     finally:
         with _lock:
             _refresh_inflight = False
@@ -131,17 +129,16 @@ def get_tokens(force_refresh: bool = False) -> dict:
             _last_fetch_ts = time.time()
         return dict(fresh)
     except Exception as exc:
-        print(f"[CACHE] Sync fetch gagal: {exc}")
+        print(f"[CACHE] Sync fetch failed: {exc}")
         with _lock:
             return dict(_cache_data) if _cache_data else {}
 
 
-def _build_stream_headers(entry: dict, page_url: str) -> str:
+def _build_stream_headers(entry: dict) -> str:
     hdrs = entry.get("headers") or {}
-    ua = hdrs.get("User-Agent", DEFAULT_UA)
-    origin = hdrs.get("Origin", "https://malaysia-tv.net")
-    referer = hdrs.get("Referer") or page_url or "https://malaysia-tv.net/"
-    return f"User-Agent={ua}&Origin={origin}&Referer={referer}"
+    ua = hdrs.get("User-Agent") or DEFAULT_UA
+    origin = hdrs.get("Origin") or DEFAULT_ORIGIN
+    return f"User-Agent={ua}&Origin={origin}&Referer={DEFAULT_REFERER}"
 
 
 @app.route("/health")
@@ -174,7 +171,7 @@ def playlist():
         lines.append(f'#EXTINF:-1 {" ".join(attrs)},{ch_name}')
 
         if raw_m3u8:
-            header_str = _build_stream_headers(entry, ch.get("url", ""))
+            header_str = _build_stream_headers(entry)
             if ch.get("type") != "radio":
                 lines.append("#KODIPROP:inputstream=inputstream.adaptive")
                 lines.append("#KODIPROP:inputstream.adaptive.manifest_type=hls")
@@ -199,7 +196,7 @@ def playlist():
 def live():
     ch_name = request.args.get("ch", "").strip()
     if not ch_name:
-        return Response("Parameter 'ch' wajib diisi", status=400, mimetype="text/plain")
+        return Response("The 'ch' parameter is required", status=400, mimetype="text/plain")
 
     tokens = get_tokens()
     entry = tokens.get(ch_name)
@@ -208,7 +205,7 @@ def live():
         entry = tokens.get(ch_name)
 
     if not entry or not entry.get("m3u8"):
-        return Response(f"Stream belum tersedia untuk '{ch_name}'", status=404, mimetype="text/plain")
+        return Response(f"Stream not yet available for '{ch_name}'", status=404, mimetype="text/plain")
 
     return redirect(entry["m3u8"], code=302)
 
