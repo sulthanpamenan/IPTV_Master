@@ -10,6 +10,8 @@ from urllib.parse import quote
 import requests
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, redirect, request
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
@@ -51,6 +53,30 @@ _cache_data: dict = {}
 _last_fetch_ts: float = 0.0
 
 
+def _build_session() -> requests.Session:
+    session = requests.Session()
+    retry = Retry(
+        total=1,
+        connect=1,
+        read=1,
+        backoff_factor=0.15,
+        status_forcelist=(429, 502, 503, 504),
+        allowed_methods=("GET", "HEAD"),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(
+        pool_connections=16,
+        pool_maxsize=24,
+        max_retries=retry,
+    )
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    return session
+
+
+HTTP = _build_session()
+
+
 def _load_disk_cache() -> dict:
     try:
         if CACHE_FILE.exists():
@@ -72,14 +98,14 @@ def _save_disk_cache(data: dict) -> None:
 def _fetch_remote_tokens() -> dict:
     if not GIST_RAW_URL:
         raise ValueError("GIST_ID / MALAYSIA_TV_GIST_RAW has not been set")
-    resp = requests.get(
+    with HTTP.get(
         GIST_RAW_URL,
         params={"t": int(time.time())},
         headers={"User-Agent": DEFAULT_UA},
         timeout=(CONNECT_TIMEOUT, READ_TIMEOUT),
-    )
-    resp.raise_for_status()
-    data = resp.json()
+    ) as resp:
+        resp.raise_for_status()
+        data = resp.json()
     if not isinstance(data, dict) or not data:
         raise ValueError("Gist data is empty or invalid")
     _save_disk_cache(data)
@@ -153,7 +179,7 @@ def health():
 
 @app.route("/playlist.m3u")
 def playlist():
-    tokens = get_tokens(force_refresh=True)
+    tokens = get_tokens()
     host_prefix = request.host_url.rstrip("/")
     lines = ["#EXTM3U"]
 
@@ -199,15 +225,22 @@ def live():
         return Response("The 'ch' parameter is required", status=400, mimetype="text/plain")
 
     tokens = get_tokens()
-    entry = tokens.get(ch_name)
-    if not entry or not entry.get("m3u8"):
-        tokens = get_tokens(force_refresh=True)
-        entry = tokens.get(ch_name)
+    entry = tokens.get(ch_name) or {}
+    raw_m3u8 = (entry.get("m3u8") or "").strip()
+    expires_ts = int(entry.get("expires") or 0)
+    is_expired = bool(expires_ts and expires_ts <= int(time.time()))
 
-    if not entry or not entry.get("m3u8"):
+    if not raw_m3u8 or is_expired:
+        tokens = get_tokens(force_refresh=True)
+        refreshed = tokens.get(ch_name) or {}
+        if refreshed.get("m3u8"):
+            entry = refreshed
+            raw_m3u8 = entry["m3u8"].strip()
+
+    if not raw_m3u8:
         return Response(f"Stream not yet available for '{ch_name}'", status=404, mimetype="text/plain")
 
-    return redirect(entry["m3u8"], code=302)
+    return redirect(raw_m3u8, code=302)
 
 
 if __name__ == "__main__":
