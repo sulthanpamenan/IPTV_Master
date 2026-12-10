@@ -18,6 +18,8 @@ GIST_ID = os.environ.get("GIST_ID", "").strip()
 GIST_FILENAME = "malaysia_tv.json"
 
 DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+DEFAULT_ORIGIN = "https://malaysia-tv.net"
+DEFAULT_REFERER = "https://malaysia-tv.net/"
 
 BLOCKED_RESOURCE_TYPES = {"image", "media", "font", "stylesheet"}
 BLOCKED_URL_PATTERNS = (
@@ -77,11 +79,10 @@ def decode_bootstrap_payload(raw_text: str) -> dict | None:
 
 
 def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
-    origin = "https://malaysia-tv.net"
     headers = {
         "User-Agent": DEFAULT_UA,
-        "Referer": origin + "/",
-        "Origin": origin,
+        "Referer": DEFAULT_REFERER,
+        "Origin": DEFAULT_ORIGIN,
     }
     with requests.Session() as s:
         r_page = s.get(page_url, headers=headers, timeout=timeout_sec)
@@ -113,8 +114,8 @@ def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
             "expires": extract_expires(m3u8_url, fallback=exp_fallback),
             "headers": {
                 "User-Agent": DEFAULT_UA,
-                "Origin": origin,
-                "Referer": page_url,
+                "Origin": DEFAULT_ORIGIN,
+                "Referer": DEFAULT_REFERER,
             },
         }
 
@@ -132,7 +133,6 @@ def _route_handler(route):
 
 def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
     captured_urls = []
-    origin = "https://malaysia-tv.net"
 
     def handle_response(resp):
         url = resp.url
@@ -188,8 +188,8 @@ def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
                 "expires": extract_expires(chosen_url),
                 "headers": {
                     "User-Agent": DEFAULT_UA,
-                    "Origin": origin,
-                    "Referer": page_url,
+                    "Origin": DEFAULT_ORIGIN,
+                    "Referer": DEFAULT_REFERER,
                 },
             }
         finally:
