@@ -4,12 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.3" />
   </channel>
-  <programme start="20261212020000 +0700" stop="20261212030000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
-  </programme>
-  <programme start="20261212030000 +0700" stop="20261212043000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
-  </programme>
   <programme start="20261212043000 +0700" stop="20261212060000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Cuap Cuap Cuan</title>
   </programme>
@@ -21,5 +15,14 @@
   </programme>
   <programme start="20261212080000 +0700" stop="20261212100000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
+  </programme>
+  <programme start="20261212100000 +0700" stop="20261212110000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
+  </programme>
+  <programme start="20261212110000 +0700" stop="20261212120000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
+  </programme>
+  <programme start="20261212120000 +0700" stop="20261212133000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Power Lunch</title>
   </programme>
 </tv>
