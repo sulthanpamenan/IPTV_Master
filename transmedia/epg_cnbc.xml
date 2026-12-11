@@ -2,17 +2,8 @@
 <tv generator-info-name="CNBC Indonesia epg_cnbc Generator">
   <channel id="CNBCIndonesia.id">
     <display-name>CNBC Indonesia</display-name>
-    <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.1" />
+    <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.2" />
   </channel>
-  <programme start="20261211040000 +0700" stop="20261211060000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Closing Bell</title>
-  </programme>
-  <programme start="20261211060000 +0700" stop="20261211073000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Evening Up</title>
-  </programme>
-  <programme start="20261211073000 +0700" stop="20261211080000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Cuap Cuap Cuan</title>
-  </programme>
   <programme start="20261211080000 +0700" stop="20261211120000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Memilih Wapres Baru Prabowo ()</title>
   </programme>
@@ -24,5 +15,11 @@
   </programme>
   <programme start="20261211140000 +0700" stop="20261211150000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Foodagri Insight</title>
+  </programme>
+  <programme start="20261211150000 +0700" stop="20261211183000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Memilih Wapres Baru Prabowo ()</title>
+  </programme>
+  <programme start="20261211183000 +0700" stop="20261211190000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Cuap Cuap Cuan</title>
   </programme>
 </tv>
