@@ -12,7 +12,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-FLS_DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 
 _CACHE_IO_LOCK = threading.Lock()
 
@@ -270,7 +270,7 @@ def build_fls_headers(token=None):
         "pubid": os.getenv("FLS_PUB_ID", "50183"),
         "referer": "https://freelivesports.tv/",
         "uid": os.getenv("FLS_UID", "7938114"),
-        "user-agent": os.getenv("FLS_USER_AGENT", FLS_DEFAULT_USER_AGENT),
+        "user-agent": os.getenv("FLS_USER_AGENT", DEFAULT_USER_AGENT),
     }
     if token:
         headers["access-token"] = token
