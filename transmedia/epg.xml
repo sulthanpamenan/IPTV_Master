@@ -252,62 +252,6 @@
     <title lang="id">MISTERI DUNIA</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261211001500 +0700" stop="20261211004500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI MALAM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211004500 +0700" stop="20261211011500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211011500 +0700" stop="20261211024500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211024500 +0700" stop="20261211034500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWSROOM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211034500 +0700" stop="20261211041500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWS UPDATE</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211041500 +0700" stop="20261211044500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211044500 +0700" stop="20261211053000 +0700" channel="cnntv">
-    <title lang="id">GAPAI KEMULIAAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211053000 +0700" stop="20261211063000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211063000 +0700" stop="20261211073000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEW DAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211073000 +0700" stop="20261211083000 +0700" channel="cnntv">
-    <title lang="id">GOOD MORNING</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211083000 +0700" stop="20261211090000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211090000 +0700" stop="20261211093000 +0700" channel="cnntv">
-    <title lang="id">LACAK KRIMINAL</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211093000 +0700" stop="20261211100000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA TODAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211100000 +0700" stop="20261211110000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA BUSINESS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
   <programme start="20261211110000 +0700" stop="20261211124500 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA NEWS HOUR</title>
     <category lang="id">News &amp; Opinion</category>
@@ -474,38 +418,6 @@
   </programme>
   <programme start="20261212230000 +0700" stop="20261213003000 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211010000 +0700" stop="20261211013000 +0700" channel="cnbctv">
-    <title lang="id">FOODAGRI INSIGHT</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211013000 +0700" stop="20261211020000 +0700" channel="cnbctv">
-    <title lang="id">MINING ZONE</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211020000 +0700" stop="20261211030000 +0700" channel="cnbctv">
-    <title lang="id">INSIGHT</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211030000 +0700" stop="20261211040000 +0700" channel="cnbctv">
-    <title lang="id">CUAP CUAP CUAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211040000 +0700" stop="20261211060000 +0700" channel="cnbctv">
-    <title lang="id">CLOSING BELL</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211060000 +0700" stop="20261211073000 +0700" channel="cnbctv">
-    <title lang="id">EVENING UP</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211073000 +0700" stop="20261211080000 +0700" channel="cnbctv">
-    <title lang="id">CUAP CUAP CUAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261211080000 +0700" stop="20261211120000 +0700" channel="cnbctv">
-    <title lang="id">MEMILIH WAPRES BARU PRABOWO (LIVE)</title>
     <category lang="id">News &amp; Opinion</category>
   </programme>
   <programme start="20261211120000 +0700" stop="20261211125000 +0700" channel="cnbctv">
