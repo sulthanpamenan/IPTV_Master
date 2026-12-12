@@ -12,70 +12,6 @@
   <channel id="cnbctv">
     <display-name>CNBC Indonesia</display-name>
   </channel>
-  <programme start="20261212050000 +0700" stop="20261212063000 +0700" channel="transtv">
-    <title lang="id">ISLAM ITU INDAH</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212063000 +0700" stop="20261212073000 +0700" channel="transtv">
-    <title lang="id">INSERT PAGI</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212073000 +0700" stop="20261212090000 +0700" channel="transtv">
-    <title lang="id">KAJIAN HATI</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212090000 +0700" stop="20261212100000 +0700" channel="transtv">
-    <title lang="id">ARJUNA MENCARI CINTA</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212100000 +0700" stop="20261212113000 +0700" channel="transtv">
-    <title lang="id">AMBYAR IN WEEKEND</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212113000 +0700" stop="20261212123000 +0700" channel="transtv">
-    <title lang="id">INSERT</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212123000 +0700" stop="20261212133000 +0700" channel="transtv">
-    <title lang="id">THE LITTLE TALKCHOW</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212133000 +0700" stop="20261212140000 +0700" channel="transtv">
-    <title lang="id">MASAK ANTI RIBET</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212140000 +0700" stop="20261212150000 +0700" channel="transtv">
-    <title lang="id">BROWNIS ON THE WEEKEND</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212150000 +0700" stop="20261212160000 +0700" channel="transtv">
-    <title lang="id">INSERT INVESTIGASI</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212160000 +0700" stop="20261212170000 +0700" channel="transtv">
-    <title lang="id">SEHARI JADI RATU</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212170000 +0700" stop="20261212180000 +0700" channel="transtv">
-    <title lang="id">BIKIN LAPER</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212180000 +0700" stop="20261212190000 +0700" channel="transtv">
-    <title lang="id">INSERT STORY</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212190000 +0700" stop="20261212200000 +0700" channel="transtv">
-    <title lang="id">KEJORA SHOW</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212200000 +0700" stop="20261212220000 +0700" channel="transtv">
-    <title lang="id">BIOSKOP TRANSTV - CJ7</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261212220000 +0700" stop="20261212230000 +0700" channel="transtv">
-    <title lang="id">BIOSKOP TRANSTV - DANNY THE DOG</title>
-    <category lang="id">General</category>
-  </programme>
   <programme start="20261213050000 +0700" stop="20261213063000 +0700" channel="transtv">
     <title lang="id">ISLAM ITU INDAH</title>
     <category lang="id">General</category>
@@ -140,177 +76,181 @@
     <title lang="id">BIOSKOP TRANSTV - GOLDEN JOB</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261212233100 +0700" stop="20261213001500 +0700" channel="trans7">
-    <title lang="id">MISTERI DUNIA</title>
+  <programme start="20261214050000 +0700" stop="20261214063000 +0700" channel="transtv">
+    <title lang="id">ISLAM ITU INDAH</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213001600 +0700" stop="20261213004500 +0700" channel="trans7">
-    <title lang="id">REDAKSI MALAM</title>
+  <programme start="20261214063000 +0700" stop="20261214073000 +0700" channel="transtv">
+    <title lang="id">INSERT PAGI</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213004600 +0700" stop="20261213013000 +0700" channel="trans7">
-    <title lang="id">SPORT 7</title>
+  <programme start="20261214073000 +0700" stop="20261214090000 +0700" channel="transtv">
+    <title lang="id">KAJIAN HATI</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213013100 +0700" stop="20261213020000 +0700" channel="trans7">
-    <title lang="id">BEST FISHING</title>
+  <programme start="20261214090000 +0700" stop="20261214100000 +0700" channel="transtv">
+    <title lang="id">ARJUNA MENCARI CINTA</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213020100 +0700" stop="20261213023000 +0700" channel="trans7">
-    <title lang="id">DRACIN</title>
+  <programme start="20261214100000 +0700" stop="20261214113000 +0700" channel="transtv">
+    <title lang="id">AMBYAR IN WEEKEND</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213023100 +0700" stop="20261213031500 +0700" channel="trans7">
-    <title lang="id">ON THE SPOT</title>
+  <programme start="20261214113000 +0700" stop="20261214123000 +0700" channel="transtv">
+    <title lang="id">INSERT</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213031600 +0700" stop="20261213040000 +0700" channel="trans7">
-    <title lang="id">LOL COMEDIHA!</title>
+  <programme start="20261214123000 +0700" stop="20261214133000 +0700" channel="transtv">
+    <title lang="id">THE LITTLE TALKCHOW</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213040100 +0700" stop="20261213044500 +0700" channel="trans7">
-    <title lang="id">APA KATA DUNIA</title>
+  <programme start="20261214133000 +0700" stop="20261214140000 +0700" channel="transtv">
+    <title lang="id">MASAK ANTI RIBET</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213044600 +0700" stop="20261213053000 +0700" channel="trans7">
-    <title lang="id">PESANTREND</title>
+  <programme start="20261214140000 +0700" stop="20261214150000 +0700" channel="transtv">
+    <title lang="id">TANAH AIR BETA</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213053100 +0700" stop="20261213063000 +0700" channel="trans7">
-    <title lang="id">REDAKSI PAGI AKHIR PEKAN</title>
+  <programme start="20261214150000 +0700" stop="20261214160000 +0700" channel="transtv">
+    <title lang="id">INSERT INVESTIGASI</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213063100 +0700" stop="20261213073000 +0700" channel="trans7">
-    <title lang="id">SPOTLITE</title>
+  <programme start="20261214160000 +0700" stop="20261214170000 +0700" channel="transtv">
+    <title lang="id">KING HURA HURA</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213073100 +0700" stop="20261213083000 +0700" channel="trans7">
-    <title lang="id">SELEBRITA PAGI ON THE WEEKEND</title>
+  <programme start="20261214170000 +0700" stop="20261214180000 +0700" channel="transtv">
+    <title lang="id">BIKIN LAPER</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213083100 +0700" stop="20261213091500 +0700" channel="trans7">
-    <title lang="id">BIKIN SENENG</title>
+  <programme start="20261214180000 +0700" stop="20261214190000 +0700" channel="transtv">
+    <title lang="id">INSERT STORY</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213091600 +0700" stop="20261213101500 +0700" channel="trans7">
-    <title lang="id">HEITS ABIS</title>
+  <programme start="20261214190000 +0700" stop="20261214200000 +0700" channel="transtv">
+    <title lang="id">KEJORA SHOW</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213101600 +0700" stop="20261213111500 +0700" channel="trans7">
-    <title lang="id">OBROLAN TIAP WAKTU</title>
+  <programme start="20261214200000 +0700" stop="20261214220000 +0700" channel="transtv">
+    <title lang="id">BIOSKOP TRANSTV - KUNG FU HUSTLE</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213111600 +0700" stop="20261213120000 +0700" channel="trans7">
-    <title lang="id">ENAKNYA MANTUL</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213120100 +0700" stop="20261213124500 +0700" channel="trans7">
-    <title lang="id">JEJAK PETUALANG</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213124600 +0700" stop="20261213133000 +0700" channel="trans7">
-    <title lang="id">THE EXPLORER</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213133100 +0700" stop="20261213141500 +0700" channel="trans7">
-    <title lang="id">MANCING MANIA STRIKE BACK</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213141600 +0700" stop="20261213151500 +0700" channel="trans7">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213151600 +0700" stop="20261213160000 +0700" channel="trans7">
-    <title lang="id">CUAN BOS</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213160100 +0700" stop="20261213170000 +0700" channel="trans7">
-    <title lang="id">MAKAN RECEH</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213170100 +0700" stop="20261213180000 +0700" channel="trans7">
-    <title lang="id">SELEBRITA ON THE WEEKEND</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213180100 +0700" stop="20261213183000 +0700" channel="trans7">
-    <title lang="id">LEGENDA BERTUAH</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213183100 +0700" stop="20261213191500 +0700" channel="trans7">
-    <title lang="id">SECRET STORY</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213191600 +0700" stop="20261213200000 +0700" channel="trans7">
-    <title lang="id">POV (PASTI OBROLAN VIRAL)</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213200100 +0700" stop="20261213213000 +0700" channel="trans7">
-    <title lang="id">ARISAN</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213213100 +0700" stop="20261213224500 +0700" channel="trans7">
-    <title lang="id">BTS</title>
-    <category lang="id">General</category>
-  </programme>
-  <programme start="20261213224600 +0700" stop="20261213233000 +0700" channel="trans7">
-    <title lang="id">THE POLICE</title>
+  <programme start="20261214220000 +0700" stop="20261214230000 +0700" channel="transtv">
+    <title lang="id">BIOSKOP TRANSTV - GOLDEN JOB</title>
     <category lang="id">General</category>
   </programme>
   <programme start="20261213233100 +0700" stop="20261214011500 +0700" channel="trans7">
     <title lang="id">FTV: WABAH MAUT SANG PENARI</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261212110000 +0700" stop="20261212124500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWS HOUR</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214011600 +0700" stop="20261214020000 +0700" channel="trans7">
+    <title lang="id">BEST FISHING</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212124500 +0700" stop="20261212134500 +0700" channel="cnntv">
-    <title lang="id">INSIGHT WITH DESI ANWAR</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214020100 +0700" stop="20261214023000 +0700" channel="trans7">
+    <title lang="id">DRACIN</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212134500 +0700" stop="20261212141500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA SPORTS</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214023100 +0700" stop="20261214031500 +0700" channel="trans7">
+    <title lang="id">ON THE SPOT</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212141500 +0700" stop="20261212151500 +0700" channel="cnntv">
+  <programme start="20261214031600 +0700" stop="20261214040000 +0700" channel="trans7">
+    <title lang="id">LOL COMEDIHA!</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214040100 +0700" stop="20261214044500 +0700" channel="trans7">
+    <title lang="id">APA KATA DUNIA</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214044600 +0700" stop="20261214053000 +0700" channel="trans7">
+    <title lang="id">JALUR LANGIT</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214053100 +0700" stop="20261214063000 +0700" channel="trans7">
+    <title lang="id">REDAKSI PAGI AKHIR PEKAN</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214063100 +0700" stop="20261214073000 +0700" channel="trans7">
+    <title lang="id">SPOTLITE</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214073100 +0700" stop="20261214083000 +0700" channel="trans7">
+    <title lang="id">SELEBRITA PAGI ON THE WEEKEND</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214083100 +0700" stop="20261214091500 +0700" channel="trans7">
+    <title lang="id">BIKIN SENENG</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214091600 +0700" stop="20261214101500 +0700" channel="trans7">
+    <title lang="id">HEITS ABIS</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214101600 +0700" stop="20261214111500 +0700" channel="trans7">
+    <title lang="id">OBROLAN TIAP WAKTU</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214111600 +0700" stop="20261214120000 +0700" channel="trans7">
+    <title lang="id">ENAKNYA MANTUL</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214120100 +0700" stop="20261214124500 +0700" channel="trans7">
+    <title lang="id">JEJAK PETUALANG</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214124600 +0700" stop="20261214133000 +0700" channel="trans7">
+    <title lang="id">THE EXPLORER</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214133100 +0700" stop="20261214141500 +0700" channel="trans7">
+    <title lang="id">MANCING MANIA STRIKE BACK</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214141600 +0700" stop="20261214151500 +0700" channel="trans7">
     <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212151500 +0700" stop="20261212160000 +0700" channel="cnntv">
-    <title lang="id">LACAK KRIMINAL</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214151600 +0700" stop="20261214160000 +0700" channel="trans7">
+    <title lang="id">CUAN BOS</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212160000 +0700" stop="20261212181500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWSROOM</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214160100 +0700" stop="20261214170000 +0700" channel="trans7">
+    <title lang="id">MAKAN RECEH</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212181500 +0700" stop="20261212190000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214170100 +0700" stop="20261214180000 +0700" channel="trans7">
+    <title lang="id">SELEBRITA ON THE WEEKEND</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212190000 +0700" stop="20261212203000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214180100 +0700" stop="20261214183000 +0700" channel="trans7">
+    <title lang="id">LEGENDA BERTUAH</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212203000 +0700" stop="20261212210000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI MALAM</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214183100 +0700" stop="20261214191500 +0700" channel="trans7">
+    <title lang="id">SECRET STORY</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212210000 +0700" stop="20261212214500 +0700" channel="cnntv">
-    <title lang="id">LACAK KRIMINAL</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214191600 +0700" stop="20261214200000 +0700" channel="trans7">
+    <title lang="id">POV (PASTI OBROLAN VIRAL)</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212214500 +0700" stop="20261212221500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA SPORTS</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214200100 +0700" stop="20261214213000 +0700" channel="trans7">
+    <title lang="id">ARISAN</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212221500 +0700" stop="20261212230000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214213100 +0700" stop="20261214224500 +0700" channel="trans7">
+    <title lang="id">BTS</title>
+    <category lang="id">General</category>
   </programme>
-  <programme start="20261212230000 +0700" stop="20261213003000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
+  <programme start="20261214224600 +0700" stop="20261214233000 +0700" channel="trans7">
+    <title lang="id">THE POLICE</title>
+    <category lang="id">General</category>
+  </programme>
+  <programme start="20261214233100 +0700" stop="20261215011500 +0700" channel="trans7">
+    <title lang="id">THEATER: TRINITY TRAVELER</title>
+    <category lang="id">General</category>
   </programme>
   <programme start="20261213003000 +0700" stop="20261213010000 +0700" channel="cnntv">
     <title lang="id">REDAKSI MALAM</title>
@@ -414,42 +354,6 @@
   </programme>
   <programme start="20261213230000 +0700" stop="20261214003000 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212120000 +0700" stop="20261212133000 +0700" channel="cnbctv">
-    <title lang="id">POWER LUNCH</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212133000 +0700" stop="20261212150000 +0700" channel="cnbctv">
-    <title lang="id">MEMILIH WAPRES BARU PRABOWO (RERUN)</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212150000 +0700" stop="20261212170000 +0700" channel="cnbctv">
-    <title lang="id">MEMILIH WAPRES BARU PRABOWO (RERUN)</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212170000 +0700" stop="20261212183000 +0700" channel="cnbctv">
-    <title lang="id">BIG STORIES OF THE WEEK</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212183000 +0700" stop="20261212200000 +0700" channel="cnbctv">
-    <title lang="id">CUAP CUAP CUAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212200000 +0700" stop="20261212210000 +0700" channel="cnbctv">
-    <title lang="id">BIG STORIES OF THE WEEK</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212210000 +0700" stop="20261212213000 +0700" channel="cnbctv">
-    <title lang="id">CUAP CUAP CUAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212213000 +0700" stop="20261212230000 +0700" channel="cnbctv">
-    <title lang="id">NUMBERS BITE</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261212230000 +0700" stop="20261213000000 +0700" channel="cnbctv">
-    <title lang="id">CUAP CUAP CUAN</title>
     <category lang="id">News &amp; Opinion</category>
   </programme>
 </tv>
