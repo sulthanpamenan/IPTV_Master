@@ -4,12 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.3" />
   </channel>
-  <programme start="20261212133000 +0700" stop="20261212150000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
-  </programme>
-  <programme start="20261212150000 +0700" stop="20261212170000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Memilih Wapres Baru Prabowo (Rerun)</title>
-  </programme>
   <programme start="20261212170000 +0700" stop="20261212183000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">BIG Stories Of The Week</title>
   </programme>
@@ -20,6 +14,12 @@
     <title lang="id">BIG Stories Of The Week</title>
   </programme>
   <programme start="20261212210000 +0700" stop="20261212213000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Cuap Cuap Cuan</title>
+  </programme>
+  <programme start="20261212213000 +0700" stop="20261212230000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Numbers Bite</title>
+  </programme>
+  <programme start="20261212230000 +0700" stop="20261213000000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Cuap Cuap Cuan</title>
   </programme>
 </tv>
