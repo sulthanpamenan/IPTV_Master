@@ -43,7 +43,7 @@ CONNECT_TIMEOUT = float(os.environ.get("CONNECT_TIMEOUT", "4.0"))
 READ_TIMEOUT = float(os.environ.get("READ_TIMEOUT", "12.0"))
 CACHE_FILE = BASE_DIR / ".cache_malaysia_tv.json"
 
-DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 DEFAULT_ORIGIN = "https://malaysia-tv.net"
 DEFAULT_REFERER = "https://malaysia-tv.net/"
 
