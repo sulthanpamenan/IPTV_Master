@@ -252,58 +252,6 @@
     <title lang="id">THEATER: TRINITY TRAVELER</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261213003000 +0700" stop="20261213010000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI MALAM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213010000 +0700" stop="20261213024500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWSROOM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213024500 +0700" stop="20261213041500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213041500 +0700" stop="20261213044500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213044500 +0700" stop="20261213053000 +0700" channel="cnntv">
-    <title lang="id">GAPAI KEMULIAAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213053000 +0700" stop="20261213063000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213063000 +0700" stop="20261213073000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEW DAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213073000 +0700" stop="20261213083000 +0700" channel="cnntv">
-    <title lang="id">GOOD MORNING</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213083000 +0700" stop="20261213090000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI AKHIR PEKAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213090000 +0700" stop="20261213093000 +0700" channel="cnntv">
-    <title lang="id">LACAK KRIMINAL</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213093000 +0700" stop="20261213100000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA TODAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213100000 +0700" stop="20261213103000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEW DAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261213103000 +0700" stop="20261213110000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA HEROES</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
   <programme start="20261213110000 +0700" stop="20261213124500 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA NEWS HOUR</title>
     <category lang="id">News &amp; Opinion</category>
