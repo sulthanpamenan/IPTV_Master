@@ -4,15 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.3" />
   </channel>
-  <programme start="20261214050000 +0700" stop="20261214060000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Special Dialogue 2026 (Rerun)</title>
-  </programme>
-  <programme start="20261214060000 +0700" stop="20261214073000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">BIG Stories Of The Week</title>
-  </programme>
-  <programme start="20261214073000 +0700" stop="20261214080000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Cuap Cuap Cuan</title>
-  </programme>
   <programme start="20261214080000 +0700" stop="20261214100000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Squawk Box</title>
   </programme>
@@ -24,5 +15,11 @@
   </programme>
   <programme start="20261214140000 +0700" stop="20261214143000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Foodagri Insight</title>
+  </programme>
+  <programme start="20261214143000 +0700" stop="20261214150000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">BIG Stories Of The Week</title>
+  </programme>
+  <programme start="20261214150000 +0700" stop="20261214170000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Closing Bell</title>
   </programme>
 </tv>
