@@ -2,7 +2,7 @@ name: CNBC EPG
 
 on:
   repository_dispatch:
-    types: [run-epg-cnbc]
+    types: [run-cnbc-epg]
   workflow_dispatch:
 
 concurrency:
