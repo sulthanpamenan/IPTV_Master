@@ -30,7 +30,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate Movie
+      - name: Generate Movie Playlist
         working-directory: vod
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
