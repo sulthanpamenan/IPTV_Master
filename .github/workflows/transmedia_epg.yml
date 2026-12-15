@@ -9,20 +9,31 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        
+      - name: Set up Python
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: |
+          
+      - name: Install Dependencies
+        working-directory: transmedia
+        run: |
           pip install requests beautifulsoup4 cloudscraper
-          PYTHONPATH=. python transmedia/epg.py
-      - name: Commit and Push
+
+      - name: Generate XMLTV EPG
+        working-directory: transmedia
+        run: python epg.py
+          
+      - name: Commit and Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.io"
