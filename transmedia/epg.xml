@@ -228,62 +228,6 @@
     <title lang="id">MOVIEVAGANZA SPESIAL HUT TRANSMEDIA: RONGGENG KEMATIAN</title>
     <category lang="id">General</category>
   </programme>
-  <programme start="20261215001500 +0700" stop="20261215004500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI MALAM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215004500 +0700" stop="20261215011500 +0700" channel="cnntv">
-    <title lang="id">REDAKSI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215011500 +0700" stop="20261215024500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA PRIME NEWS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215024500 +0700" stop="20261215034500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWSROOM</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215034500 +0700" stop="20261215041500 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEWS UPDATE</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215041500 +0700" stop="20261215050000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215050000 +0700" stop="20261215053000 +0700" channel="cnntv">
-    <title lang="id">GAPAI KEMULIAAN</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215053000 +0700" stop="20261215063000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215063000 +0700" stop="20261215073000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA NEW DAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215073000 +0700" stop="20261215083000 +0700" channel="cnntv">
-    <title lang="id">GOOD MORNING</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215083000 +0700" stop="20261215090000 +0700" channel="cnntv">
-    <title lang="id">REDAKSI PAGI</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215090000 +0700" stop="20261215093000 +0700" channel="cnntv">
-    <title lang="id">LACAK KRIMINAL</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215093000 +0700" stop="20261215100000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA TODAY</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
-  <programme start="20261215100000 +0700" stop="20261215110000 +0700" channel="cnntv">
-    <title lang="id">CNN INDONESIA BUSINESS</title>
-    <category lang="id">News &amp; Opinion</category>
-  </programme>
   <programme start="20261215110000 +0700" stop="20261215124500 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA NEWS HOUR</title>
     <category lang="id">News &amp; Opinion</category>
@@ -454,6 +398,38 @@
   </programme>
   <programme start="20261216230000 +0700" stop="20261217001500 +0700" channel="cnntv">
     <title lang="id">CNN INDONESIA NEWSROOM</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215115500 +0700" stop="20261215140000 +0700" channel="cnbctv">
+    <title lang="id">POWER LUNCH</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215140000 +0700" stop="20261215143000 +0700" channel="cnbctv">
+    <title lang="id">BRI WEALTH DIALOGUES 2026</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215143000 +0700" stop="20261215150000 +0700" channel="cnbctv">
+    <title lang="id">BRI WEALTH DIALOGUES 2026</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215150000 +0700" stop="20261215170000 +0700" channel="cnbctv">
+    <title lang="id">CLOSING BELL</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215170000 +0700" stop="20261215183000 +0700" channel="cnbctv">
+    <title lang="id">EVENING UP</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215183000 +0700" stop="20261215190000 +0700" channel="cnbctv">
+    <title lang="id">CUAP CUAP CUAN</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215190000 +0700" stop="20261215230000 +0700" channel="cnbctv">
+    <title lang="id">HUT TRANSMEDIA - 25 BERSINAR (LIVE)</title>
+    <category lang="id">News &amp; Opinion</category>
+  </programme>
+  <programme start="20261215230000 +0700" stop="20261216010000 +0700" channel="cnbctv">
+    <title lang="id">SQUAWK BOX</title>
     <category lang="id">News &amp; Opinion</category>
   </programme>
 </tv>
