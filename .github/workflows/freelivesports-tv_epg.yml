@@ -28,7 +28,7 @@ jobs:
         working-directory: freelivesports-tv
         run: pip install requests
 
-      - name: Generate EPG
+      - name: Generate XMLTV EPG
         working-directory: freelivesports-tv
         env:
           GIZMOTT_ACCESS_TOKEN: ${{ secrets.GIZMOTT_ACCESS_TOKEN }}
