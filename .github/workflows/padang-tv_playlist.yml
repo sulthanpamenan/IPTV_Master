@@ -32,7 +32,9 @@ jobs:
 
       - name: Generate Playlist
         working-directory: padang-tv
-        run: python playlist.py redirect_html.py
+        run: |
+          python playlist.py
+          python redirect_html.py
 
       - name: Commit and Push Changes
         run: |
