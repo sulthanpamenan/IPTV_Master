@@ -22,7 +22,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Install Dependencies
         working-directory: padang-tv
@@ -34,14 +34,14 @@ jobs:
         working-directory: padang-tv
         run: python epg.py
 
-      - name: Commit and Push EPG Changes
+      - name: Commit and Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main --autostash
           git add padang-tv/
           git diff --quiet && git diff --staged --quiet || (
-            git commit -m "Auto refresh Padang TV EPG [skip ci]"
+            git commit -m "Auto-update Padang TV EPG [skip ci]"
             for i in {1..5}; do
               git pull --rebase origin main --autostash && git push origin main && break
               echo "Push rejected, retrying in 3 seconds ($i/5)..."
