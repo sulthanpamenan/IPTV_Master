@@ -13,29 +13,21 @@ permissions:
   contents: write
 
 jobs:
-  fetch-malaysia-tv:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
-
-      - name: Install dependencies
+      - working-directory: malaysia-tv
         run: |
           python -m pip install --upgrade pip
           pip install requests playwright
           python -m playwright install chromium --with-deps
-
-      - name: Run Malaysia TV fetcher
+          python fetcher.py
         env:
           GITHUB_TOKEN: ${{ secrets.MALAYSIA_TV_TOKEN }}
           GIST_ID: ${{ secrets.GIST_MALAYSIA_TV }}
-        run: |
-          python malaysia-tv/fetcher.py
