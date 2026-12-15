@@ -32,7 +32,7 @@ jobs:
 
       - name: Generate M3U Playlist
         working-directory: padang-tv
-        run: python playlist.py
+        run: python playlist.py redirect_html.py
 
       - name: Commit and Push Stream Changes
         run: |
