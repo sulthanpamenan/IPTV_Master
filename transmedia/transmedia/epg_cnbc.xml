@@ -4,12 +4,6 @@
     <display-name>CNBC Indonesia</display-name>
     <icon src="https://cdn.cnbcindonesia.com/cnbc/images/logo/2026/cnbc-logo.svg?v=7.1.4" />
   </channel>
-  <programme start="20261215170000 +0700" stop="20261215183000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Evening Up</title>
-  </programme>
-  <programme start="20261215183000 +0700" stop="20261215190000 +0700" channel="CNBCIndonesia.id">
-    <title lang="id">Cuap Cuap Cuan</title>
-  </programme>
   <programme start="20261215190000 +0700" stop="20261215230000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">HUT Transmedia - 25 Bersinar ()</title>
   </programme>
@@ -21,5 +15,11 @@
   </programme>
   <programme start="20261216020000 +0700" stop="20261216030000 +0700" channel="CNBCIndonesia.id">
     <title lang="id">Power Lunch</title>
+  </programme>
+  <programme start="20261216030000 +0700" stop="20261216040000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Cuap Cuap Cuan</title>
+  </programme>
+  <programme start="20261216040000 +0700" stop="20261216050000 +0700" channel="CNBCIndonesia.id">
+    <title lang="id">Closing Bell</title>
   </programme>
 </tv>
