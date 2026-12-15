@@ -2,11 +2,11 @@ import html
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-TARGET_URL = "https://sulthanpamenan.github.io/IPTV_Master/padang-tv/"
+TARGET_URL = "https://sulthanpamenan.github.io/IPTV_Master/"
 OUTPUT_HTML = os.path.join(BASE_DIR, "index.html")
 
 
-def build_redirect_html(target_url: str, title: str = "Padang TV — IPTV Master") -> str:
+def build_redirect_html(target_url: str, title: str = "IPTV Master") -> str:
     safe_url = html.escape(target_url, quote=True)
     safe_title = html.escape(title, quote=False)
     js_url = target_url.replace("\\", "\\\\").replace('"', '\\"')
