@@ -26,8 +26,7 @@ jobs:
           
       - name: Install Dependencies
         working-directory: transmedia
-        run: |
-          pip install requests beautifulsoup4 cloudscraper
+        run: pip install requests beautifulsoup4 cloudscraper
 
       - name: Generate XMLTV EPG
         working-directory: transmedia
