@@ -1,9 +1,13 @@
-import html
 import os
 import sys
 from datetime import datetime
+from xml.sax.saxutils import escape as xml_escape
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from utils import (
     build_fls_headers,
     clean_xml_text,
@@ -17,6 +21,12 @@ from utils import (
 )
 
 DEFAULT_OFFSET = "+0700"
+DEFAULT_OUTPUT_EPG = os.path.join(BASE_DIR, "epg.xml")
+XML_ENTITIES = {"'": "&apos;", '"': "&quot;"}
+
+
+def _esc(val: str) -> str:
+    return xml_escape(val or "", XML_ENTITIES)
 
 
 def _get_with_fls_refresh(session, url, token, timeout=15):
@@ -30,7 +40,17 @@ def _get_with_fls_refresh(session, url, token, timeout=15):
     return res, token
 
 
-def generate_epg(output_path: str = "epg.xml"):
+def _write_xml_atomic(output_path: str, content: str) -> None:
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    tmp_path = f"{output_path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+    os.replace(tmp_path, output_path)
+
+
+def generate_epg(output_path: str = DEFAULT_OUTPUT_EPG):
     session = create_robust_session()
     token = ensure_fls_token(session, force_refresh=False)
     if not token:
@@ -153,44 +173,43 @@ def generate_epg(output_path: str = "epg.xml"):
                         "channel": ch_id,
                         "start": start_fmt,
                         "stop": stop_fmt,
-                        "title": html.escape(title_clean),
-                        "desc": html.escape(desc_clean),
+                        "title": _esc(title_clean),
+                        "desc": _esc(desc_clean),
                     }
                 )
 
-        out_dir = os.path.dirname(output_path)
-        if out_dir:
-            os.makedirs(out_dir, exist_ok=True)
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<tv generator-info-name="FLS-EPG">',
+        ]
 
-        with open(output_path, "w", encoding="utf-8") as f:
-            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="FLS-EPG">\n')
+        for ch_id in sorted(
+            channels_map.keys(),
+            key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else x),
+        ):
+            ch_info = channels_map[ch_id]
+            ch_id_esc = _esc(ch_id)
+            ch_name_esc = _esc(ch_info["name"])
+            icon_esc = _esc(ch_info.get("icon") or "")
 
-            for ch_id in sorted(
-                channels_map.keys(),
-                key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else x),
-            ):
-                ch_info = channels_map[ch_id]
-                ch_id_esc = html.escape(ch_id)
-                ch_name_esc = html.escape(ch_info["name"])
-                icon_esc = html.escape(ch_info.get("icon") or "")
+            lines.append(f'  <channel id="{ch_id_esc}">')
+            lines.append(f'    <display-name lang="en">{ch_name_esc}</display-name>')
+            if icon_esc:
+                lines.append(f'    <icon src="{icon_esc}" />')
+            lines.append("  </channel>")
 
-                f.write(f'  <channel id="{ch_id_esc}">\n')
-                f.write(f'    <display-name lang="en">{ch_name_esc}</display-name>\n')
-                if icon_esc:
-                    f.write(f'    <icon src="{icon_esc}" />\n')
-                f.write("  </channel>\n")
+        for prog in valid_programmes:
+            ch_esc = _esc(prog["channel"])
+            lines.append(
+                f'  <programme start="{_esc(prog["start"])}" stop="{_esc(prog["stop"])}" channel="{ch_esc}">'
+            )
+            lines.append(f'    <title lang="en">{prog["title"]}</title>')
+            if prog["desc"]:
+                lines.append(f'    <desc lang="en">{prog["desc"]}</desc>')
+            lines.append("  </programme>")
 
-            for prog in valid_programmes:
-                ch_esc = html.escape(prog["channel"])
-                f.write(
-                    f'  <programme start="{prog["start"]}" stop="{prog["stop"]}" channel="{ch_esc}">\n'
-                )
-                f.write(f'    <title lang="en">{prog["title"]}</title>\n')
-                if prog["desc"]:
-                    f.write(f'    <desc lang="en">{prog["desc"]}</desc>\n')
-                f.write("  </programme>\n")
-
-            f.write("</tv>\n")
+        lines.append("</tv>")
+        _write_xml_atomic(output_path, "\n".join(lines) + "\n")
 
         print(
             f"FLS EPG Success! Channels: {len(channels_map)}, Total programs: {len(valid_programmes)}"
