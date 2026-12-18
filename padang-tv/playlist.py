@@ -30,11 +30,15 @@ def get_stream_url(channel_url: str) -> str | None:
     return None
 
 
-def build_m3u(stream_url: str) -> str:
+def build_m3u(stream_url: str | None) -> str:
+    header = f'#EXTM3U url-tvg="{EPG_URL}"'
+    if not stream_url:
+        return f"{header}\n"
+
     ua = DEFAULT_USER_AGENT.replace("\r", "").replace("\n", "").strip()
     headers = f"User-Agent={ua}&Referer=https://player.twitch.tv/"
     lines = [
-        f'#EXTM3U url-tvg="{EPG_URL}"',
+        header,
         f'#EXTINF:-1 tvg-id="PadangTV.id" tvg-name="Padang TV" tvg-logo="{LOGO_URL}" group-title="Local",Padang TV',
         "#KODIPROP:inputstreamaddon=inputstream.adaptive",
         "#KODIPROP:inputstream.adaptive.manifest_type=hls",
@@ -44,19 +48,22 @@ def build_m3u(stream_url: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> None:
-    stream_url = get_stream_url(TWITCH_CHANNEL_URL)
-    if not stream_url:
-        print("[X] Stream offline or failed to fetch stream URL.")
-        sys.exit(0)
-
-    content = build_m3u(stream_url)
+def write_m3u_atomic(content: str) -> None:
     tmp_path = f"{OUTPUT_M3U}.tmp"
     with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
     os.replace(tmp_path, OUTPUT_M3U)
 
-    print(f"[SUCCESS] Updated {OUTPUT_M3U} successfully.")
+
+def main() -> None:
+    stream_url = get_stream_url(TWITCH_CHANNEL_URL)
+    content = build_m3u(stream_url)
+    write_m3u_atomic(content)
+
+    if not stream_url:
+        print(f"[X] Stream offline. Cleared channels in {OUTPUT_M3U} (kept EPG header).")
+    else:
+        print(f"[SUCCESS] Updated {OUTPUT_M3U} successfully.")
 
 
 if __name__ == "__main__":
