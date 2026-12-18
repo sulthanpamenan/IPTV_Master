@@ -1,6 +1,6 @@
 import os
-import streamlink
 import sys
+import streamlink
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
@@ -21,16 +21,18 @@ def get_stream_url(channel_url: str) -> str | None:
         streams = streamlink.streams(channel_url)
         if not streams:
             return None
-        stream = streams.get("best") or streams.get("worst")
-        if stream and getattr(stream, "url", None):
-            return stream.url.strip()
+        stream = streams.get("best")
+        url = (getattr(stream, "url", None) or "").strip()
+        if url.startswith(("http://", "https://")) and "\n" not in url and "\r" not in url:
+            return url
     except Exception as exc:
         print(f"[!] Streamlink Exception: {exc}")
     return None
 
 
 def build_m3u(stream_url: str) -> str:
-    headers = f"User-Agent={DEFAULT_USER_AGENT}&Referer=https://player.twitch.tv/"
+    ua = DEFAULT_USER_AGENT.replace("\r", "").replace("\n", "").strip()
+    headers = f"User-Agent={ua}&Referer=https://player.twitch.tv/"
     lines = [
         f'#EXTM3U url-tvg="{EPG_URL}"',
         f'#EXTINF:-1 tvg-id="PadangTV.id" tvg-name="Padang TV" tvg-logo="{LOGO_URL}" group-title="Local",Padang TV',
@@ -49,8 +51,10 @@ def main() -> None:
         sys.exit(0)
 
     content = build_m3u(stream_url)
-    with open(OUTPUT_M3U, "w", encoding="utf-8", newline="\n") as f:
+    tmp_path = f"{OUTPUT_M3U}.tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
+    os.replace(tmp_path, OUTPUT_M3U)
 
     print(f"[SUCCESS] Updated {OUTPUT_M3U} successfully.")
 
