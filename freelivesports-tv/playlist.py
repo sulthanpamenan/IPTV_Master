@@ -119,7 +119,7 @@ def generate_playlist(output_path="playlist.m3u"):
         timeout=15,
     )
 
-    m3u_lines = f'#EXTM3U url-tvg="https://sulthanpamenan.github.io/IPTV_Master/freelivesports-tv/epg.xml\n'
+    m3u_lines = """#EXTM3U url-tvg="https://sulthanpamenan.github.io/IPTV_Master/freelivesports-tv/epg.xml\n"""
 
     channel_count = 0
     for ch in candidates:
