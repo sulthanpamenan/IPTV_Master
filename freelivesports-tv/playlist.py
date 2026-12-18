@@ -1,10 +1,15 @@
 import os
 import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from utils import (
     build_fls_headers,
     clean_text_str,
+    clean_url_str,
     create_robust_session,
     ensure_fls_token,
     extract_genre_from_url,
@@ -16,10 +21,19 @@ from utils import (
 
 EXCLUDED_IDS = {"Select"}
 EXCLUDED_NAMES = {"Select"}
+EPG_URL = "https://sulthanpamenan.github.io/IPTV_Master/freelivesports-tv/epg.xml"
+DEFAULT_OUTPUT_M3U = os.path.join(BASE_DIR, "playlist.m3u")
 
 
-def _escape_m3u_attr(val):
+def _escape_m3u_attr(val) -> str:
     return clean_text_str(val).replace('"', "'")
+
+
+def _sanitize_stream_url(url: str) -> str:
+    cleaned = clean_url_str(url)
+    if not cleaned or "\r" in cleaned or "\n" in cleaned:
+        return ""
+    return cleaned
 
 
 def _collect_candidates(session, headers):
@@ -28,6 +42,8 @@ def _collect_candidates(session, headers):
     auth_failed_code = None
 
     def _add_item(ch, default_group="Sports"):
+        if not isinstance(ch, dict):
+            return
         ch_id = str(ch.get("channel_id") or ch.get("id") or "").strip()
         if not ch_id or ch_id in EXCLUDED_IDS or ch_id in seen_ids:
             return
@@ -85,15 +101,24 @@ def _collect_candidates(session, headers):
                     shows = section.get("shows") or section.get("channels") or []
                     if isinstance(shows, list):
                         for ch in shows:
-                            if isinstance(ch, dict):
-                                _add_item(ch, default_group=default_group)
+                            _add_item(ch, default_group=default_group)
     except Exception as e:
         print(f"Error fetching home data: {e}")
 
     return candidates, (auth_failed_code or 200)
 
 
-def generate_playlist(output_path="playlist.m3u"):
+def _write_m3u_atomic(output_path: str, content: str) -> None:
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    tmp_path = f"{output_path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+    os.replace(tmp_path, output_path)
+
+
+def generate_playlist(output_path=DEFAULT_OUTPUT_M3U):
     session = create_robust_session()
     token = ensure_fls_token(session, force_refresh=False)
     if not token:
@@ -110,7 +135,6 @@ def generate_playlist(output_path="playlist.m3u"):
         headers = build_fls_headers(token)
         candidates, _ = _collect_candidates(session, headers)
 
-    candidates = candidates or []
     stream_map = fetch_fls_streams_concurrent(
         session,
         [c["id"] for c in candidates],
@@ -119,11 +143,11 @@ def generate_playlist(output_path="playlist.m3u"):
         timeout=15,
     )
 
-    m3u_lines = """#EXTM3U url-tvg="https://sulthanpamenan.github.io/IPTV_Master/freelivesports-tv/epg.xml\n"""
+    m3u_lines = [f'#EXTM3U url-tvg="{EPG_URL}"']
 
     channel_count = 0
     for ch in candidates:
-        stream_url = stream_map.get(ch["id"], "")
+        stream_url = _sanitize_stream_url(stream_map.get(ch["id"], ""))
         if not stream_url:
             continue
 
@@ -137,17 +161,12 @@ def generate_playlist(output_path="playlist.m3u"):
         title_clean = clean_text_str(ch["name"])
 
         m3u_lines.append(
-            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{tvg_logo}" group-title="{grp_attr}",{title_clean}\n{stream_url}'
+            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{tvg_logo}" group-title="{grp_attr}",{title_clean}'
         )
+        m3u_lines.append(stream_url)
         channel_count += 1
 
-    out_dir = os.path.dirname(output_path)
-    if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
-
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(m3u_lines) + "\n")
-
+    _write_m3u_atomic(output_path, "\n".join(m3u_lines) + "\n")
     print(f"FLS Playlist successfully generated with {channel_count} channels.")
 
 
