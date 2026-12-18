@@ -1,4 +1,3 @@
-import base64
 import json
 import os
 import re
@@ -10,14 +9,26 @@ from pathlib import Path
 import requests
 from playwright.sync_api import sync_playwright
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
 from channels import CHANNELS
+from utils import (
+    DEFAULT_USER_AGENT,
+    clean_url_str,
+    create_robust_session,
+    decode_base64_json,
+    save_json_cache,
+)
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GIST_ID = os.environ.get("GIST_ID", "").strip()
 GIST_FILENAME = "malaysia_tv.json"
 
-DEFAULT_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
 DEFAULT_ORIGIN = "https://malaysia-tv.net"
 DEFAULT_REFERER = "https://malaysia-tv.net/"
 
@@ -58,34 +69,31 @@ def extract_tv3p_config(html: str) -> dict | None:
 def decode_bootstrap_payload(raw_text: str) -> dict | None:
     cur = raw_text.strip().strip('"').strip("'")
     for _ in range(6):
-        padded = cur + ("=" * ((4 - len(cur) % 4) % 4))
-        decoded = None
-        for dec in (base64.b64decode, base64.urlsafe_b64decode):
-            try:
-                decoded = dec(padded).decode("utf-8").strip()
-                break
-            except Exception:
-                continue
-        if not decoded or decoded == cur:
-            break
-        cur = decoded
+        parsed = decode_base64_json(cur)
+        if isinstance(parsed, dict) and parsed.get("url"):
+            return parsed
         try:
-            parsed = json.loads(cur)
-            if isinstance(parsed, dict) and parsed.get("url"):
-                return parsed
+            obj = json.loads(cur)
+            if isinstance(obj, dict) and obj.get("url"):
+                return obj
+            if isinstance(obj, str) and obj != cur:
+                cur = obj
+                continue
         except ValueError:
-            continue
+            pass
+        break
     return None
 
 
 def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
     headers = {
-        "User-Agent": DEFAULT_UA,
+        "User-Agent": DEFAULT_USER_AGENT,
         "Referer": DEFAULT_REFERER,
         "Origin": DEFAULT_ORIGIN,
     }
-    with requests.Session() as s:
-        r_page = s.get(page_url, headers=headers, timeout=timeout_sec)
+    session = create_robust_session(headers=headers)
+    try:
+        r_page = session.get(page_url, timeout=timeout_sec)
         r_page.raise_for_status()
         cfg = extract_tv3p_config(r_page.text)
         if not cfg or not cfg.get("signedEndpoint"):
@@ -96,10 +104,10 @@ def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
             "channel": cfg.get("signedChannel", ""),
             "quality": cfg.get("signedQuality", ""),
         }
-        r_boot = s.get(
+        r_boot = session.get(
             cfg["signedEndpoint"],
             params=params,
-            headers={**headers, "Referer": page_url, "Accept": "application/json, text/plain, */*"},
+            headers={"Referer": page_url, "Accept": "application/json, text/plain, */*"},
             timeout=timeout_sec,
         )
         r_boot.raise_for_status()
@@ -107,17 +115,21 @@ def fetch_via_bootstrap(page_url: str, timeout_sec: int = 15) -> dict | None:
         if not payload or not payload.get("url"):
             return None
 
-        m3u8_url = payload["url"]
+        m3u8_url = clean_url_str(payload["url"])
+        if not m3u8_url:
+            return None
         exp_fallback = int(payload.get("expires_at") or 0)
         return {
             "m3u8": m3u8_url,
             "expires": extract_expires(m3u8_url, fallback=exp_fallback),
             "headers": {
-                "User-Agent": DEFAULT_UA,
+                "User-Agent": DEFAULT_USER_AGENT,
                 "Origin": DEFAULT_ORIGIN,
                 "Referer": DEFAULT_REFERER,
             },
         }
+    finally:
+        session.close()
 
 
 def _route_handler(route):
@@ -152,7 +164,7 @@ def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
         )
         try:
             context = browser.new_context(
-                user_agent=DEFAULT_UA,
+                user_agent=DEFAULT_USER_AGENT,
                 viewport={"width": 1280, "height": 720},
                 ignore_https_errors=True,
             )
@@ -180,6 +192,7 @@ def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
             if not chosen_url and captured_urls:
                 chosen_url = captured_urls[0]
 
+            chosen_url = clean_url_str(chosen_url or "")
             if not chosen_url:
                 return {"m3u8": "", "expires": 0}
 
@@ -187,7 +200,7 @@ def capture_m3u8_playwright(page_url: str, timeout_sec: int = 25) -> dict:
                 "m3u8": chosen_url,
                 "expires": extract_expires(chosen_url),
                 "headers": {
-                    "User-Agent": DEFAULT_UA,
+                    "User-Agent": DEFAULT_USER_AGENT,
                     "Origin": DEFAULT_ORIGIN,
                     "Referer": DEFAULT_REFERER,
                 },
@@ -242,7 +255,7 @@ def main():
     start = time.time()
     results = {}
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(fetch_channel, ch): ch for ch in CHANNELS}
         for fut in as_completed(futures):
             name, data = fut.result()
@@ -255,11 +268,8 @@ def main():
         if ch["name"] in results
     }
 
-    out_path = Path(__file__).resolve().parent / GIST_FILENAME
-    out_path.write_text(
-        json.dumps(ordered_results, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    out_path = BASE_DIR / GIST_FILENAME
+    save_json_cache(str(out_path), ordered_results)
 
     update_gist(ordered_results)
     print(f"[DONE] Finished in {time.time() - start:.1f}s ({len(ordered_results)}/{len(CHANNELS)} active).")
