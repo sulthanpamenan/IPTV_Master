@@ -5,15 +5,17 @@ import time
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
 
-import requests
 from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, request
 
 BASE_DIR = Path(__file__).resolve().parent
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
+for p in (str(BASE_DIR.parent), str(BASE_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 load_dotenv(BASE_DIR / ".env")
+
+from utils import DEFAULT_USER_AGENT, clean_url_str, create_robust_session
 
 app = Flask(__name__)
 
@@ -56,85 +58,59 @@ CHANNELS = {
     },
 }
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
-GIST_ID = os.environ.get("GIST_ID")
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
-GIST_FILENAME = os.environ.get("GIST_FILENAME", "transmedia.json")
+GIST_ID = (os.environ.get("GIST_ID") or "").strip()
+GITHUB_TOKEN = (os.environ.get("GITHUB_TOKEN") or "").strip()
+GIST_FILENAME = (os.environ.get("GIST_FILENAME") or "transmedia.json").strip()
 GIST_API_URL = f"https://api.github.com/gists/{GIST_ID}" if GIST_ID else ""
 
-_token_cache = {
-    "data": {},
-    "expires_at": 0,
-}
+GIST_HTTP = create_robust_session(
+    {
+        "Authorization": f"Bearer {GITHUB_TOKEN}" if GITHUB_TOKEN else "",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": DEFAULT_USER_AGENT,
+    }
+)
+CDN_HTTP = create_robust_session()
+
+_token_cache = {"data": {}, "expires_at": 0.0}
 
 
-def get_channel_headers(channel):
+def get_channel_headers(channel: str) -> dict:
     info = CHANNELS.get(channel, {})
     return {
-        "User-Agent": USER_AGENT,
+        "User-Agent": DEFAULT_USER_AGENT,
         "Referer": info.get("referer", "https://20.detik.com/"),
         "Origin": info.get("origin", "https://20.detik.com"),
     }
 
 
-def load_tokens():
-    global _token_cache
-    current_time = time.time()
-
-    if _token_cache["data"] and current_time < _token_cache["expires_at"]:
+def load_tokens() -> dict:
+    now = time.time()
+    if _token_cache["data"] and now < _token_cache["expires_at"]:
         return _token_cache["data"]
 
     if not GIST_ID or not GITHUB_TOKEN:
-        print("[!] GIST_ID or GITHUB_TOKEN is missing in environment variables!")
-        return {}
+        return _token_cache["data"]
 
     try:
-        headers = {
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Accept": "application/vnd.github.v3+json",
-        }
-        res = requests.get(GIST_API_URL, headers=headers, timeout=10)
+        res = GIST_HTTP.get(GIST_API_URL, timeout=10)
         if res.status_code == 200:
-            files = res.json().get("files", {})
-            file_data = files.get(GIST_FILENAME, {})
-            content = file_data.get("content", "{}")
+            content = res.json().get("files", {}).get(GIST_FILENAME, {}).get("content", "{}")
             data = json.loads(content)
-
             _token_cache["data"] = data if isinstance(data, dict) else {}
-            _token_cache["expires_at"] = time.time() + 900
-
-            return _token_cache["data"]
-        else:
-            print(f"[!] Failed to load Gist. Status Code: {res.status_code}, Response: {res.text}")
+            _token_cache["expires_at"] = now + 900
     except Exception as e:
         print(f"[!] Error loading tokens from GitHub Gist: {e}")
-
     return _token_cache["data"]
 
 
-def save_tokens(tokens):
+def save_tokens(tokens: dict) -> None:
     if not GIST_ID or not GITHUB_TOKEN:
-        print("[!] GIST_ID or GITHUB_TOKEN is missing when trying to save!")
         return
-
-    headers = {
-        "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "Accept": "application/vnd.github.v3+json",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "files": {
-            GIST_FILENAME: {
-                "content": json.dumps(tokens, indent=4),
-            }
-        }
-    }
-    res = requests.patch(GIST_API_URL, headers=headers, json=payload, timeout=10)
-    print(f"[DEBUG] GitHub Gist Response Code: {res.status_code}, Body: {res.text}")
+    payload = {"files": {GIST_FILENAME: {"content": json.dumps(tokens, indent=2, ensure_ascii=False)}}}
+    res = GIST_HTTP.patch(GIST_API_URL, json=payload, timeout=15)
     res.raise_for_status()
-
-    global _token_cache
-    _token_cache["expires_at"] = 0
+    _token_cache["expires_at"] = 0.0
 
 
 @app.route("/")
@@ -144,21 +120,19 @@ def index():
 
 @app.route("/update_token", methods=["POST"])
 def update_token():
-    data = request.json
-    if not data or "channel" not in data or "url" not in data:
+    data = request.get_json(silent=True) or {}
+    if "channel" not in data or "url" not in data:
         return jsonify({"error": "invalid payload"}), 400
 
-    current_tokens = load_tokens()
+    current_tokens = dict(load_tokens())
     current_tokens[data["channel"]] = {
-        "url": data["url"],
+        "url": clean_url_str(data["url"]),
         "cookies": data.get("cookies", {}),
     }
     try:
         save_tokens(current_tokens)
-        print(f"[✓] Token {data['channel']} successfully updated to GitHub Gist!")
         return jsonify({"status": "success", "channel": data["channel"]})
     except Exception as e:
-        print(f"[!] Critical Error in update_token: {e}")
         return jsonify({"status": "error", "message": str(e)}), 500
 
 
@@ -166,10 +140,10 @@ def update_token():
 def update_epg():
     if "file" not in request.files:
         return jsonify({"error": "no file uploaded"}), 400
-
-    file = request.files["file"]
-    file.save(BASE_DIR / "epg.xml")
-    print("[✓] epg.xml was successfully received and updated!")
+    epg_path = BASE_DIR / "epg.xml"
+    tmp_path = BASE_DIR / "epg.xml.tmp"
+    request.files["file"].save(tmp_path)
+    os.replace(tmp_path, epg_path)
     return jsonify({"status": "success"})
 
 
@@ -177,8 +151,7 @@ def update_epg():
 def get_epg():
     epg_path = BASE_DIR / "epg.xml"
     if epg_path.exists():
-        with open(epg_path, "r", encoding="utf-8") as f:
-            return Response(f.read(), content_type="text/xml")
+        return Response(epg_path.read_text(encoding="utf-8"), content_type="application/xml; charset=utf-8")
     return "EPG is not yet available", 404
 
 
@@ -190,33 +163,14 @@ def get_master_playlist():
         "https://sulthanpamenan.github.io/IPTV_Master/epg.xml,"
         "https://sulthanpamenan.github.io/IPTV_Master/transmedia/epg_cnbc.xml"
     )
-
-    m3u_text = (
-        "<!--more-->\n"
-        "<html>\n"
-        "<head>\n"
-        '<meta charset="utf-8">\n'
-        '<meta http-equiv="X-UA-Compatible" content="IE=edge">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<script language="javascript">\n'
-        'window.location.replace("https://sulthanpamenan.github.io/IPTV_Master/transmedia/");\n'
-        "</script>\n"
-        "</head></html>\n\n"
-        "<=================== PLAYLIST AUTOGENERATED BY SUTAN PAMENAN ===================>\n\n"
-        f'#EXTM3U url-tvg="{epg_url}"\n'
-    )
-
+    lines = [f'#EXTM3U url-tvg="{epg_url}"']
     for key, info in CHANNELS.items():
-        group_title = info.get("group", "General")
-        tvg_id = info.get("tvg_id", key)
-        tvg_name = info.get("tvg_name", info["name"])
-        m3u_text += f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{info["logo"]}" group-title="{group_title}", {info["name"]}\n'
-        m3u_text += f"{scheme}://{host_url}/live/{key}\n"
-
-    return Response(m3u_text, content_type="audio/x-mpegurl")
+        lines.append(f'#EXTINF:-1 tvg-id="{info["tvg_id"]}" tvg-name="{info["tvg_name"]}" tvg-logo="{info["logo"]}" group-title="{info["group"]}",{info["name"]}')
+        lines.append(f"{scheme}://{host_url}/live/{key}")
+    return Response("\n".join(lines) + "\n", content_type="audio/x-mpegurl; charset=utf-8")
 
 
-def rewrite_m3u8_playlist(content, playlist_url, channel, scheme, host):
+def rewrite_m3u8_playlist(content: str, playlist_url: str, channel: str, scheme: str, host: str) -> str:
     base_url = playlist_url.rsplit("/", 1)[0] + "/"
     new_lines = []
     for line in content.splitlines():
@@ -224,43 +178,33 @@ def rewrite_m3u8_playlist(content, playlist_url, channel, scheme, host):
             new_lines.append(line)
         else:
             full_url = line if line.startswith("http") else urljoin(base_url, line)
-            encoded_url = quote(full_url, safe="")
-            new_lines.append(
-                f"{scheme}://{host}/ts_proxy?channel={channel}&url={encoded_url}"
-            )
+            new_lines.append(f"{scheme}://{host}/ts_proxy?channel={channel}&url={quote(full_url, safe='')}")
     return "\n".join(new_lines)
 
 
 @app.route("/live/<channel>")
-def stream_proxy(channel):
+def stream_proxy(channel: str):
     if channel not in CHANNELS:
         return "Channel not found", 404
 
-    stream_cache = load_tokens()
-    cached_data = stream_cache.get(channel)
-
-    if not cached_data or not cached_data.get("url"):
+    cached_data = load_tokens().get(channel)
+    m3u8_url = clean_url_str((cached_data or {}).get("url") or "")
+    if not m3u8_url:
         return "Waiting for token. Please try again...", 503
 
-    m3u8_url = cached_data["url"]
-    cookies = cached_data.get("cookies", {})
+    cookies = (cached_data or {}).get("cookies", {})
     headers = get_channel_headers(channel)
 
     try:
-        res = requests.get(m3u8_url, headers=headers, cookies=cookies, timeout=10)
-        if res.status_code in [401, 403]:
-            return (
-                "Token flow is freezing or blocking the CDN. Waiting for the next automatic update...", 503,
-            )
-
+        res = CDN_HTTP.get(m3u8_url, headers=headers, cookies=cookies, timeout=10)
+        if res.status_code in (401, 403):
+            return "Token flow is freezing or blocking the CDN. Waiting for the next automatic update...", 503
         if res.status_code != 200:
             return f"Error CDN Transmedia: {res.status_code}", res.status_code
 
         scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
-        rewritten = rewrite_m3u8_playlist(
-            res.text, m3u8_url, channel, scheme, request.host
-        )
-        return Response(rewritten, content_type="application/vnd.apple.mpegurl")
+        rewritten = rewrite_m3u8_playlist(res.text, m3u8_url, channel, scheme, request.host)
+        return Response(rewritten, content_type="application/vnd.apple.mpegurl; charset=utf-8")
     except Exception as e:
         return f"Stream Proxy Error: {e}", 500
 
@@ -269,33 +213,30 @@ def stream_proxy(channel):
 def ts_proxy():
     segment_url = request.args.get("url")
     channel = request.args.get("channel", "trans7")
-
     if not segment_url:
         return "Invalid segment URL", 400
 
-    target_url = unquote(segment_url)
+    target_url = clean_url_str(unquote(segment_url))
+    if not target_url:
+        return "Invalid target URL", 400
 
-    stream_cache = load_tokens()
-    cached_data = stream_cache.get(channel, {})
+    cached_data = load_tokens().get(channel, {})
     cookies = cached_data.get("cookies", {})
     headers = get_channel_headers(channel)
     scheme = request.headers.get("X-Forwarded-Proto") or request.scheme or "http"
 
-    if ".m3u8" in target_url:
+    if ".m3u8" in target_url.lower():
         try:
-            res = requests.get(target_url, headers=headers, cookies=cookies, timeout=10)
+            res = CDN_HTTP.get(target_url, headers=headers, cookies=cookies, timeout=10)
             if res.status_code != 200:
                 return f"Error CDN: {res.status_code}", res.status_code
-
-            rewritten = rewrite_m3u8_playlist(
-                res.text, target_url, channel, scheme, request.host
-            )
-            return Response(rewritten, content_type="application/vnd.apple.mpegurl")
+            rewritten = rewrite_m3u8_playlist(res.text, target_url, channel, scheme, request.host)
+            return Response(rewritten, content_type="application/vnd.apple.mpegurl; charset=utf-8")
         except Exception as e:
             return f"Manifest Error: {e}", 500
 
     try:
-        res = requests.get(target_url, headers=headers, cookies=cookies, stream=True, timeout=15)
+        res = CDN_HTTP.get(target_url, headers=headers, cookies=cookies, stream=True, timeout=15)
         if res.status_code != 200:
             status = res.status_code
             res.close()
