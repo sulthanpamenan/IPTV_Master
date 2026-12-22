@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import sys
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -14,8 +15,16 @@ import pandas as pd
 import requests
 import urllib3
 from bs4 import BeautifulSoup
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+CACHE_DIR = str(BASE_DIR / "Cache")
+DEFAULT_EPG_PATH = str(BASE_DIR / "epg.xml")
 
 from utils import (
+    DEFAULT_USER_AGENT,
     build_sequential_slots,
     clean_text_str,
     clean_url_str,
@@ -36,7 +45,7 @@ from utils import (
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "User-Agent": DEFAULT_USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
 }
@@ -96,7 +105,7 @@ EPG_TARGET_SOURCES = [
 
 # --- 1. TIVIE.ID MODULE ---
 CF_WORKER_URL = "https://tivie-proxy.sulthan-pamenan.workers.dev"
-TIVIE_CACHE_DIR = "Cache"
+TIVIE_CACHE_DIR = CACHE_DIR
 TIVIE_PROGRAM_CACHE_FILE = os.path.join(TIVIE_CACHE_DIR, "tivie_program_cache.json")
 TIVIE_CHANNELS_CACHE_FILE = os.path.join(TIVIE_CACHE_DIR, "tivie_channels_cache.json")
 TIVIE_DETAIL_TTL_SECONDS = 7 * 24 * 3600
@@ -466,7 +475,7 @@ def fetch_all_tivie_parallel():
 
 
 # --- 2. DENS.TV MODULE ---
-DENS_CACHE_DIR = "Cache"
+DENS_CACHE_DIR = CACHE_DIR
 DENS_CHANNELS_CACHE_FILE = os.path.join(DENS_CACHE_DIR, "dens_channels_cache.json")
 DENS_CACHE_TTL_SECONDS = 7 * 24 * 3600
 
@@ -723,8 +732,8 @@ def fetch_all_dens_parallel():
 
 
 # --- 3. INDONESIANA TV MODULE ---
-INDONESIANA_CACHE_FILE = os.path.join("Cache", "indonesiana_cache.json")
-INDONESIANA_CATEGORY_CACHE_FILE = os.path.join("Cache", "indonesiana_categories.json")
+INDONESIANA_CACHE_FILE = os.path.join(CACHE_DIR, "indonesiana_cache.json")
+INDONESIANA_CATEGORY_CACHE_FILE = os.path.join(CACHE_DIR, "indonesiana_categories.json")
 INDONESIANA_TOKEN_TTL_SECONDS = 12 * 3600
 INDONESIANA_CATEGORY_TTL_SECONDS = 7 * 24 * 3600
 
@@ -932,7 +941,10 @@ def get_or_refresh_indonesiana_token(channel_code, skip_gist_probe=False):
                 try:
                     requests.patch(
                         f"https://api.github.com/gists/{gist_id}",
-                        headers={"Authorization": f"Bearer {github_token}"},
+                        headers={
+                            "Authorization": f"Bearer {github_token}",
+                            "Accept": "application/vnd.github+json",
+                        },
                         json={"files": {gist_filename: {"content": json.dumps(token_payload, indent=2)}}},
                         timeout=10,
                     )
@@ -2205,8 +2217,7 @@ def _write_programmes_xml(tv_elem, all_programmes):
         if stop_dt_utc is not None and stop_dt_utc < cutoff_utc:
             continue
 
-        title_val = str(p["title"]) if not isinstance(p["title"], (set, list, dict)) else " ".join(p["title"])
-        cleaned_title = html.unescape(clean_text_str(title_val))
+        cleaned_title = _clean_epg_field(p.get("title"), xml_strict=False)
         if not cleaned_title:
             continue
 
@@ -2235,23 +2246,34 @@ def _write_programmes_xml(tv_elem, all_programmes):
         ET.SubElement(p_elem, "title", lang=lang).text = cleaned_title
 
         if p.get("subtitle") and str(p["subtitle"]).strip():
-            ET.SubElement(p_elem, "sub-title", lang=lang).text = html.unescape(clean_xml_text(p["subtitle"]))
+            sub_val = _clean_epg_field(p["subtitle"], xml_strict=True)
+            if sub_val:
+                ET.SubElement(p_elem, "sub-title", lang=lang).text = sub_val
 
         if p.get("desc") and str(p["desc"]).strip():
-            desc_val = str(p["desc"]) if not isinstance(p["desc"], (set, list, dict)) else " ".join(p["desc"])
-            cleaned_desc = html.unescape(clean_text_str(desc_val))
+            cleaned_desc = _clean_epg_field(p["desc"], xml_strict=False)
             if cleaned_desc:
                 ET.SubElement(p_elem, "desc", lang=lang).text = cleaned_desc
 
         if p.get("category") and str(p["category"]).strip() and p.get("category") != "General":
-            cat_val = str(p["category"])
-            ET.SubElement(p_elem, "category", lang=lang).text = html.unescape(clean_text_str(cat_val))
+            cat_val = _clean_epg_field(p["category"], xml_strict=True)
+            if cat_val:
+                ET.SubElement(p_elem, "category", lang=lang).text = cat_val
 
         prog_icon_url = extract_icon_from_any(p.get("icon", ""))
         if prog_icon_url:
             ET.SubElement(p_elem, "icon", src=prog_icon_url)
 
     return seen_programmes
+
+
+def _clean_epg_field(val, xml_strict: bool = False) -> str:
+    if isinstance(val, (set, list, dict)):
+        raw = " ".join(str(x) for x in val)
+    else:
+        raw = "" if val is None else str(val)
+    unescaped = html.unescape(raw)
+    return clean_xml_text(unescaped) if xml_strict else clean_text_str(unescaped)
 
 
 def generate_xmltv():
@@ -2303,7 +2325,9 @@ def generate_xmltv():
     except AttributeError:
         pass
 
-    ET.ElementTree(tv_elem).write("epg.xml", encoding="utf-8", xml_declaration=True)
+    tmp_epg = f"{DEFAULT_EPG_PATH}.tmp"
+    ET.ElementTree(tv_elem).write(tmp_epg, encoding="utf-8", xml_declaration=True)
+    os.replace(tmp_epg, DEFAULT_EPG_PATH)
     print("=" * 60)
     print(f"[SUCCESS] Successfully generated `epg.xml` with {len(seen_channels)} total channels & {len(seen_programmes)} programs!")
     print("=" * 60)
